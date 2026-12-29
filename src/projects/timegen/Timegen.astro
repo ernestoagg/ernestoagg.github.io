@@ -1,0 +1,94 @@
+---
+/** Inside the TimeGen and Inure frame: both apps on one phone. With `staticOnly`, just the text. */
+import { Image, Picture } from 'astro:assets';
+import route from '../../assets/timegen/route.json';
+import day from '../../assets/timegen/photo-day.jpg';
+import glow from '../../assets/timegen/photo-glow.jpg';
+import photo from '../../assets/timegen/photo-large.jpg';
+import Caption from '../../components/Caption.astro';
+import Phone from '../../components/Phone.astro';
+import SceneDialog from '../../components/SceneDialog.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
+import TechNotes from '../../components/TechNotes.astro';
+import { content } from '../../content';
+import { TIMEGEN_STORES } from '../../content/links';
+import type { Lang } from '../../content/types';
+import InureApp from './InureApp.astro';
+import TimegenApp from './TimegenApp.astro';
+import '../../styles/phone.css';
+import '../../styles/tap.css';
+import './styles.css';
+
+interface Props {
+  lang: Lang;
+  staticOnly?: boolean;
+}
+const { lang, staticOnly = false } = Astro.props;
+const { common, timegen: t } = content[lang];
+const stores = [
+  { label: t.stores.timegen, href: TIMEGEN_STORES[lang].timegen },
+  { label: t.stores.inure, href: TIMEGEN_STORES[lang].inure },
+];
+---
+
+{staticOnly ? (
+  <>
+    <p>{t.development}</p>
+    <p>{t.period}</p>
+    <TechNotes list={t.tech} />
+    <p>{t.sampleData}</p>
+    <StoreLinks links={stores} paragraphs />
+  </>
+) : (
+  <SceneDialog
+    lang={lang}
+    id="timegen"
+    name={t.name}
+    tagline={t.tagline}
+    hint={t.hint}
+    data-path={JSON.stringify(route)}
+  >
+    <Fragment slot="photo">
+      <Picture
+        src={photo}
+        formats={['avif', 'webp']}
+        widths={[960, 1440, 2100]}
+        sizes="max(100vw, 134vh)"
+        alt=""
+        loading="lazy"
+      />
+    </Fragment>
+    <Fragment slot="light">
+      <Image src={glow} alt="" loading="lazy" quality="max" />
+      <Image src={day} alt="" loading="lazy" quality="max" class="tg-day" />
+    </Fragment>
+
+    <p class="sr-only">{t.screens}</p>
+
+    <div class="scene-device tg-phone" aria-hidden="true">
+      <Phone>
+        <div class="tg-bg" />
+        <TimegenApp app={t.app} />
+        <InureApp />
+        <i class="tg-tap tap tap-dot" />
+      </Phone>
+    </div>
+
+    {t.captions.map((caption, i) => (
+      <Caption text={caption} note={t.notes?.[i]} />
+    ))}
+
+    <Fragment slot="final">
+      <p>{t.development}</p>
+      <p>{t.period}</p>
+      <TechNotes list={t.tech} />
+      <p class="scene-fineprint">{t.sampleData}</p>
+      <p class="scene-links">
+        <StoreLinks links={stores} newTabNote={common.newTab} />
+        <button type="button" data-back>
+          {common.backToStrip}
+        </button>
+      </p>
+    </Fragment>
+  </SceneDialog>
+)}

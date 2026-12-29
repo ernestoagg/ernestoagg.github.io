@@ -1,0 +1,20 @@
+---
+/** Bedrooms, bathrooms, size and floor of the open listing. */
+import Icon from './Icon.astro';
+
+interface Props {
+  facts: readonly string[];
+  class?: string;
+}
+const { facts, class: extra } = Astro.props;
+const icons = ['bed', 'bath', 'ruler', 'floors'] as const;
+---
+
+<div class:list={['nd-facts', extra]}>
+  {icons.map((name, i) => (
+    <span>
+      <Icon name={name} />
+      <b>{facts[i]}</b>
+    </span>
+  ))}
+</div>

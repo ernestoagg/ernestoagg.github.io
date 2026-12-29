@@ -1,0 +1,330 @@
+/*
+ * What every scene dialog shares (components/SceneDialog.astro): a fixed layer with its own scroll.
+ * Each scene sets the height of .scene-track and .scene-stage.
+ */
+.scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.scene::backdrop {
+  background: transparent;
+}
+.scene.is-ready {
+  overflow-y: auto;
+}
+.scene.is-covering .scene-stage {
+  background: #000;
+}
+.scene-track {
+  height: 550%;
+}
+.scene-stage {
+  position: sticky;
+  top: 0;
+  height: calc(100% / 5.5);
+  overflow: clip;
+}
+.scene-background,
+.scene-sharp,
+.scene-light {
+  position: absolute;
+  inset: 0;
+}
+.scene-photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+.scene-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.scene-light {
+  opacity: 0;
+  overflow: clip;
+  background: #000;
+}
+.scene-light img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(0.9rem, env(safe-area-inset-top)) clamp(1rem, 2.6vw, 2.2rem);
+  font-size: 0.875rem;
+  text-shadow: var(--shadow-small);
+  opacity: 0;
+  padding-bottom: 1.75rem;
+  background: linear-gradient(#000d, #000b 42%, #0006 72%, #0000);
+}
+.scene-header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.scene-header a,
+.scene-header button {
+  font: inherit;
+  color: var(--soft);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+.scene-header a:hover,
+.scene-header button:hover,
+.scene-header :focus-visible {
+  color: #fff;
+}
+
+/* Title, hint, captions and final text. */
+.scene-title,
+.scene-device,
+.scene-caption,
+.scene-final {
+  position: absolute;
+  opacity: 0;
+}
+.scene-title {
+  z-index: 1;
+  left: var(--edge-side);
+  bottom: var(--edge-bottom);
+  right: 1.25rem;
+  text-shadow: var(--shadow-title);
+}
+/* a local veil under the title: the photo is bright in places */
+.scene-title::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -8rem;
+  bottom: -6rem;
+  width: 38rem;
+  height: 19rem;
+  background: radial-gradient(closest-side, #000b, #0009 55%, #0000);
+  pointer-events: none;
+}
+.scene-title h2 {
+  font-size: clamp(2.5rem, 1.6rem + 2.6vw, 3.5rem);
+  font-weight: 500;
+  font-stretch: 108%;
+  line-height: 1.05;
+}
+.scene-title h2:focus {
+  outline: none;
+}
+.scene-title p {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: var(--soft);
+}
+.scene-hint {
+  position: absolute;
+  right: var(--edge-side);
+  bottom: var(--edge-bottom);
+  font-size: 0.875rem;
+  color: var(--soft);
+  text-shadow: var(--shadow-small);
+  opacity: 0;
+}
+.is-narrow .scene-title {
+  bottom: calc(var(--edge-bottom) + 2.5rem);
+}
+.is-narrow .scene-hint {
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  right: 1.25rem;
+}
+.scene-device {
+  left: 50%;
+  top: 50%;
+  will-change: transform, opacity;
+}
+.scene-caption,
+.scene-final {
+  left: calc(50% + 4vw);
+  top: 50%;
+  translate: 0 -50%;
+  max-width: min(24rem, 44vw);
+}
+.scene-caption {
+  font-size: clamp(1.5rem, 0.9rem + 1.05vw, 2rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.scene-final {
+  left: 47%;
+  max-width: min(31rem, 48vw);
+}
+.scene-final p {
+  font-size: clamp(1.125rem, 0.8rem + 0.6vw, 1.375rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.scene-final p + p {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--dim);
+}
+.scene-final .scene-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.75rem;
+  color: var(--cream);
+}
+.scene-links a,
+.scene-links button {
+  font: inherit;
+  color: var(--cream);
+  background: none;
+  border: 0;
+  padding: 0.4rem 0;
+  cursor: pointer;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: #efe6cf66;
+}
+.scene-links a:hover,
+.scene-links button:hover {
+  text-decoration-color: var(--cream);
+}
+.is-narrow .scene-caption,
+.is-narrow .scene-final {
+  left: 1.5rem;
+  right: 1.5rem;
+  top: auto;
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  translate: none;
+  max-width: none;
+  text-align: center;
+}
+.is-narrow .scene-caption {
+  font-size: 1.5rem;
+  bottom: 8svh;
+}
+.is-narrow .scene-final p {
+  font-size: 1.0625rem;
+}
+.is-narrow .scene-final p + p {
+  font-size: 0.9375rem;
+  margin-top: 0.75rem;
+}
+.is-narrow .scene-final .scene-links {
+  justify-content: center;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+/* The technical note of a caption and the "how it is built" list. */
+.scene-note {
+  display: block;
+  max-width: 38ch;
+  margin-top: 0.7rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--dim);
+  text-wrap: balance;
+  text-shadow: var(--shadow-caption);
+}
+.scene-tech {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.1rem;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: left;
+  text-shadow: var(--shadow-caption);
+}
+.scene-tech dt {
+  color: var(--cream);
+}
+.scene-tech dd {
+  margin: 0;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+.is-narrow .scene-note {
+  margin-left: auto;
+  margin-right: auto;
+}
+.is-narrow .scene-tech {
+  gap: 0.3rem 0.9rem;
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+/* with the list, the final text reaches the bright part of the background: a soft veil keeps it legible */
+.is-narrow .scene-final:has(.scene-tech) {
+  isolation: isolate;
+}
+.is-narrow .scene-final:has(.scene-tech)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -5rem -1.5rem -3rem;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.7) 5rem,
+    rgba(0, 0, 0, 0.7) calc(100% - 3rem),
+    transparent
+  );
+  pointer-events: none;
+}
+.scene-final p.scene-fineprint {
+  font-size: 0.8125rem;
+  color: var(--dim);
+}
+
+/*
+ * Opt-in: a caption centred under the device instead of beside it (landscape only). Set --below-bottom
+ * to change its distance from the bottom edge.
+ */
+.scene:not(.is-narrow) .scene-caption.is-below {
+  left: 1.5rem;
+  right: 1.5rem;
+  top: auto;
+  bottom: var(--below-bottom, clamp(1.25rem, 4vh, 3rem));
+  translate: none;
+  max-width: none;
+  text-align: center;
+  font-size: clamp(1.5rem, 1rem + 0.8vw, 1.875rem);
+}
+.scene:not(.is-narrow) .scene-caption.is-below .scene-note {
+  max-width: 62ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* The black overlay that hides a hard cut between two screens (cutOpacity() in screen-timeline.ts). */
+.screen-cut {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}

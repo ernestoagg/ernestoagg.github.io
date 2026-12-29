@@ -1,0 +1,37 @@
+---
+/** Photo and facts of a listing in the results, the same on the web and on the phone. */
+import { Image } from 'astro:assets';
+import { CARD_PHOTO, type Listing } from '../listings-data';
+import Icon from './Icon.astro';
+
+interface Props {
+  listing: Listing;
+  seller: string;
+  /** the finger opens this one */
+  tapped?: boolean;
+}
+const { listing, seller, tapped = false } = Astro.props;
+---
+
+<div class="nd-photo">
+  <Image src={listing.photo} {...CARD_PHOTO} />
+  <span class="nd-save">
+    <Icon name="heart" />
+  </span>
+  {tapped && <i class="tap nd-press" data-tap="card" />}
+  <span class="nd-dots">
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+  </span>
+</div>
+<p class="nd-title">{listing.title}</p>
+<p>{listing.area}</p>
+<p>{listing.details}</p>
+<p>{seller}</p>
+<p class="nd-price">
+  <b>{listing.usd}</b>
+  <span>{listing.cup}</span>
+</p>

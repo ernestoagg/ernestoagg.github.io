@@ -1,0 +1,70 @@
+---
+/** The Inure app, drawn in code: the sales dashboard and the operations menu. */
+import { ICON, icon } from './icons';
+import { INVOICES, OPERATIONS, TABS } from './inure-data';
+---
+
+<div class="tg-app tg-inure" data-app="inure" lang="en">
+  <div class="tg-view" data-view="dashboard">
+    <p class="inure-title">Dashboard</p>
+    <div class="inure-card inure-sales">
+      <b>Sales</b>
+      <p>$ 2K</p>
+      <p>$ 1K</p>
+      <p>$ 0</p>
+    </div>
+    <p class="inure-section">
+      <b>
+        Invoices
+        <Fragment set:html={icon(ICON.chevron)} />
+      </b>
+      <span set:html={icon(ICON.plus)} />
+    </p>
+    <div class="inure-card inure-invoices">
+      {INVOICES.map(([name, date, number, amount, state]) => (
+        <p>
+          <i>{name[0]}</i>
+          <span>
+            <b>{name}</b>
+            <small>
+              {date}&ensp;{number}
+            </small>
+          </span>
+          <span>
+            <b>{amount}</b>
+            <small class={state === 'Overdue' ? 'inure-overdue' : undefined}>{state}</small>
+          </span>
+        </p>
+      ))}
+    </div>
+  </div>
+
+  <div class="tg-view" data-view="operations">
+    <p class="inure-title">Operations</p>
+    {OPERATIONS.map(([group, rows]) => (
+      <>
+        <p class="inure-section">
+          <b>{group}</b>
+        </p>
+        <div class="inure-card inure-menu">
+          {rows.map(([name, path, colour, locked]) => (
+            <p>
+              <i style={`color:${colour};background:${colour}1f`} set:html={icon(path)} />
+              <b>{name}</b>
+              <span set:html={icon(locked ? ICON.lock : ICON.chevron)} />
+            </p>
+          ))}
+        </div>
+      </>
+    ))}
+  </div>
+
+  <div class="inure-tabbar">
+    {TABS.map(([name, path]) => (
+      <span data-tab={name}>
+        <Fragment set:html={icon(path)} />
+        {name}
+      </span>
+    ))}
+  </div>
+</div>

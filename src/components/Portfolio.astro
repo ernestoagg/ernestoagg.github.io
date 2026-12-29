@@ -1,0 +1,62 @@
+---
+/** The whole page in one language: header, strip, static version and the scene dialogs. */
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/strip.css';
+import '../styles/intro.css';
+import '../styles/static-list.css';
+import { content } from '../content';
+import type { Lang } from '../content/types';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FRAME_KEY, INTRO_KEY } from '../scripts/lib/storage';
+import { framesFor } from '../projects/registry';
+import Header from './Header.astro';
+import StaticList from './StaticList.astro';
+import Strip from './Strip.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const page = content[lang];
+const frames = framesFor(page);
+/* the ones that open: with their #id in the address there is no intro */
+const ids = frames.filter((f) => f.Scene).map((f) => f.id);
+const seo = {
+  description: page.description,
+  path: page.path,
+  alternates: { es: content.es.path, en: content.en.path, 'x-default': content.es.path },
+  image: `/og-${lang}.jpg`,
+  imageAlt: page.ogAlt,
+  locale: lang === 'es' ? 'es_ES' : 'en_US',
+};
+---
+
+<BaseLayout lang={lang} title={page.title} seo={seo}>
+  <script is:inline slot="head" define:vars={{ ids, FRAME_KEY, INTRO_KEY }}>
+    document.documentElement.classList.add('js');
+    // the intro is decided before painting anything: first visit of the tab, and reloads
+    let show = !ids.includes(location.hash.slice(1));
+    try {
+      const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+      if (sessionStorage.getItem(FRAME_KEY) !== null || (!reload && sessionStorage.getItem(INTRO_KEY)))
+        show = false;
+    } catch {
+      // without storage it always shows
+    }
+    if (show) document.documentElement.classList.add('has-intro');
+  </script>
+  <Header lang={lang} />
+  <main>
+    <h1 class="sr-only">
+      {page.name}, {page.role}
+    </h1>
+    <Strip lang={lang} frames={frames} />
+    <StaticList lang={lang} frames={frames} />
+  </main>
+  {frames.map(({ Scene }) => Scene && <Scene lang={lang} />)}
+  <script>
+    import '../scripts/main';
+  </script>
+</BaseLayout>

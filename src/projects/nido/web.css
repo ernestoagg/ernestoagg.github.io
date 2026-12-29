@@ -1,0 +1,569 @@
+/* The website on the laptop. */
+
+/* drawn at 1440 x 900; the whole laptop is scaled with zoom */
+.nw-site {
+  position: relative;
+  width: 1440px;
+  height: 900px;
+  font-size: 16px;
+}
+
+/* the views */
+.nw-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+}
+.nw-view > * {
+  position: absolute;
+}
+.nw-view[data-web-view='results'],
+.nw-view[data-web-view='listing'] {
+  opacity: 0;
+}
+[data-scene='nido'] .nw-site > .nw-pointer {
+  z-index: 3;
+  position: absolute;
+  left: -7px;
+  top: -4px;
+  width: 34px;
+  height: 34px;
+  opacity: 0;
+  filter: drop-shadow(0 2px 2px #0005);
+}
+
+/* header */
+.nw-header {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 73px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #fff;
+}
+.nw-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--rule);
+  opacity: 0;
+}
+.nw-filterbar {
+  display: flex;
+  align-items: center;
+}
+[data-scene='nido'] .nw-logo svg {
+  width: 119px;
+  height: 37px;
+  margin-left: -4px;
+}
+.nw-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  color: var(--navy);
+}
+.nw-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+.nw-menu {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 21px;
+  background: var(--fog);
+}
+
+/* home */
+.nw-hero {
+  left: 20px;
+  top: 73px;
+  width: 1400px;
+  height: 804px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(#35619f, #4a79b5 45%, #8fb4da);
+}
+.nw-hero img {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  width: 1400px;
+  height: auto;
+}
+.nw-headline {
+  position: absolute;
+  left: 706px;
+  top: 86px;
+  color: #fff;
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 70px;
+  white-space: nowrap;
+}
+[data-scene='nido'] .nw-site .nw-headline {
+  letter-spacing: -0.8px;
+}
+.nw-subheadline {
+  position: absolute;
+  left: 706px;
+  top: 243px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+.nw-search {
+  left: 260px;
+  top: 678px;
+  width: 920px;
+  height: 135px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 34px #0e1a2b2e;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.nw-search > * {
+  position: absolute;
+}
+.nw-search .nd-tabs {
+  left: 12px;
+  top: 13px;
+}
+.nw-shortcuts {
+  right: 20px;
+  top: 24px;
+  display: flex;
+  gap: 26px;
+  color: var(--navy);
+  font-weight: 600;
+}
+.nw-search .nd-field {
+  left: 24px;
+  top: 86px;
+  height: 24px;
+  width: 540px;
+}
+.nw-search .nd-types {
+  left: 574px;
+  top: 86px;
+  width: 180px;
+  height: 24px;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.nw-search .nd-submit {
+  right: 10px;
+  top: 69px;
+  width: 134px;
+  height: 56px;
+}
+.nw-where {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 282px;
+  height: 45px;
+  margin-left: 31px;
+  padding: 0 20px;
+  border: 1px solid var(--rule);
+  border-radius: 23px;
+  box-shadow: 0 3px 12px #0e1a2b14;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+}
+.nw-where svg:last-child {
+  margin-left: auto;
+}
+.nw-filter {
+  margin-left: 10px;
+  font-size: 14.5px;
+}
+
+/* results */
+.nw-count {
+  left: 20px;
+  top: 89px;
+  width: 476px;
+  height: 46px;
+  align-content: center;
+  font-size: 18.5px;
+  font-weight: 800;
+}
+.nw-sort {
+  left: 506px;
+  top: 90px;
+  width: 194px;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.nw-grid {
+  left: 20px;
+  top: 146px;
+  width: 680px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+}
+.nw-card {
+  position: relative;
+  height: 402px;
+}
+[data-scene='nido'] .nw-card p {
+  font-size: 15.5px;
+}
+[data-scene='nido'] .nw-card .nd-price b {
+  font-size: 20px;
+}
+
+/* loading skeleton in the shape of a card: photo and lines, in fog grey */
+.nw-skeleton {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--fog) 0 0) 0 0 / 332px 249px,
+    linear-gradient(var(--fog) 0 0) 0 263px / 250px 17px,
+    linear-gradient(var(--fog) 0 0) 0 292px / 180px 13px,
+    linear-gradient(var(--fog) 0 0) 0 314px / 205px 13px,
+    linear-gradient(var(--fog) 0 0) 0 362px / 140px 20px,
+    #fff;
+  background-repeat: no-repeat;
+  border-radius: 17px 17px 0 0;
+}
+.nw-card .nd-photo {
+  height: 249px;
+}
+.nw-outline {
+  position: absolute;
+  inset: -7px;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  opacity: 0;
+}
+
+/* the frame of the map */
+.nw-map {
+  left: 720px;
+  top: 90px;
+  width: 704px;
+  height: 794px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 17px;
+  background: #c0cbd0;
+}
+.nw-map > * {
+  position: absolute;
+}
+.nw-map .nd-plane {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+}
+.nw-map-skeleton {
+  position: absolute;
+  inset: 0;
+  background: var(--fog);
+}
+.nw-control {
+  right: 14px;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  width: 40px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 2px 10px #0e1a2b2e;
+}
+.nw-control.expand {
+  top: 14px;
+  height: 40px;
+}
+.nw-control.zoom {
+  top: 64px;
+  height: 80px;
+  font-size: 21px;
+}
+
+/* listing */
+.nw-crumbs {
+  left: 100px;
+  top: 89px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--slate);
+  font-size: 13.5px;
+}
+[data-scene='nido'] .nw-crumbs svg {
+  width: 13px;
+  height: 13px;
+}
+.nw-gallery {
+  left: 100px;
+  top: 129px;
+  width: 1240px;
+  height: 488px;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  overflow: hidden;
+  border-radius: 18px;
+  grid-template-columns: 2fr 1fr;
+}
+.nw-gallery img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.nw-gallery-main {
+  grid-row: span 2;
+  min-height: 0;
+  background: var(--fog);
+}
+.nw-bone {
+  position: absolute;
+  background: #fff;
+}
+.nw-bone.photo {
+  left: 929px;
+  width: 411px;
+  height: 240px;
+  background: var(--fog);
+  border-radius: 0 18px 0 0;
+}
+.nw-bone.photo.b {
+  top: 377px;
+  border-radius: 0 0 18px 0;
+}
+.nw-bone.photo.a {
+  top: 129px;
+}
+.nw-bone.title {
+  left: 96px;
+  top: 630px;
+  width: 880px;
+  height: 160px;
+  background:
+    linear-gradient(var(--fog) 0 0) 4px 10px / 430px 30px,
+    linear-gradient(var(--fog) 0 0) 4px 58px / 290px 17px,
+    linear-gradient(var(--fog) 0 0) 4px 96px / 170px 30px,
+    linear-gradient(var(--fog) 0 0) 4px 139px / 320px 14px,
+    #fff;
+  background-repeat: no-repeat;
+}
+.nw-bone.facts {
+  left: 100px;
+  top: 804px;
+  width: 860px;
+  height: 96px;
+  background: linear-gradient(90deg, var(--fog) 0 207.5px, #fff 207.5px 217.5px) 0 0 / 217.5px 100%;
+}
+.nw-bone.contact {
+  left: 1001px;
+  top: 638px;
+  width: 339px;
+  height: 248px;
+  border-radius: 20px;
+  background: var(--fog);
+  box-shadow:
+    0 0 0 4px #fff,
+    0 8px 28px 4px #fff;
+}
+.nw-flyer {
+  left: 0;
+  top: 0;
+  width: 821.33px;
+  height: 488px;
+  overflow: hidden;
+  border-radius: 18px;
+  transform-origin: 0 0;
+}
+[data-scene='nido'] .nw-flyer img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 821.33px;
+  height: 616px;
+  max-width: none;
+  object-fit: cover;
+}
+.nw-all {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  font-size: 14px;
+}
+.nw-heading {
+  left: 100px;
+  top: 638px;
+  font-size: 29px;
+  font-weight: 800;
+}
+.nw-action {
+  top: 638px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 135px;
+  height: 44px;
+  border-radius: 22px;
+  background: #e9eef8;
+  font-size: 15px;
+  font-weight: 700;
+}
+.nw-action.save {
+  left: 681px;
+}
+.nw-action.share {
+  left: 825px;
+}
+.nw-location {
+  left: 100px;
+  top: 688px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  color: var(--navy);
+}
+.nw-location u {
+  margin-left: 14px;
+  font-weight: 800;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--rule);
+}
+.nw-usd {
+  left: 100px;
+  top: 724px;
+  font-size: 29px;
+  font-weight: 800;
+}
+.nw-cup {
+  left: 100px;
+  top: 767px;
+  font-size: 14px;
+  color: var(--slate);
+}
+.nw-site .nd-facts {
+  left: 100px;
+  top: 804px;
+  width: 860px;
+  height: 110px;
+}
+.nw-contact {
+  left: 1001px;
+  top: 638px;
+  width: 339px;
+  height: 248px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  box-shadow: 0 8px 28px #0e1a2b17;
+}
+.nw-contact > * {
+  position: absolute;
+  white-space: nowrap;
+}
+.nw-contact > i {
+  left: 20px;
+  top: 20px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--fog);
+  color: var(--slate);
+}
+.nw-contact > b {
+  left: 80px;
+  top: 24px;
+  font-weight: 800;
+}
+.nw-contact > small {
+  left: 80px;
+  top: 45px;
+  font-size: 13px;
+  color: var(--slate);
+}
+.nw-contact .nd-signin {
+  left: 19px;
+  top: 86px;
+  width: 299px;
+  height: 50px;
+}
+.nw-contact > p {
+  left: 0;
+  right: 0;
+  top: 160px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--slate);
+}
+.nw-contact u {
+  color: var(--ink);
+  font-weight: 800;
+}
+.nw-clear {
+  margin-left: 16px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-underline-offset: 4px;
+  visibility: hidden;
+}
+
+/* district suggestions of the header search */
+.nw-suggested {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 370px;
+  height: 60px;
+  padding: 0 20px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 36px #0e1a2b38;
+  white-space: nowrap;
+  color: var(--slate);
+  overflow: hidden;
+  opacity: 0;
+}
+.nw-suggested b {
+  color: var(--ink);
+  font-weight: 700;
+}
+.nw-suggested small {
+  margin-left: auto;
+  font-size: 13px;
+}
+.nw-panel {
+  position: absolute;
+  z-index: 2;
+  top: 68px;
+  left: 0;
+  width: 420px;
+}

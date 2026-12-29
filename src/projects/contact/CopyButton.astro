@@ -1,0 +1,23 @@
+---
+/** "Copy email". Hidden until copy-email.ts wires it, so it only shows with JS. */
+import type { PortfolioContent } from '../../content/types';
+
+interface Props {
+  texts: PortfolioContent['contacto'];
+  class?: string;
+}
+const { texts, class: className } = Astro.props;
+---
+
+<button
+  type="button"
+  class={className}
+  data-copy
+  data-copy-label={texts.copyEmail}
+  data-copied={texts.copied}
+  data-selected={texts.selected}
+  data-copy-failed={texts.copyFailed}
+  hidden
+>
+  {texts.copyEmail}
+</button>

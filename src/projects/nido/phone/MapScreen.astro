@@ -1,0 +1,56 @@
+---
+/** The map view: its search box with a drop-down, the filters sheet and the preview of a listing. */
+import { Image } from 'astro:assets';
+import type { PortfolioContent } from '../../../content/types';
+import { CARD_PHOTO, featuredListing } from '../listings-data';
+import FiltersButton from '../shared/FiltersButton.astro';
+import FiltersPanel from '../shared/FiltersPanel.astro';
+import Icon from '../shared/Icon.astro';
+import MapAttribution from '../shared/MapAttribution.astro';
+import MapPlane from '../shared/MapPlane.astro';
+import PlacesMenu from './PlacesMenu.astro';
+import TopBar from './TopBar.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+const listing = featuredListing(w);
+---
+
+<div class="np-view" data-phone-view="map">
+  <div class="np-map">
+    <MapPlane w={w} />
+  </div>
+  <TopBar>
+    <span class="nd-chips">
+      <span data-summary>{w.havana}</span>
+      <span class="nd-typing" data-typing>
+        <span data-typed-area></span>
+        <i class="nd-cursor"></i>
+      </span>
+      <span class="np-add-place" data-add-place>
+        {w.addAnother}
+      </span>
+    </span>
+    <span class="nd-where-pin">
+      <Icon name="pin" />
+    </span>
+    <i class="tap nd-press" data-tap="field"></i>
+  </TopBar>
+  <MapAttribution />
+  <FiltersButton w={w} class="np-filter-button" tapped />
+  <div class="np-preview">
+    <Image src={listing.photo} {...CARD_PHOTO} />
+    <p class="nd-title">{listing.title}</p>
+    <p>{listing.area}</p>
+    <p class="nd-price">
+      <b>{listing.usd}</b>
+    </p>
+    <i class="tap nd-press" data-tap="preview"></i>
+  </div>
+  <i class="tap tap-dot nd-finger np-outside" data-tap="outside"></i>
+  <PlacesMenu w={w} />
+  <i class="np-scrim"></i>
+  <FiltersPanel w={w} class="np-sheet" />
+</div>

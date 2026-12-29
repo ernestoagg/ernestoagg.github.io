@@ -1,0 +1,31 @@
+---
+/** The phone with every screen of the app stacked in story order. */
+import Phone from '../../components/Phone.astro';
+import type { Lang } from '../../content/types';
+import AppScreen from './AppScreen.astro';
+import { capturesFor } from './captures';
+import { SCREENS } from './storyboard';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const status = capturesFor(lang)('status');
+---
+
+<Phone>
+  <i class="nx-notch" />
+  {SCREENS.map((screen) => (
+    <AppScreen lang={lang} screen={screen} />
+  ))}
+  <img
+    class="nx-status"
+    src={status.src}
+    width={status.width}
+    height={status.height}
+    loading="lazy"
+    fetchpriority="high"
+    alt=""
+  />
+  <i class="nx-cut screen-cut" />
+</Phone>

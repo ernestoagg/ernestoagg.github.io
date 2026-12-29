@@ -1,0 +1,54 @@
+/* Without JavaScript or WebGL: the photos in a row. */
+.static-list {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4.5rem 0 2rem;
+  text-align: center;
+}
+.static-list .static-name {
+  font-size: 1.625rem;
+  font-weight: 500;
+}
+.static-list > p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  padding: 0 1rem;
+}
+.static-list ul {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 2rem 1.25rem 1rem;
+  margin-top: 0.5rem;
+  justify-content: safe center;
+  scroll-snap-type: x mandatory;
+}
+.static-list li {
+  position: relative;
+  flex: 0 0 min(78vw, 320px);
+  scroll-snap-align: center;
+}
+.static-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 70.41 / 52.63;
+  object-fit: cover;
+}
+.static-list h2 {
+  margin-top: 0.8rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.static-list li a {
+  display: inline-block;
+  padding: 0.3rem 0;
+}
+.static-list li p {
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  text-wrap: balance;
+}

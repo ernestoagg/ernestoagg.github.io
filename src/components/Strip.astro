@@ -1,0 +1,55 @@
+---
+/** The film strip: the canvas, one button per frame, what is written under them and the intro on top. */
+import { getImage } from 'astro:assets';
+import { content } from '../content';
+import type { Lang } from '../content/types';
+import type { Frame } from '../projects/registry';
+import Intro from './Intro.astro';
+
+interface Props {
+  lang: Lang;
+  frames: Frame[];
+}
+const { lang, frames } = Astro.props;
+const { strip } = content[lang];
+/* The texture the film uses: replacing a .jpg needs nothing else. */
+const textures = await Promise.all(
+  frames.map(async (f) => (await getImage({ src: f.photo, width: 1280, format: 'webp', quality: 90 })).src),
+);
+const spoken = ({ id, name, tagline }: Frame) => {
+  if (id === 'title') return `${name}. ${tagline} ${strip.viewIntro}`;
+  return tagline ? `${name}. ${tagline}` : name;
+};
+---
+
+<section id="strip" aria-roledescription={strip.carousel} aria-label={strip.label}>
+  <canvas aria-hidden="true"></canvas>
+  <ul>
+    {frames.map((f, i) => (
+      <li>
+        <button
+          type="button"
+          data-frame={i}
+          data-name={f.name}
+          data-tagline={f.tagline}
+          data-texture={textures[i]}
+          data-opens={f.id === 'title' ? undefined : f.id}
+          data-view-label={f.viewLabel}
+        >
+          <span class="sr-only">{spoken(f)}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <div class="strip-footer">
+    <div class="label" aria-hidden="true">
+      <p class="label-name">{frames[0]!.name}</p>
+      <p class="label-tagline">{frames[0]!.tagline}</p>
+    </div>
+    <a class="view-link" href="#nuxxo" data-view-link data-label={strip.viewProject} hidden>
+      {strip.viewProject}
+    </a>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-announce></p>
+  <Intro lang={lang} />
+</section>

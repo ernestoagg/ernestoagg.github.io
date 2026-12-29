@@ -1,0 +1,148 @@
+/* Inside "Experience and contact": photo, light and text over the steps. */
+/* six and a half screens of climbing, one stage each and a bit more */
+[data-scene='contacto'] .scene-track {
+  height: 760%;
+}
+[data-scene='contacto'] .scene-stage {
+  height: calc(100% / 7.6);
+}
+/* the doors are the vanishing point: the centre of the photo */
+[data-scene='contacto'] .scene-sharp {
+  transform-origin: 50% 50%;
+}
+/* a bit more light on the doors; never up to white */
+.ct-shade {
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(ellipse 58% 62% at 50% 46%, #0000 22%, #0007 55%, #000d 100%);
+  opacity: 0;
+}
+.is-narrow .ct-shade {
+  background: radial-gradient(ellipse 85% 42% at 50% 47%, #0000 20%, #0008 62%, #000d 100%);
+}
+.ct-glow {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: 44vmax;
+  height: 34vmax;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, #fff6dc2e, #fff6dc14 55%, #0000);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+/* the stages and the end, centred over the stairs, with a local veil behind */
+[data-scene='contacto'] .scene-caption,
+[data-scene='contacto'] .scene-final {
+  isolation: isolate;
+  left: 0;
+  right: 0;
+  top: auto;
+  translate: none;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  text-align: center;
+  text-shadow:
+    0 1px 14px #000,
+    0 0 3px #000;
+}
+[data-scene='contacto'] .scene-caption {
+  bottom: clamp(2rem, 8vh, 5.5rem);
+}
+[data-scene='contacto'] .scene-final {
+  bottom: max(clamp(1.25rem, 5vh, 3.5rem), env(safe-area-inset-bottom));
+}
+.ct-stage::before,
+.ct-final::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -35% -18% -30%;
+  background: radial-gradient(closest-side, #000d, #000b 55%, #0000);
+  pointer-events: none;
+}
+.ct-stage h3,
+.ct-final h3 {
+  margin: 0;
+  font-weight: 500;
+  font-stretch: 108%;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.ct-stage h3 {
+  font-size: clamp(1.875rem, 1.1rem + 2.2vw, 3rem);
+}
+.ct-stage p {
+  margin: 0.9rem auto 0;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: #d5cebd;
+  text-wrap: pretty;
+}
+.ct-stage p.ct-position {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  color: var(--cream);
+}
+.ct-final h3 {
+  font-size: clamp(2.25rem, 1.2rem + 3vw, 3.5rem);
+}
+[data-scene='contacto'] .ct-final p {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  color: #d5cebd;
+}
+.ct-final .ct-email {
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding: 0.25rem 0;
+  font-size: clamp(1rem, 5vw, 2rem);
+  white-space: nowrap;
+  color: var(--cream);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: #efe6cf66;
+}
+.ct-final .ct-email:hover {
+  text-decoration-color: var(--cream);
+}
+[data-scene='contacto'] .ct-final .scene-links {
+  justify-content: center;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+[data-scene='contacto'] .ct-final .ct-links {
+  margin-top: 1.25rem;
+}
+@media (max-width: 420px) {
+  [data-scene='contacto'] .scene-final {
+    padding-inline: 1rem;
+  }
+}
+
+/* without JS or WebGL */
+.static-list .ct-entry {
+  margin-top: 1.25rem;
+}
+.static-list .ct-entry h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.static-list .ct-entry .ct-email {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.ct-copy {
+  font: inherit;
+  color: var(--cream);
+  background: none;
+  border: 0;
+  padding: 0.3rem 0;
+  cursor: pointer;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.3em;
+}

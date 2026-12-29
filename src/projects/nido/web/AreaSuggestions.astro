@@ -1,0 +1,19 @@
+---
+/** What the header search suggests for each district being typed. */
+import type { PortfolioContent } from '../../../content/types';
+import Icon from '../shared/Icon.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+---
+
+{(['vedado', 'miramar'] as const).map((district) => (
+  <div class="nw-suggested" data-suggested={district}>
+    <Icon name="pin" />
+    <b>{w[district].name}</b>
+    <small>{w[district].area}</small>
+    <i class="tap nd-press" data-tap={`sug-${district}`} />
+  </div>
+))}

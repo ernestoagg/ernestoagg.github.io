@@ -1,24 +1,24 @@
 # Credits
 
-Third-party material used by this site. The images in `src/assets/carrete/` are cropped, resized, color graded or composed from the originals listed here.
+Third-party material used by this site. The images in `src/assets/` are cropped, resized, color graded or composed from the originals listed here.
 
 ## Photos
 
 | Files | Author and origin | License |
 |---|---|---|
-| `titulo.jpg`, `titulo-grande.jpg`, social cards | Dennis Schmidt (@dmrschmidt), [Unsplash](https://unsplash.com/photos/a-man-standing-on-the-side-of-a-road-next-to-the-ocean-0WH3UxAahdg) | [Unsplash License](https://unsplash.com/license) |
-| `timegen.jpg`, `timegen-grande.jpg`, `timegen-luz.jpg`, `timegen-dia.jpg` | Abhishek Kirloskar, Unsplash | [Unsplash License](https://unsplash.com/license) |
-| `nuxxo.jpg`, `nuxxo-grande.jpg`, `nuxxo-luz.jpg` | Gabriel Gurrola, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Porsche_911_on_a_rainy_evening_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `acm.jpg`, `acm-grande.jpg`, `acm-luz.jpg` | Inspiration de, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Inspiration_de_2015_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `nido.jpg`, `nido-grande.jpg`, `nido-luz.jpg` | Linhao Zhang, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Havana%2C_Cuba_%28Unsplash_oiHMpOha7QI%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `casa-1.jpg`, `casa-1-b.jpg`, `casa-1-d.jpg` | Conor Luddy, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Havana%2C_Cuba_%28Unsplash_7doA6NtpVSc%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `casa-2.jpg` | Darius Soodmand, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vintage_car_parked_in_front_of_old_buildings_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `casa-3.jpg` | Eva Blue, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vintage_car_driving_in_Centro_Havana_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `contacto.jpg`, `contacto-grande.jpg` | Carlos Martinez, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dark_staircase_with_sun-lit_doors_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `intro/photo.jpg`, `intro/photo-large.jpg`, social cards | Dennis Schmidt (@dmrschmidt), [Unsplash](https://unsplash.com/photos/a-man-standing-on-the-side-of-a-road-next-to-the-ocean-0WH3UxAahdg) | [Unsplash License](https://unsplash.com/license) |
+| `timegen/photo.jpg`, `photo-large.jpg`, `photo-glow.jpg`, `photo-day.jpg` | Abhishek Kirloskar, Unsplash | [Unsplash License](https://unsplash.com/license) |
+| `nuxxo/photo.jpg`, `photo-large.jpg`, `photo-glow.jpg` | Gabriel Gurrola, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Porsche_911_on_a_rainy_evening_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `acm/photo.jpg`, `photo-large.jpg`, `photo-glow.jpg` | Inspiration de, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Inspiration_de_2015_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `nido/photo.jpg`, `photo-large.jpg`, `photo-glow.jpg` | Linhao Zhang, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Havana%2C_Cuba_%28Unsplash_oiHMpOha7QI%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `nido/house-1.jpg`, `house-1-b.jpg`, `house-1-d.jpg` | Conor Luddy, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Havana%2C_Cuba_%28Unsplash_7doA6NtpVSc%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `nido/house-2.jpg` | Darius Soodmand, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vintage_car_parked_in_front_of_old_buildings_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `nido/house-3.jpg` | Eva Blue, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vintage_car_driving_in_Centro_Havana_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `contact/photo.jpg`, `photo-large.jpg` | Carlos Martinez, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dark_staircase_with_sun-lit_doors_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Car photos in the Nuxxo screenshots | Julian Friedle, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Porsche_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Car photos in the Nuxxo screenshots | Kace Rodriguez, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:San_Mateo_Porsche_%28Unsplash%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `infraestudio.jpg`, `infra-grande.jpg`, `infra-luz.jpg` | Infraestudio, photo provided by the client | All rights reserved |
-| `nido-portada.webp`, `casa-4.jpg` | Cover image of nidocuba.com | All rights reserved |
+| `infraestudio/photo.jpg`, `photo-large.jpg`, `photo-glow.jpg` | Infraestudio, photo provided by the client | All rights reserved |
+| `nido/cover.webp`, `nido/house-4.jpg` | Cover image of nidocuba.com | All rights reserved |
 
 ### Building thumbnails in the Plataforma ACM screenshots
 
@@ -38,9 +38,9 @@ Photos of Buenos Aires from Wikimedia Commons, released under [CC0](https://crea
 
 | Files | Data | License |
 |---|---|---|
-| `cuba.svg`, `habana.svg` | Coastline from [Natural Earth](https://www.naturalearthdata.com/) | Public domain |
-| `barrios.svg`, `barrios.json` | Neighborhoods © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright); municipalities from [geoBoundaries](https://www.geoboundaries.org/) (gbOpen CUB, 2017) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
-| `timegen-mapa.svg`, `timegen-camino.json` | Streets © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| `nido/cuba.svg`, `nido/havana.svg` | Coastline from [Natural Earth](https://www.naturalearthdata.com/) | Public domain |
+| `nido/areas.svg`, `nido/areas.json` | Neighborhoods © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright); municipalities from [geoBoundaries](https://www.geoboundaries.org/) (gbOpen CUB, 2017) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| `timegen/map.svg`, `timegen/route.json` | Streets © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 
 ## Fonts
 

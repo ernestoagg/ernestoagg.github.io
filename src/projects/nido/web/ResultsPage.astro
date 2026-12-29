@@ -1,0 +1,50 @@
+---
+/** The results: the cards, which rearrange as filters are applied, beside the map. */
+import type { PortfolioContent } from '../../../content/types';
+import { listings } from '../listings-data';
+import Icon from '../shared/Icon.astro';
+import ListingSummary from '../shared/ListingSummary.astro';
+import MapAttribution from '../shared/MapAttribution.astro';
+import MapPlane from '../shared/MapPlane.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+---
+
+<div class="nw-view" data-web-view="results">
+  <p class="nw-count">
+    <span>{w.resultCount}</span>
+    <span>{w.vedadoCount}</span>
+    <span>{w.areasCount}</span>
+    <span>{w.filteredCount}</span>
+  </p>
+  <span class="nd-pill nw-sort">
+    {w.relevance}
+    <Icon name="down" />
+  </span>
+  <div class="nw-grid">
+    {listings(w).map((listing, i) => (
+      <div class="nw-card">
+        <div class="nw-content">
+          <ListingSummary listing={listing} seller={w.privateSeller} tapped={i === 0} />
+        </div>
+        <i class="nw-skeleton" />
+        {i === 0 && <i class="nw-outline" />}
+      </div>
+    ))}
+  </div>
+  <div class="nw-map">
+    <MapPlane w={w} />
+    <span class="nw-control expand">
+      <Icon name="expand" />
+    </span>
+    <span class="nw-control zoom">
+      <b>+</b>
+      <b>−</b>
+    </span>
+    <MapAttribution />
+    <i class="nw-map-skeleton"></i>
+  </div>
+</div>

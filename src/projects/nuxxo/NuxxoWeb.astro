@@ -1,0 +1,27 @@
+---
+/** The website on a laptop: one long image per page and the header still on top. */
+import Laptop from '../../components/Laptop.astro';
+import type { Lang } from '../../content/types';
+import { capturesFor, lazyImage } from './captures';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const capture = capturesFor(lang);
+/* requested towards the end */
+const deferred = (name: string) => lazyImage(capture(name), Infinity);
+---
+
+<Laptop>
+  <div class="nx-web">
+    <div class="nx-page" data-page="explore">
+      <img class="nx-scroll" {...deferred('web-explore')} />
+      <i class="nx-tap tap" data-web-tap />
+    </div>
+    <div class="nx-page" data-page="car">
+      <img class="nx-scroll" {...deferred('web-detail')} />
+    </div>
+    <img class="nx-web-header" {...deferred('web-header')} />
+  </div>
+</Laptop>

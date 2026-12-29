@@ -1,0 +1,34 @@
+---
+/** The website on the laptop (1440 x 900): three views under one header. */
+import type { PortfolioContent } from '../../../content/types';
+import FiltersPanel from '../shared/FiltersPanel.astro';
+import AreaSuggestions from './AreaSuggestions.astro';
+import HomePage from './HomePage.astro';
+import ListingPage from './ListingPage.astro';
+import ResultsPage from './ResultsPage.astro';
+import SiteHeader from './SiteHeader.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+---
+
+<div class="nw-site">
+  <HomePage w={w} />
+  <ResultsPage w={w} />
+  <ListingPage w={w} />
+  <SiteHeader w={w} />
+  <AreaSuggestions w={w} />
+  <FiltersPanel w={w} class="nw-panel" />
+
+  <svg class="nw-pointer" viewBox="0 0 24 24">
+    <path
+      d="M5 2.5 V19.5 L9.3 15.6 L12 21.7 L15.3 20.3 L12.6 14.4 H18.4 Z"
+      fill="#111"
+      stroke="#fff"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    ></path>
+  </svg>
+</div>

@@ -1,0 +1,36 @@
+---
+/** The drop-down of the map's search box: what is chosen and the suggestion for what is being typed. */
+import type { PortfolioContent } from '../../../content/types';
+import Icon from '../shared/Icon.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+---
+
+<div class="np-places">
+  <p>
+    <span class="nd-chip" data-chip="havana">
+      {w.havana}
+      <em>×</em>
+    </span>
+    <span class="nd-chip" data-chip="vedado">
+      {w.vedado.name}
+      <em>×</em>
+    </span>
+    <span class="nd-chip" data-chip="miramar">
+      {w.miramar.name}
+      <em>×</em>
+    </span>
+    <b>{w.clear}</b>
+  </p>
+  {(['vedado', 'miramar'] as const).map((district) => (
+    <div class="np-suggested" data-suggested={district}>
+      <Icon name="pin" />
+      <b>{w[district].name}</b>
+      <small>{w[district].area}</small>
+      <i class="tap nd-press" data-tap={`sug-${district}`} />
+    </div>
+  ))}
+</div>

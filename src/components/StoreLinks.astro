@@ -1,0 +1,27 @@
+---
+/**
+ * Links to the app stores. In a scene they sit inside `.scene-links`, with a note read out by screen readers;
+ * in the static version each goes in its own paragraph.
+ */
+interface Props {
+  links: readonly { label: string; href: string }[];
+  newTabNote?: string;
+  paragraphs?: boolean;
+}
+const { links, newTabNote, paragraphs = false } = Astro.props;
+---
+
+{paragraphs
+  ? links.map(({ label, href }) => (
+      <p>
+        <a href={href} target="_blank" rel="noopener">
+          {label}
+        </a>
+      </p>
+    ))
+  : links.map(({ label, href }) => (
+      <a href={href} target="_blank" rel="noopener">
+        {label}
+        <span class="sr-only"> {newTabNote}</span>
+      </a>
+    ))}

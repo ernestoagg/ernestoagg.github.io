@@ -1,0 +1,18 @@
+---
+/** "How it is built": term and description, in the final text of a scene. */
+interface Props {
+  list?: readonly (readonly [string, string])[] | undefined;
+}
+const { list } = Astro.props;
+---
+
+{list && (
+  <dl class="scene-tech">
+    {list.map(([term, description]) => (
+      <>
+        <dt>{term}</dt>
+        <dd>{description}</dd>
+      </>
+    ))}
+  </dl>
+)}

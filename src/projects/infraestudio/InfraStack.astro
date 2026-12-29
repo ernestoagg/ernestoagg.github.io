@@ -1,0 +1,72 @@
+---
+/** The screens of one device: the public site, the order of the projects and the editor until publishing. */
+import type { ImageMetadata } from 'astro';
+import StackScreen from '../../components/screen-stack/StackScreen.astro';
+import {
+  bottomFrom,
+  cropTo,
+  deferredImage,
+  inWindow,
+  lazyImage,
+  placeAt,
+  type ScreenSize,
+} from '../../components/screen-stack/screenshots';
+import type { InfraScreen } from './storyboard';
+
+interface Props {
+  screens: readonly InfraScreen[];
+  size: ScreenSize;
+}
+const { screens, size } = Astro.props;
+
+/* real captures, served as they are */
+const captures = import.meta.glob<ImageMetadata>('../../assets/infraestudio/{web,mobile}-*.webp', {
+  eager: true,
+  import: 'default',
+});
+const capture = (name: string): ImageMetadata => {
+  const image = captures[`../../assets/infraestudio/${name}.webp`];
+  if (!image) throw new Error(`Missing screenshot: ${name}`);
+  return image;
+};
+/* the first screen of each device loads lazily; the scene asks for the rest just before */
+const later = (name: string) => ({ ...deferredImage(capture(name)), decoding: 'async' as const });
+---
+
+<div class="infra-view">
+  {screens.map((screen, i) => {
+    const { shot, box, scroll, fixed, reorder, footerY, toast } = screen;
+    const before = screens[i - 1] ?? screen;
+    return (
+      <StackScreen
+        screen={screen}
+        class={toast && 'has-toast'}
+        slides={
+          box && [before, screen].map((other) => ({ style: inWindow(box, size), ...later(other.shot) }))
+        }
+      >
+        {scroll ? (
+          <img class="infra-long" data-scroll={`${scroll.from} ${scroll.to} ${scroll.by}`} {...later(shot)} />
+        ) : (
+          <img {...(i === 0 ? lazyImage(capture(shot)) : later(shot))} />
+        )}
+        {fixed && <img {...later(fixed)} />}
+        <Fragment slot="over">
+          {reorder && (
+            <div data-reorder={`${reorder.from} ${reorder.to} ${reorder.aside ?? 0}`}>
+              {reorder.rows.map((row) => (
+                <i class="infra-slot" style={placeAt(...row)} />
+              ))}
+              {reorder.rows.map((row) => (
+                <img data-row={row[1]} style={cropTo(row, size)} {...later(shot)} />
+              ))}
+            </div>
+          )}
+          {footerY && <img class="stack-footer" style={bottomFrom(footerY)} {...later(shot)} />}
+          {toast && <img class="infra-toast" {...later(shot)} />}
+        </Fragment>
+      </StackScreen>
+    );
+  })}
+</div>
+<i class="screen-cut" />

@@ -1,0 +1,75 @@
+---
+/** The page of the opened listing: gallery, facts and the contact box. */
+import { Image } from 'astro:assets';
+import type { PortfolioContent } from '../../../content/types';
+import { featuredListing, GALLERY_EXTRAS } from '../listings-data';
+import HouseFacts from '../shared/HouseFacts.astro';
+import Icon from '../shared/Icon.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+const listing = featuredListing(w);
+const lazy = { loading: 'lazy' as const, alt: '' };
+const large = { widths: [480, 1000], sizes: '480px', width: 1000, ...lazy };
+/** grey blocks that cover the page while it loads */
+const bones = ['photo a', 'photo b', 'title', 'facts', 'contact'];
+---
+
+<div class="nw-view" data-web-view="listing">
+  <p class="nw-crumbs">
+    {w.breadcrumbs.map((crumb, i) => (
+      <>
+        {i > 0 && <Icon name="next" />}
+        <span>{crumb}</span>
+      </>
+    ))}
+  </p>
+  <div class="nw-gallery">
+    <div class="nw-gallery-main">
+      <Image src={listing.photo} {...large} />
+    </div>
+    {GALLERY_EXTRAS.map((photo) => (
+      <Image src={photo} widths={[480, 1000]} sizes="240px" width={1000} {...lazy} />
+    ))}
+    <span class="nd-pill nw-all">
+      <Icon name="photos" />
+      {w.seePhotos}
+    </span>
+  </div>
+  <p class="nw-heading">{listing.title}</p>
+  <span class="nw-action save">
+    <Icon name="heart" />
+    {w.save}
+  </span>
+  <span class="nw-action share">
+    <Icon name="share" />
+    {w.share}
+  </span>
+  <p class="nw-location">
+    <Icon name="pin" />
+    {listing.area}
+    <u>{w.seeMap}</u>
+  </p>
+  <p class="nw-usd">{listing.usd}</p>
+  <p class="nw-cup">{w.exchangeRate}</p>
+  <HouseFacts facts={w.houseFacts} />
+  <div class="nw-contact">
+    <i>
+      <Icon name="person" />
+    </i>
+    <b>{w.privateSeller}</b>
+    <small>{w.advertise}</small>
+    <span class="nd-signin">{w.signInToContact}</span>
+    <p>
+      {w.noAccount} <u>{w.createOne}</u>
+    </p>
+  </div>
+  {bones.map((shape) => (
+    <i class={`nw-bone ${shape}`} />
+  ))}
+  <div class="nw-flyer">
+    <Image src={listing.photo} {...large} />
+  </div>
+</div>

@@ -1,0 +1,80 @@
+---
+/** One screen of the app's story: its captures, what is drawn over them and where the finger taps. */
+import measurements from '../../assets/nuxxo/measurements.json';
+import type { Lang } from '../../content/types';
+import { capturesFor, lazyImage } from './captures';
+import { ANALYTICS_BAR_X, STRIPE_SHEET_TOP } from './mockup-data';
+import Signature from './Signature.astro';
+import type { Screen } from './storyboard';
+import StripeSheet from './StripeSheet.astro';
+
+interface Props {
+  lang: Lang;
+  screen: Screen;
+}
+const { lang, screen } = Astro.props;
+const { id, image, kind, at, tap, radius } = screen;
+const capture = capturesFor(lang);
+const lazy = (name: string) => lazyImage(capture(name), at);
+const measured = measurements[lang];
+
+/* a screen that is a bottom sheet rises on its own */
+const sheetTop = new Map(Object.entries(measured.sheets)).get(image);
+const scrolls = screen.scrolls?.map(({ from, to, stop, since }) => [
+  from,
+  to,
+  measured.scroll[stop] - (since ? measured.scroll[since] : 0),
+]);
+
+function tapStyle() {
+  if (!tap) return;
+  const [x = 0, y = 0, width = 0, height = 0] = typeof tap === 'string' ? measured.taps[tap] : tap;
+  /* low controls are pill shaped */
+  const corner = radius ?? (height <= 66 ? height * 0.5 : 18);
+  return `left:${x}px;top:${y}px;width:${width}px;height:${height}px;border-radius:${corner}px`;
+}
+---
+
+<div
+  class:list={['nx-screen', { 'is-black': screen.black }]}
+  data-screen={id}
+  data-sheet-top={kind === 'stripe' ? STRIPE_SHEET_TOP : sheetTop}
+  data-scroll={scrolls && JSON.stringify(scrolls)}
+>
+  {kind === 'explore' && <img {...lazy('app-explore')} />}
+  {kind === 'long' && (
+    <>
+      <img class="nx-long" {...lazy(`f-${image}-long`)} />
+      <img {...lazy(`f-${image}-top`)} />
+      {screen.title && <img data-title {...lazy(`f-${image}-title`)} />}
+      {screen.bottomBarTop && <img style={`top: ${screen.bottomBarTop}px`} {...lazy(`f-${image}-bottom`)} />}
+    </>
+  )}
+  {kind === 'analytics' && (
+    <>
+      <div class="nx-body">
+        <img {...lazy('rental-analytics')} />
+        {ANALYTICS_BAR_X.map((x) => (
+          <i class="nx-month-bar" style={`left: ${(x + 22) / 3 - 13}px`} />
+        ))}
+      </div>
+      <img class="nx-header-tall" {...lazy('rental-header')} />
+      <img class="nx-header-short" {...lazy('rental-header-short')} />
+    </>
+  )}
+  {kind === 'stripe' && (
+    <>
+      <img {...lazy(`f-${image}`)} />
+      <StripeSheet lang={lang} />
+    </>
+  )}
+  {(kind === 'still' || kind === 'signature') && (
+    <>
+      {sheetTop && <i class="nx-veil" />}
+      <img class:list={{ 'nx-sheet': sheetTop }} {...lazy(`f-${image}`)} />
+    </>
+  )}
+  {kind === 'signature' && <Signature />}
+  {tap && <i class="nx-tap tap" data-at={screen.tapAt.toFixed(3)} style={tapStyle()} />}
+  <i class="nx-shade" />
+</div>

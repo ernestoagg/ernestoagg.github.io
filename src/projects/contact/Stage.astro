@@ -1,0 +1,16 @@
+---
+/** One stage of the career: where, in what role and what was done. */
+import type { PortfolioContent } from '../../content/types';
+
+interface Props {
+  stage: PortfolioContent['contacto']['stages'][number];
+  class: string;
+}
+const { stage, class: className } = Astro.props;
+---
+
+<div class={className}>
+  <h3>{stage.name}</h3>
+  <p class="ct-position">{stage.position}</p>
+  <p>{stage.summary}</p>
+</div>

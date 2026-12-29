@@ -1,0 +1,14 @@
+---
+/** The email address as a link; copy-email.ts copies its text. */
+import { EMAIL } from '../../content/links';
+
+interface Props {
+  /** where the focus goes when the scene is entered already at the end */
+  endFocus?: boolean;
+}
+const { endFocus = false } = Astro.props;
+---
+
+<a class="ct-email" href={`mailto:${EMAIL}`} data-email data-end-focus={endFocus || undefined}>
+  {EMAIL}
+</a>

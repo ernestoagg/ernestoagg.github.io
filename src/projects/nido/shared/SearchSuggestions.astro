@@ -1,0 +1,20 @@
+---
+/** The drop-down under the home search box; the first one is picked. */
+import Icon from './Icon.astro';
+
+interface Props {
+  suggestions: readonly (readonly [string, string])[];
+}
+---
+
+<div class="nd-suggestions">
+  {Astro.props.suggestions.map(([place, detail], i) => (
+    <span>
+      <Icon name="pin" />
+      <b>{place}</b>
+      <small>{detail}</small>
+      {i === 0 && <i class="nd-hover" />}
+      {i === 0 && <i class="tap nd-press" data-tap="suggestion" />}
+    </span>
+  ))}
+</div>

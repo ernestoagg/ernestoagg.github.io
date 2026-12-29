@@ -1,0 +1,38 @@
+---
+/** What the map shows up close: the drawing with the good coastline, the outlines and the district names. */
+import drawing from '../../../assets/nido/areas.svg';
+import areas from '../../../assets/nido/areas.json';
+import type { PortfolioContent } from '../../../content/types';
+import { districtLabels, placeStyle } from '../map-data';
+import { HAVANA_VIEW, PLANE } from '../projection';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const outlines = Object.entries(areas.outlines);
+---
+
+<img class="nd-districts" src={drawing.src} width={areas.width} height={areas.height} loading="lazy" alt="" />
+<svg
+  class="nd-outlines"
+  viewBox={`0 0 ${PLANE.width} ${PLANE.height}`}
+  width={PLANE.width}
+  height={PLANE.height}
+>
+  <g data-outlines>
+    {outlines.map(([name, outline]) => (
+      <>
+        <path class="fill" data-fill={name} d={outline.d} />
+        <path class="line" data-line={name} d={outline.d} pathLength="1" />
+      </>
+    ))}
+  </g>
+</svg>
+{districtLabels(Astro.props.w).map(([name, lon, lat, chosen]) => (
+  <span
+    class:list={['nd-place', 'nd-district', { 'is-chosen': chosen }]}
+    style={placeStyle(HAVANA_VIEW, lon, lat)}
+  >
+    {name}
+  </span>
+))}

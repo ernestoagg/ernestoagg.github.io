@@ -1,0 +1,46 @@
+---
+/** The filters of the app: a popover on the web and a bottom sheet on the phone. */
+import type { PortfolioContent } from '../../../content/types';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+  class: string;
+}
+const { w, class: extra } = Astro.props;
+/** which of the features the scene checks */
+const checked = ['backup', undefined, undefined, 'cistern'];
+---
+
+<div class={extra}>
+  <b>{w.bedrooms}</b>
+  <div class="nd-segments">
+    {[w.any, '1+', '2+', '3+', '4+', '5+'].map((label, i) => (
+      <span data-mark={i === 0 ? 'any' : i === 3 ? 'three' : undefined}>
+        {label}
+        {i === 3 && <i class="tap nd-press" data-tap="three" />}
+      </span>
+    ))}
+  </div>
+  <b>{w.bathrooms}</b>
+  <div class="nd-segments">
+    {[w.any, '1+', '2+', '3+'].map((label, i) => (
+      <span class:list={{ 'is-checked': i === 0 }}>{label}</span>
+    ))}
+  </div>
+  <b>{w.others}</b>
+  <div class="nd-features">
+    {w.features.map((label, i) => (
+      <span data-mark={checked[i]}>
+        {label}
+        {checked[i] && <i class="tap nd-press" data-tap={checked[i]} />}
+      </span>
+    ))}
+  </div>
+  <p>
+    <u>{w.reset}</u>
+    <span class="nd-apply">
+      {w.apply}
+      <i class="tap nd-press" data-tap="apply"></i>
+    </span>
+  </p>
+</div>

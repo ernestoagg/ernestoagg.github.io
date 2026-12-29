@@ -1,0 +1,65 @@
+---
+/** What leaves the screen to be read: the traffic light (whole or zone by zone), the observation, a warning. */
+import { deferredImage, lazyImage } from '../../components/screen-stack/screenshots';
+import { screenshot } from './screenshots';
+import { OBSERVATION } from './storyboard';
+
+const image = (name: string) => lazyImage(screenshot(name));
+const deferred = (name: string) => deferredImage(screenshot(name));
+const zones = ['sale', 'proof', 'risk'];
+
+/* one clip per line of the observation text inside its card, so that they are written one by one */
+const textLines = (
+  count: number,
+  text: { top: number; lineHeight: number; left: number; width: number },
+  [, , cardWidth, cardHeight]: readonly number[] = [],
+) =>
+  Array.from({ length: count }, (_, i) => {
+    const y = text.top + i * text.lineHeight;
+    const w = cardWidth ?? 1;
+    const h = cardHeight ?? 1;
+    return [y / h, 1 - (text.left + text.width) / w, 1 - (y + text.lineHeight) / h, text.left / w]
+      .map((v) => (v * 100).toFixed(2))
+      .join(' ');
+  });
+const webLines = textLines(
+  2,
+  { top: 115.3 + 8, lineHeight: 22.5, left: 146, width: 446 },
+  OBSERVATION.web.box,
+);
+const phoneLines = textLines(
+  3,
+  { top: 240.3 + 8, lineHeight: 23.4, left: 17, width: 302 },
+  OBSERVATION.phone.box,
+);
+---
+
+<div class="acm-dim" aria-hidden="true"></div>
+<div class="scene-device acm-light" aria-hidden="true">
+  <img {...image('web-traffic-light')} />
+  {zones.map((zone) => (
+    <i class={`acm-veil ${zone}`} data-veil />
+  ))}
+</div>
+<div class="acm-zones" aria-hidden="true">
+  <img class="acm-zones-title" {...image('mobile-zone-title')} />
+  {zones.map((zone) => (
+    <img class={zone} data-zone {...image(`mobile-zone-${zone}`)} />
+  ))}
+</div>
+
+<div class="scene-device acm-popout observation" aria-hidden="true" data-popout="web-observation">
+  <img {...deferred('web-obs-empty')} />
+  {webLines.map((line) => (
+    <img class="acm-line" data-line={line} {...deferred('web-obs-written')} />
+  ))}
+</div>
+<div class="scene-device acm-popout warning" aria-hidden="true" data-popout="web-warning">
+  <img {...image('web-card-warning')} />
+</div>
+<div class="scene-device acm-popout observation on-phone" aria-hidden="true" data-popout="phone-observation">
+  <img {...deferred('mobile-obs-empty')} />
+  {phoneLines.map((line) => (
+    <img class="acm-line" data-line={line} {...deferred('mobile-obs-written')} />
+  ))}
+</div>

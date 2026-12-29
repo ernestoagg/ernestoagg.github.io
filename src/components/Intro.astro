@@ -1,0 +1,35 @@
+---
+/** The opening shot: the photo of frame 0 full screen, with the name. Behaviour in scripts/intro/. */
+import { Picture } from 'astro:assets';
+import photo from '../assets/intro/photo-large.jpg';
+import { content } from '../content';
+import type { Lang } from '../content/types';
+
+interface Props {
+  lang: Lang;
+}
+const { name, strip } = content[Astro.props.lang];
+---
+
+<div class="intro">
+  <div class="intro-photo">
+    <Picture
+      src={photo}
+      formats={['avif', 'webp']}
+      widths={[1200, 1600, 2408]}
+      sizes="max(100vw, 134vh)"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      quality="high"
+    />
+  </div>
+  <i class="intro-shade"></i>
+  <div class="intro-title" aria-hidden="true">
+    <p class="intro-name">{name}</p>
+    <p>{strip.tagline}</p>
+  </div>
+  <button type="button" class="intro-hint">
+    {strip.hint}
+  </button>
+</div>

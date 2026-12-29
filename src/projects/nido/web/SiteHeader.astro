@@ -1,0 +1,66 @@
+---
+/** The header of the website, with the menu on the home page and the search bar on the results. */
+import logo from '../../../assets/nido/logo-horizontal.svg?raw';
+import type { PortfolioContent } from '../../../content/types';
+import FiltersButton from '../shared/FiltersButton.astro';
+import Icon from '../shared/Icon.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+---
+
+<div class="nw-header">
+  <span class="nw-logo" set:html={logo} />
+  <span class="nw-nav" data-header="menu">
+    <span>{w.buy}</span>
+    <span>{w.rent}</span>
+    <span>{w.agencies}</span>
+    <span>{w.blog}</span>
+  </span>
+  <span class="nw-filterbar" data-header="search">
+    <span class="nw-where" data-pointer="field">
+      <Icon name="search" />
+      <span class="nd-chips">
+        <span data-idle>{w.havana}</span>
+        <span class="nd-chip" data-chip="vedado">
+          {w.vedado.name}
+          <em>×</em>
+        </span>
+        <span class="nd-chip" data-chip="miramar">
+          {w.miramar.name}
+          <em>×</em>
+        </span>
+        <span class="nd-typing" data-typing>
+          <span data-typed-area></span>
+          <i class="nd-cursor"></i>
+        </span>
+      </span>
+      <span class="nd-where-pin">
+        <Icon name="pin" />
+      </span>
+      <i class="tap nd-press" data-tap="field"></i>
+    </span>
+    {[w.buy, w.propertyType, w.price].map((label) => (
+      <span class="nd-pill nw-filter">
+        {label}
+        <Icon name="down" />
+      </span>
+    ))}
+    <FiltersButton w={w} class="nw-filter" tapped />
+    <u class="nw-clear" data-clear>
+      {w.clear}
+    </u>
+  </span>
+  <span class="nw-end">
+    <span class="nd-pill" data-header="menu">
+      {w.publish}
+    </span>
+    <span>{w.signIn}</span>
+    <span class="nw-menu">
+      <Icon name="menu" />
+    </span>
+  </span>
+  <i class="nw-rule"></i>
+</div>

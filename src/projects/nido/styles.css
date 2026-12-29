@@ -1,0 +1,52 @@
+/* The stage of the Nido scene: devices, title over the photo, scroll length and captions. */
+
+/* the laptop and the phone */
+.nd-laptop {
+  z-index: 1;
+  top: 46%;
+  isolation: isolate;
+}
+.nd-phone {
+  z-index: 1;
+}
+[data-scene='nido'].is-narrow .scene-light img {
+  object-position: 30% 50%;
+}
+
+/* the sunny street reaches the bottom: the foot of the photo darkens, as on a film print, and leaves with the title */
+[data-scene='nido'] .scene-title::before {
+  left: calc(-1 * clamp(1.25rem, 4vw, 3.5rem));
+  right: -1.25rem;
+  bottom: calc(-1 * clamp(1.75rem, 7vh, 4rem));
+  width: auto;
+  height: clamp(14rem, 34vh, 20rem);
+  background: linear-gradient(#0000, #0002 28%, #0006 50%, #000a 70%, #000d);
+}
+[data-scene='nido'] .scene-hint {
+  z-index: 2;
+}
+
+/* in portrait the title sits higher and the hint goes under it */
+[data-scene='nido'].is-narrow .scene-title::before {
+  bottom: calc(-1 * clamp(1.75rem, 7vh, 4rem) - 2.5rem);
+  height: 26rem;
+  background: linear-gradient(#0000, #0006 30%, #000b 48%, #000c 75%, #000d);
+}
+
+/* a longer scroll than the other scenes */
+[data-scene='nido'] .scene-track {
+  height: 875%;
+}
+[data-scene='nido'] .scene-stage {
+  height: calc(100% / 8.75);
+}
+
+/* the notes are specific and need some width, also under the laptop */
+[data-scene='nido'] .scene-note,
+[data-scene='nido']:not(.is-narrow) .scene-caption.is-below .scene-note {
+  max-width: 44ch;
+}
+
+[data-scene='nido'].is-narrow .scene-caption {
+  bottom: 4svh;
+}

@@ -1,0 +1,29 @@
+---
+/** The rest of the home search box: where (typed by the scene), kind of property and the button. */
+import type { PortfolioContent } from '../../../content/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+  placeholder: string;
+}
+const { w, placeholder } = Astro.props;
+---
+
+<span class="nd-field">
+  <Icon name="search" />
+  <span class="nd-placeholder">{placeholder}</span>
+  <span class="nd-typed">
+    <span data-typed></span>
+    <i class="nd-cursor"></i>
+  </span>
+</span>
+<span class="nd-types">
+  {w.types}
+  <Icon name="down" />
+</span>
+<span class="nd-submit">
+  <Icon name="search" />
+  {w.search}
+  <i class="tap nd-press" data-tap="search"></i>
+</span>

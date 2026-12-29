@@ -1,0 +1,37 @@
+---
+/** The whole portfolio without JavaScript or WebGL: the photos in a row, each with its texts. */
+import { Image } from 'astro:assets';
+import { content } from '../content';
+import type { Lang } from '../content/types';
+import type { Frame } from '../projects/registry';
+
+interface Props {
+  lang: Lang;
+  frames: Frame[];
+}
+const { lang, frames } = Astro.props;
+const { name, strip } = content[lang];
+---
+
+<section class="static-list" aria-label={strip.projects}>
+  <p class="static-name">{name}</p>
+  <p>{strip.tagline}</p>
+  <ul>
+    {frames.map(({ id, photo, name, tagline, Scene }) =>
+      Scene ? (
+        <li id={id}>
+          <Image
+            src={photo}
+            alt=""
+            width={640}
+            widths={[320, 640, 960]}
+            sizes="(max-width: 600px) 78vw, 320px"
+          />
+          <h2>{name}</h2>
+          {tagline && <p>{tagline}</p>}
+          <Scene lang={lang} staticOnly />
+        </li>
+      ) : null,
+    )}
+  </ul>
+</section>

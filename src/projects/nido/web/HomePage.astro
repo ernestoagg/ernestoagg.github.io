@@ -1,0 +1,46 @@
+---
+/** The home page: headline and search box over the cover photo. */
+import { Image } from 'astro:assets';
+import cover from '../../../assets/nido/cover.webp';
+import type { PortfolioContent } from '../../../content/types';
+import Icon from '../shared/Icon.astro';
+import SearchFields from '../shared/SearchFields.astro';
+import SearchSuggestions from '../shared/SearchSuggestions.astro';
+import SearchTabs from '../shared/SearchTabs.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+---
+
+<div class="nw-view" data-web-view="home">
+  <div class="nw-hero">
+    <Image src={cover} widths={[1000, 1600]} sizes="800px" width={1600} loading="lazy" alt="" />
+    <p class="nw-headline">
+      {w.headline[0]}
+      <br />
+      {w.headline[1]}
+    </p>
+    <p class="nw-subheadline">
+      {w.subheadline[0]}
+      <br />
+      {w.subheadline[1]}
+    </p>
+  </div>
+  <div class="nw-search">
+    <SearchTabs w={w} />
+    <span class="nw-shortcuts">
+      <span>
+        <Icon name="pin" />
+        {w.nearMe}
+      </span>
+      <span>
+        <Icon name="map" />
+        {w.searchOnMap}
+      </span>
+    </span>
+    <SearchFields w={w} placeholder={w.where} />
+  </div>
+  <SearchSuggestions suggestions={w.suggestions} />
+</div>

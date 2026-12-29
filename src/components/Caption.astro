@@ -1,0 +1,14 @@
+---
+/** One caption of a scene and, if it has one, its technical note underneath: they come and go together. */
+interface Props {
+  text: string;
+  note?: string | undefined;
+  class?: string;
+}
+const { text, note, class: extra } = Astro.props;
+---
+
+<p class:list={['scene-caption', extra]}>
+  {text}
+  {note && <span class="scene-note">{note}</span>}
+</p>

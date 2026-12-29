@@ -1,0 +1,58 @@
+---
+/** The list of results, which scrolls under its header. */
+import type { PortfolioContent } from '../../../content/types';
+import { listings } from '../listings-data';
+import FiltersButton from '../shared/FiltersButton.astro';
+import Icon from '../shared/Icon.astro';
+import ListingSummary from '../shared/ListingSummary.astro';
+import TopBar from './TopBar.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+---
+
+<div class="np-view" data-phone-view="results">
+  <div class="np-scroller">
+    <p class="np-count">
+      <span>{w.forSale}</span>
+      <span>{w.shortCount}</span>
+    </p>
+    <span class="nd-pill np-sort">
+      {w.relevance}
+      <Icon name="down" />
+    </span>
+    {listings(w).map((listing) => (
+      <div class="np-card">
+        <ListingSummary listing={listing} seller={w.privateSeller} />
+      </div>
+    ))}
+  </div>
+  <div class="np-top">
+    <TopBar>
+      <span class="nd-chips">
+        <span data-summary>{w.havana}</span>
+      </span>
+      <span class="nd-where-pin">
+        <Icon name="pin" />
+      </span>
+    </TopBar>
+    <div class="np-filters">
+      <FiltersButton w={w} />
+      <span class="nd-pill">
+        {w.buy}
+        <Icon name="down" />
+      </span>
+      <span class="nd-pill">
+        {w.propertyType}
+        <Icon name="down" />
+      </span>
+    </div>
+  </div>
+  <span class="np-showmap">
+    <Icon name="map" />
+    {w.mapButton}
+    <i class="tap nd-press" data-tap="map"></i>
+  </span>
+</div>

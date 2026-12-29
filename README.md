@@ -12,21 +12,48 @@ Each frame of the strip opens a scene (Nuxxo, Plataforma ACM, Nido, TimeGen and 
 npm install
 npm run dev      # local dev server
 npm run check    # astro check (types)
+npm run format   # Prettier over the whole project
 npm run build    # static output in dist/
 npm run preview  # serve the build
 ```
 
 Requires Node 22.12 or newer. The scripts disable Astro telemetry.
 
-## Structure
+## Architecture
 
-- `src/pages/` — `/` and `/en/`; both render the same component.
-- `src/content/carrete.ts` — all copy, in both languages. A key missing in one of them is a type error.
-- `src/components/carrete/` — the page (`Carrete.astro`) and one component per scene.
-- `src/scripts/carrete/` — the strip (WebGL2 and shaders), its motion, and the scroll timeline of each scene.
-- `src/styles/` — the strip and scene styles.
-- `src/assets/carrete/` — photos, screenshots and maps used by the site. `scripts/preparar-carrete.mjs` regenerates them from an external folder of sources that is not included in this repository.
-- `public/` — favicon, CV PDFs, social cards, `robots.txt` and `sitemap.xml` (written by hand: update it if a page is added).
+```
+src/
+  pages/        /, /en/ and 404: thin, they only choose a component and a language
+  layouts/      <html> and <head>
+  content/      every visible text (es.ts, en.ts; a missing key is a type error) and external links
+  components/   what every page and scene shares: strip, intro, scene dialog, devices, captions
+  projects/     one folder per frame: markup, scroll scene, storyboard and styles
+    registry.ts   the frames of the strip, in order
+    scenes.ts     id -> scene factory, for the browser
+  scripts/
+    main.ts       wires everything; falls back to the static list if it fails
+    strip/        input modules and the loop that moves the film
+    motion/       spring and gesture physics, with their constants
+    film/         WebGL2 drawing and shaders
+    intro/        the opening shot
+    scene/        opening, closing and scrolling a scene
+    lib/          small helpers (math, DOM, storage)
+  styles/       shared styles; each project keeps its own next to it
+  assets/       images and maps, one folder per project
+public/         favicon, CV PDFs, social cards, robots.txt and sitemap.xml
+```
+
+**From input to pixels.** Wheel, pointer, keyboard and click modules (`scripts/strip/*-input.ts`) only translate events into calls on the `Strip`. The strip owns the animation loop: it advances the spring (`scripts/motion/`) and asks the film (`scripts/film/`) to draw at that position. History and `#id` addresses live in `strip/navigation.ts`; the strip knows nothing about them.
+
+**Scene lifecycle.** Each scene is a `<dialog>` (`components/SceneDialog.astro`) plus a factory `(dialog) => Scene`. `scene/opening.ts` grows the frame into the dialog and closes it again. A scroll scene (`scene/scroll-scene.ts`) is given `measure()` for layout and `paint(screens, veil, still)`: what is shown is a pure function of how far the dialog is scrolled, in screen heights.
+
+## Adding a project
+
+1. Add its texts to `src/content/es.ts`, `en.ts` and `types.ts`.
+2. Put `photo.jpg` (frame), `photo-large.jpg` and `photo-glow.jpg` (scene) in `src/assets/<id>/`.
+3. Create `src/projects/<id>/` with `<Name>.astro` (a `SceneDialog`; with `staticOnly`, just its texts), `scene.ts` (a factory returning `createScrollScene(...)`), `storyboard.ts` and `styles.css`. `projects/timegen/` is the reference.
+4. Add its line to `projects/registry.ts` (order, photo, name) and to `projects/scenes.ts`. The type checker reports a missing scene.
+5. Add the sources of its images to `CREDITS.md`.
 
 ## Social cards
 

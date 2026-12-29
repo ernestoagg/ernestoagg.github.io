@@ -1,0 +1,12 @@
+/* The finger on a mock-up: hidden until the scene flashes it (pulse() in scripts/lib/math.ts). */
+.tap {
+  position: absolute;
+  opacity: 0;
+}
+/* A round fingertip centred on its own left / top. Each scene gives it its colours. */
+.tap-dot {
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+}

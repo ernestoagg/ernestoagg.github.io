@@ -1,0 +1,15 @@
+/* Colours, shadows and distances that repeat across the site. */
+:root {
+  --cream: #efe6cf;
+  --muted: #9d978a;
+  /* secondary text over photos, and the dimmer one of fine print and notes */
+  --soft: #d5cebd;
+  --dim: #b9b3a5;
+  /* text over a photo: the big title, and small text */
+  --shadow-title: 0 1px 18px #000c, 0 0 3px #0008;
+  --shadow-caption: 0 1px 14px #000, 0 0 3px #000;
+  --shadow-small: 0 0 12px #000, 0 0 3px #000;
+  /* margins of what sits in the corners */
+  --edge-side: clamp(1.25rem, 4vw, 3.5rem);
+  --edge-bottom: clamp(1.75rem, 7vh, 4rem);
+}

@@ -1,0 +1,14 @@
+---
+/** A link that opens in a new tab, with a note for screen readers if given. */
+interface Props {
+  href: string;
+  label: string;
+  note?: string | undefined;
+}
+const { href, label, note } = Astro.props;
+---
+
+<a href={href} target="_blank" rel="noopener">
+  {label}
+  {note && <span class="sr-only"> {note}</span>}
+</a>

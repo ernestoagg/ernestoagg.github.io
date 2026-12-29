@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { PortfolioContent } from '../../../content/types';
+import { CARD_PHOTO, featuredListing } from '../listings-data';
+import HouseFacts from '../shared/HouseFacts.astro';
+import Icon from '../shared/Icon.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+const listing = featuredListing(w);
+---
+
+<div class="np-view" data-phone-view="listing">
+  <div class="np-gallery">
+    <Image src={listing.photo} {...CARD_PHOTO} />
+    <span class="np-back">
+      <Icon name="previous" />
+      <i class="tap nd-press" data-tap="back"></i>
+    </span>
+    <span class="nd-pill np-all">1 / 12</span>
+  </div>
+  <p class="np-heading">{listing.title}</p>
+  <p class="np-location">
+    <Icon name="pin" />
+    {listing.area}
+  </p>
+  <p class="np-usd">{listing.usd}</p>
+  <p class="np-cup">{w.exchangeRate}</p>
+  <HouseFacts facts={w.houseFacts} class="np-facts" />
+  <div class="np-foot">
+    <b>{w.privateSeller}</b>
+    <small>{w.advertise}</small>
+    <span class="nd-signin">{w.contact}</span>
+  </div>
+</div>

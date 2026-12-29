@@ -1,0 +1,25 @@
+---
+/** CV, contact and the other language, over the strip. */
+import { content } from '../content';
+import type { Lang } from '../content/types';
+
+interface Props {
+  lang: Lang;
+}
+const { common, cv, other } = content[Astro.props.lang];
+---
+
+<header class="site-header">
+  <nav aria-label={common.mainNav}>
+    <a href={cv} target="_blank" rel="noopener">
+      {common.downloadCv}
+      <span class="sr-only"> {common.newTab}</span>
+    </a>
+    <a href="#contacto" data-contact>
+      {common.contact}
+    </a>
+    <a href={content[other.lang].path} lang={other.lang} hreflang={other.lang} data-lang-switch>
+      {other.label}
+    </a>
+  </nav>
+</header>

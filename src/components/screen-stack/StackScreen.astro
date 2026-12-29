@@ -1,0 +1,37 @@
+---
+/**
+ * One screen of a stack. The default slot holds its screenshot, `over` whatever goes above the sliding window.
+ * `slides` are the two images of that window: the previous screenshot and this one.
+ */
+import '../../styles/tap.css';
+import { placeAt, type StackedScreen } from './screenshots';
+
+interface Props {
+  screen: StackedScreen;
+  slides?: Record<string, unknown>[] | undefined;
+  class?: string | false | undefined;
+}
+const { screen, slides, class: extra } = Astro.props;
+const { at, mode, duration, shift, box, taps } = screen;
+---
+
+<div
+  class:list={['stack-screen', extra]}
+  data-at={at}
+  data-mode={mode}
+  data-duration={duration}
+  data-shift={shift}
+>
+  <slot />
+  {box && slides && (
+    <div class="stack-window" style={placeAt(...box)}>
+      {slides.map((image) => (
+        <img {...image} />
+      ))}
+    </div>
+  )}
+  <slot name="over" />
+  {taps?.map(([tapAt, ...area]) => (
+    <i class="tap stack-tap" data-tap-at={tapAt} style={placeAt(...area)} />
+  ))}
+</div>

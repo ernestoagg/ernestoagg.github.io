@@ -1,0 +1,478 @@
+/* The website on the phone (402 x 874). */
+
+/* the phone, in the colours of this scene */
+[data-scene='nido'] .phone {
+  box-shadow:
+    inset 0 0 0 1px #b4a69a80,
+    inset 0 2px 2px #ffffff4d,
+    inset 0 -2px 2px #0008,
+    0 0 0 1px #0b0a0a,
+    -2px 0 5px -1px #e8c9924d,
+    2px 0 5px -1px #c9d6ee55,
+    0 0 100px -14px #c9d6ee40;
+}
+[data-scene='nido'] .phone-status {
+  color: var(--ink);
+}
+[data-scene='nido'] .phone-screen .phone-status svg {
+  width: 80px;
+  height: 14px;
+}
+[data-scene='nido'] .phone-home {
+  background: #0e1a2bcc;
+}
+[data-scene='nido'] .phone-glare {
+  background: linear-gradient(112deg, #fff0 30%, #ffffff0a 42%, #fff0 62%), #04070c0d;
+}
+
+/* the views */
+.np-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  will-change: transform;
+}
+.np-view > * {
+  position: absolute;
+}
+.np-header {
+  left: 0;
+  top: 0;
+  width: 402px;
+  height: 124px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 56px 18px 0;
+  background: #fff;
+  border-bottom: 1px solid var(--rule);
+}
+.np-view > .np-header {
+  position: absolute;
+}
+[data-scene='nido'] .phone-screen .np-mark svg {
+  width: 44px;
+  height: 35px;
+}
+.np-where {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--rule);
+  border-radius: 23px;
+  box-shadow: 0 3px 12px #0e1a2b14;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  white-space: nowrap;
+  position: relative;
+}
+.np-where svg:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.np-menu {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 23px;
+  background: var(--fog);
+}
+
+/* home */
+.np-hero {
+  left: 10px;
+  top: 132px;
+  width: 382px;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(#35619f, #4a79b5 45%, #8fb4da);
+}
+.np-hero img {
+  position: absolute;
+  left: -70px;
+  top: 118px;
+  width: 620px;
+  max-width: none;
+  height: auto;
+}
+.np-hero p {
+  position: absolute;
+  left: 22px;
+  top: 26px;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 39px;
+}
+.np-search {
+  left: 18px;
+  top: 548px;
+  width: 366px;
+  height: 260px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 10px 34px #0e1a2b30;
+}
+.np-search > * {
+  position: absolute;
+  left: 14px;
+  width: 338px;
+}
+.np-search .nd-tabs {
+  top: 14px;
+  font-size: 14px;
+}
+.np-search .nd-tabs span {
+  flex: 1;
+}
+.np-search .nd-field {
+  top: 74px;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  font-size: 16px;
+}
+.np-search .nd-placeholder {
+  left: 44px;
+}
+.np-search .nd-types {
+  top: 134px;
+  height: 48px;
+  justify-content: space-between;
+  padding: 0 16px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.np-search .nd-submit {
+  top: 192px;
+  height: 54px;
+}
+.np-view .nd-suggestions {
+  left: 18px;
+  bottom: 256px;
+  width: 366px;
+  font-size: 16px;
+}
+
+/* results */
+.np-scroller {
+  left: 0;
+  top: 190px;
+  width: 402px;
+  padding: 20px 22px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: 22px;
+  will-change: transform;
+}
+.np-count {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+  padding-right: 14px;
+}
+.np-sort {
+  width: 150px;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.np-card {
+  grid-column: 1 / -1;
+}
+.np-card .nd-photo {
+  height: 270px;
+}
+.np-top {
+  left: 0;
+  top: 0;
+  width: 402px;
+  height: 190px;
+  background: #fff;
+  border-bottom: 1px solid var(--rule);
+}
+.np-filters {
+  position: absolute;
+  left: 22px;
+  top: 135px;
+  display: flex;
+  gap: 9px;
+  font-size: 14.5px;
+}
+.np-showmap {
+  left: 131px;
+  top: 776px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  width: 140px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px #0e1a2b52;
+}
+
+/* map */
+.np-map {
+  inset: 0;
+  background: #c0cbd0;
+}
+
+/* a narrower framing than on the web */
+.np-map .nd-plane {
+  position: absolute;
+  top: 78px;
+  left: -74px;
+}
+.np-view > .nd-attribution {
+  left: 12px;
+  bottom: 34px;
+}
+.np-preview {
+  left: 16px;
+  right: 16px;
+  top: 660px;
+  height: 118px;
+  padding: 10px 10px 10px 130px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 28px #0e1a2b40;
+  opacity: 0;
+  font-size: 13px;
+  color: var(--slate);
+}
+.np-preview img {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 108px;
+  height: 98px;
+  border-radius: 13px;
+  object-fit: cover;
+}
+.np-preview p {
+  line-height: 1.4;
+}
+[data-scene='nido'] .np-preview .nd-title {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+[data-scene='nido'] .np-preview .nd-price {
+  margin-top: 8px;
+}
+
+/* listing */
+.np-gallery {
+  left: 0;
+  top: 54px;
+  width: 402px;
+  height: 326px;
+}
+.np-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-back {
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 2px 10px #0e1a2b33;
+}
+.np-all {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  height: 32px;
+  padding: 0 13px;
+  font-size: 13px;
+}
+.np-heading {
+  left: 22px;
+  top: 400px;
+  font-size: 25px;
+  font-weight: 800;
+}
+.np-location {
+  left: 22px;
+  top: 440px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  color: var(--navy);
+}
+.np-usd {
+  left: 22px;
+  top: 478px;
+  font-size: 28px;
+  font-weight: 800;
+}
+.np-cup {
+  left: 22px;
+  top: 516px;
+  font-size: 13.5px;
+  color: var(--slate);
+}
+.np-facts {
+  left: 18px;
+  top: 554px;
+  width: 366px;
+  grid-template-columns: 1fr 1fr;
+}
+.np-facts span {
+  height: 84px;
+  padding: 14px 16px;
+  gap: 9px;
+}
+.np-foot {
+  left: 0;
+  right: 0;
+  top: 760px;
+  bottom: 0;
+  border-top: 1px solid var(--rule);
+  background: #fff;
+}
+.np-foot > * {
+  position: absolute;
+}
+.np-foot > b {
+  left: 22px;
+  top: 18px;
+  font-weight: 800;
+}
+.np-foot > small {
+  left: 22px;
+  top: 42px;
+  font-size: 13px;
+  color: var(--slate);
+}
+.np-foot .nd-signin {
+  right: 20px;
+  top: 16px;
+  width: 170px;
+  height: 52px;
+}
+.np-map [data-place='Mariel'] {
+  display: none;
+}
+
+/* filters sheet */
+.np-view > .np-filter-button {
+  position: absolute;
+  left: 18px;
+  right: auto;
+  width: max-content;
+  top: 140px;
+  background-color: #fff;
+  box-shadow: 0 3px 12px #0e1a2b2e;
+}
+.np-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 26, 43, 0.35);
+  opacity: 0;
+}
+.np-view > .np-sheet {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  white-space: normal;
+}
+
+/* the listings that do not pass the filters: the second, third and fifth */
+.is-filtered .np-card:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(5)) {
+  display: none;
+}
+.np-view > .np-outside {
+  left: 200px;
+  top: 560px;
+}
+.np-where .nd-chips {
+  flex: 1;
+}
+.np-where .nd-where-pin {
+  flex: none;
+}
+.np-where.is-focused {
+  border-color: var(--ink);
+}
+.np-add-place {
+  display: none;
+  color: var(--slate);
+  font-weight: 600;
+}
+.np-view > .np-places {
+  left: 31px;
+  top: 118px;
+  width: 340px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 16px 40px #0e1a2b47;
+  opacity: 0;
+}
+.np-places p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+.np-places p .nd-chip {
+  height: 34px;
+  padding: 0 11px 0 13px;
+  border-radius: 17px;
+  font-size: 14px;
+}
+[data-scene='nido'] .np-places p b {
+  margin-left: 4px;
+  font-size: 14px;
+  color: var(--slate);
+}
+.np-suggested {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 14px;
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  white-space: nowrap;
+  color: var(--slate);
+}
+.np-suggested b {
+  color: var(--ink);
+  font-size: 15px;
+}
+.np-suggested small {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}

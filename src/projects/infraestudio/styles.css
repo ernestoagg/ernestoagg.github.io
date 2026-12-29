@@ -1,0 +1,71 @@
+/* Inside Infraestudio. What it shares with the other stacked screenshots: components/screen-stack/screen-stack.css. */
+[data-scene='infraestudio'] .scene-track {
+  height: 990%;
+}
+[data-scene='infraestudio'] .scene-stage {
+  height: calc(100% / 9.9);
+}
+
+/* the interface is light: the laptop's edge has hardly any halo, so as not to glare on black */
+[data-scene='infraestudio'] .laptop-lid {
+  box-shadow:
+    inset 0 0 0 1px #ffffff40,
+    0 0 0 1px #000,
+    0 0 90px -30px #fff3;
+}
+.infra-view {
+  position: absolute;
+  inset: 0;
+}
+.stack-web img.infra-long {
+  height: 1284px;
+  will-change: transform;
+}
+
+/* the phone: its own status bar, light like the site, and the page below */
+[data-scene='infraestudio'] .phone-screen {
+  background: #fffffc;
+  color: #111;
+  font-family: system-ui, sans-serif;
+}
+[data-scene='infraestudio'] .phone-home {
+  background: #0000008c;
+}
+[data-scene='infraestudio'] .stack-phone {
+  background: #fffffc;
+}
+/* the pages that scroll are taller than the screen */
+[data-scene='infraestudio'] .stack-phone img.infra-long {
+  height: auto;
+  will-change: transform;
+}
+/* the toast, brought down to where it shows whole */
+[data-scene='infraestudio'] .stack-phone img.infra-toast {
+  top: -26px;
+  clip-path: inset(796px 18px 28px 18px);
+}
+
+/* the capture underneath must not show its own copy of the toast */
+[data-scene='infraestudio'] .stack-phone .has-toast {
+  background: #f6f6f4;
+}
+[data-scene='infraestudio'] .stack-phone .has-toast > img:first-child {
+  clip-path: inset(0 0 84px 0);
+}
+
+/* the rows that change places, over the gap they leave */
+.stack-screen [data-reorder] {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+.infra-slot {
+  position: absolute;
+  background: #f6f6f4;
+}
+/* the finger */
+[data-scene='infraestudio'] .stack-tap {
+  z-index: 2;
+  background: #00000033;
+  border-radius: 6px;
+}

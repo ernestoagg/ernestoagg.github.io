@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import cover from '../../../assets/nido/cover.webp';
+import type { PortfolioContent } from '../../../content/types';
+import SearchFields from '../shared/SearchFields.astro';
+import SearchSuggestions from '../shared/SearchSuggestions.astro';
+import SearchTabs from '../shared/SearchTabs.astro';
+import TopBar from './TopBar.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+---
+
+<div class="np-view" data-phone-view="home">
+  <TopBar>{w.municipality}</TopBar>
+  <div class="np-hero">
+    <Image src={cover} widths={[1000, 1600]} sizes="760px" width={1600} loading="lazy" alt="" />
+    <p>
+      {w.headline[0]}
+      <br />
+      {w.headline[1]}
+    </p>
+  </div>
+  <div class="np-search">
+    <SearchTabs w={w} />
+    <SearchFields w={w} placeholder={w.whereShort} />
+  </div>
+  <SearchSuggestions suggestions={w.suggestions} />
+</div>

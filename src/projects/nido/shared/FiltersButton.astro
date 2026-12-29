@@ -1,0 +1,20 @@
+---
+/** The "Filters" pill; once applied it counts how many are set. */
+import type { PortfolioContent } from '../../../content/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+  class?: string;
+  /** the finger presses it */
+  tapped?: boolean;
+}
+const { w, class: extra, tapped = false } = Astro.props;
+---
+
+<span class:list={['nd-pill', extra]} data-filters>
+  <Icon name="filters" />
+  <span data-off>{w.filters}</span>
+  <span data-on>{`${w.filters} · 3`}</span>
+  {tapped && <i class="tap nd-press" data-tap="filters" />}
+</span>

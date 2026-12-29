@@ -1,0 +1,97 @@
+/* The film: canvas, one button per frame and what is written under them. */
+#strip {
+  display: none;
+}
+.js,
+.js body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.js #strip {
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.js #strip.dragging,
+.js #strip.dragging button {
+  cursor: grabbing;
+}
+.js .static-list {
+  display: none;
+}
+#strip canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+#strip button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--frame-w);
+  height: var(--frame-h);
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#strip button[aria-current] {
+  cursor: inherit;
+}
+#strip button:focus-visible {
+  outline-offset: 2px;
+}
+
+.strip-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--label-top);
+  padding: 0 1.5rem;
+  text-align: center;
+  pointer-events: none;
+}
+.view-link {
+  display: inline-block;
+  margin-top: 0.7rem;
+  padding: 0.35rem 0.2rem;
+  font-size: 0.875rem;
+  color: var(--cream);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: #efe6cf59;
+  pointer-events: auto;
+}
+.view-link:hover,
+.view-link:focus-visible {
+  text-decoration-color: var(--cream);
+}
+#strip button[aria-current][data-opens] {
+  cursor: pointer;
+}
+.label .label-name {
+  font-size: clamp(1.375rem, 1.2rem + 0.4vw, 1.625rem);
+  font-weight: 500;
+  font-stretch: 108%;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.label .label-name + .label-tagline {
+  margin-top: 0.45rem;
+}
+.label .label-tagline {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  text-wrap: balance;
+}

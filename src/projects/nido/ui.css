@@ -1,0 +1,417 @@
+/* What the website looks like on both devices: type, search box, cards, pills and filters. */
+[data-scene='nido'] {
+  --ink: #0e1a2b;
+  --navy: #24324a;
+  --slate: #4a5b75;
+  --rule: #e3e8ef;
+  --fog: #f2f4f7;
+  --blue: #0b5fa5;
+}
+
+/* what the website looks like, on both devices */
+[data-scene='nido'] :is(.nw-site, .phone-screen) {
+  font-family: 'Nunito Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+[data-scene='nido'] :is(.nw-site, .phone-screen) :is(p, b, small) {
+  margin: 0;
+  letter-spacing: 0;
+}
+[data-scene='nido'] :is(.nw-site, .phone-screen) i {
+  font-style: normal;
+}
+[data-scene='nido'] :is(.nw-site, .phone-screen) svg {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+[data-scene='nido'] :is(.nw-site, .phone-screen) img {
+  display: block;
+}
+.nd-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 43px;
+  padding: 0 20px;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  background: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* home search box */
+.nd-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 26px;
+  background: var(--fog);
+  color: var(--slate);
+  font-weight: 700;
+}
+.nd-tabs span {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 38px;
+  border-radius: 19px;
+}
+.nd-tabs .is-active {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 6px #0e1a2b24;
+}
+.nw-shortcuts > span,
+.nd-types {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nd-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--slate);
+  white-space: nowrap;
+}
+.nd-placeholder {
+  position: absolute;
+  left: 30px;
+}
+.nd-typed {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: pre;
+}
+.nd-cursor {
+  width: 2px;
+  height: 20px;
+  margin-left: 2px;
+  background: var(--blue);
+  opacity: 0;
+}
+.nd-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* the finger on a button: the button itself darkens */
+.nd-press {
+  inset: 0;
+  background: #0000004a;
+}
+.nd-suggestions {
+  left: 272px;
+  bottom: 156px;
+  width: 500px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 36px #0e1a2b38;
+  opacity: 0;
+  white-space: nowrap;
+}
+.nd-suggestions > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 14px;
+  color: var(--slate);
+  isolation: isolate;
+}
+.nd-suggestions b {
+  color: var(--ink);
+  font-weight: 700;
+}
+[data-scene='nido'] .nd-suggestions small {
+  margin-left: auto;
+  font-size: 13px;
+}
+.nd-hover {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 12px;
+  background: #e9eef5;
+  opacity: 0;
+}
+
+/* listing cards */
+.nd-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 17px;
+  background: var(--fog);
+}
+.nd-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-scene='nido'] .nd-save svg {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 25px;
+  height: 25px;
+  color: #fff;
+  fill: #0e1a2b66;
+}
+.nd-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.nd-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: #ffffff8c;
+}
+.nd-dots i:first-child {
+  background: #fff;
+}
+[data-scene='nido'] :is(.nw-card, .np-card) p {
+  overflow: hidden;
+  margin-top: 3px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--slate);
+  font-size: 15px;
+}
+[data-scene='nido'] :is(.nw-card, .np-card) .nd-title {
+  margin-top: 11px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+[data-scene='nido'] :is(.nw-card, .np-card) .nd-price {
+  margin-top: 8px;
+  color: var(--slate);
+  font-size: 13.5px;
+}
+[data-scene='nido'] .nd-price b {
+  margin-right: 10px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+}
+.nd-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.nd-facts span {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 17px;
+  border-radius: 17px;
+  background: var(--fog);
+  font-size: 15px;
+}
+[data-scene='nido'] .nd-facts svg {
+  width: 23px;
+  height: 23px;
+}
+.nd-signin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 27px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* the result counts are stacked: one shows at a time */
+:is(.nw-count, .np-count) {
+  display: grid;
+}
+:is(.nw-count, .np-count) > span {
+  grid-area: 1 / 1;
+}
+:is(.nw-count, .np-count) > span + span {
+  opacity: 0;
+}
+
+/* chosen districts as tags, and what is being typed */
+.nd-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.nd-chip {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 8px 0 10px;
+  border-radius: 14px;
+  background: #e9eef5;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.nd-chip em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--slate);
+}
+.nd-typing {
+  display: none;
+  align-items: center;
+}
+.nd-typing .nd-cursor {
+  opacity: 1;
+}
+.nd-where-pin {
+  display: grid;
+  margin-left: auto;
+}
+
+/* filters button and panel */
+.nw-site [data-filters],
+.phone-screen [data-filters] {
+  position: relative;
+  overflow: hidden;
+}
+[data-filters] [data-on] {
+  display: none;
+}
+[data-filters].is-active,
+.np-view > .np-filter-button.is-active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+[data-filters].is-active [data-off] {
+  display: none;
+}
+[data-filters].is-active [data-on] {
+  display: inline;
+}
+:is(.nw-panel, .np-sheet) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 40px #0e1a2b33;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0;
+}
+[data-scene='nido'] :is(.nw-panel, .np-sheet) > b {
+  font-size: 15px;
+  font-weight: 800;
+}
+.nd-segments {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 22px;
+  background: var(--fog);
+  font-weight: 700;
+  color: var(--slate);
+}
+.nd-segments span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 18px;
+}
+.nd-segments span:first-child {
+  flex: 1.7;
+}
+.nd-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.nd-features span {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  font-weight: 600;
+}
+:is(.nd-segments, .nd-features) span.is-checked {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+[data-scene='nido'] :is(.nw-panel, .np-sheet) > p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-weight: 700;
+}
+:is(.nw-panel, .np-sheet) u {
+  text-underline-offset: 4px;
+}
+.nd-apply {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 120px;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--ink);
+  color: #fff;
+}
+
+/* in the filters the finger darkens the option itself */
+:is(.nd-segments, .nd-features) span {
+  position: relative;
+  overflow: hidden;
+}
+
+/* the finger where there is no button */
+.nd-finger {
+  left: 50%;
+  top: 50%;
+  background: #6d6a7880;
+  box-shadow: 0 0 0 2px #fff9;
+  pointer-events: none;
+}

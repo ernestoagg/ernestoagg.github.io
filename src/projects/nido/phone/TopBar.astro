@@ -1,0 +1,16 @@
+---
+/** The bar on top of every phone view: brand mark, search box (the slot) and menu. */
+import mark from '../../../assets/nido/logo-mark.svg?raw';
+import Icon from '../shared/Icon.astro';
+---
+
+<div class="np-header">
+  <span class="np-mark" set:html={mark} />
+  <span class="np-where">
+    <Icon name="search" />
+    <slot />
+  </span>
+  <span class="np-menu">
+    <Icon name="menu" />
+  </span>
+</div>

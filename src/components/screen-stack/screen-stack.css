@@ -1,0 +1,85 @@
+/*
+ * What the scenes with a stack of screenshots on a laptop and a phone share (<dialog data-stack>).
+ * Screenshots are placed in points: web at 1440 x 900, phone at 402 x 874; the whole device is zoomed.
+ */
+[data-stack].is-narrow .scene-light img {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  object-fit: contain;
+  transform: translateY(-6%);
+}
+.stack-laptop {
+  top: 46%;
+  isolation: isolate;
+}
+[data-stack] .laptop-screen {
+  background: #000;
+}
+.stack-web {
+  position: relative;
+  width: 1440px;
+  height: 900px;
+  overflow: hidden;
+}
+.stack-web img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 1440px;
+  height: 900px;
+}
+/* the phone: its own status bar and the page below, as in the browser */
+.stack-phone {
+  position: absolute;
+  left: 0;
+  top: 50px;
+  width: 402px;
+  height: 824px;
+  overflow: hidden;
+}
+[data-stack] .stack-phone img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 402px;
+  height: 874px;
+}
+/* the bottom bar of the page, which the status bar would have pushed out */
+[data-stack] .stack-phone img.stack-footer {
+  top: -50px;
+}
+.stack-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+/* what slides: the area that moves, with the previous screen and the current one */
+.stack-window {
+  position: absolute;
+  overflow: hidden;
+}
+.stack-window img {
+  will-change: transform;
+}
+
+/* the notes are whole technical sentences: up to three lines */
+[data-stack] .scene-note {
+  max-width: 46ch;
+}
+[data-stack].is-narrow .scene-caption {
+  bottom: 4svh;
+}
+.scene-final p.scene-sample {
+  font-size: 0.875rem;
+  color: #b9b3a5;
+}
+[data-stack] .scene-final p,
+[data-stack] .scene-caption {
+  text-shadow:
+    0 1px 14px #000,
+    0 0 3px #000;
+}

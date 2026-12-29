@@ -1,0 +1,106 @@
+---
+/** Inside the Nido frame: its website on a laptop and on a phone. With `staticOnly`, just the text. */
+import { Image, Picture } from 'astro:assets';
+import glow from '../../assets/nido/photo-glow.jpg';
+import photo from '../../assets/nido/photo-large.jpg';
+import Caption from '../../components/Caption.astro';
+import Laptop from '../../components/Laptop.astro';
+import Phone from '../../components/Phone.astro';
+import SceneDialog from '../../components/SceneDialog.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
+import TechNotes from '../../components/TechNotes.astro';
+import { content } from '../../content';
+import { NIDO_URL } from '../../content/links';
+import type { Lang } from '../../content/types';
+import { mapData } from './map-data';
+import PhoneApp from './phone/PhoneApp.astro';
+import type { NidoData } from './scene-data';
+import WebSite from './web/WebSite.astro';
+import '../../styles/phone.css';
+import '../../styles/tap.css';
+import './nunito.css';
+import './ui.css';
+import './map.css';
+import './web.css';
+import './mobile.css';
+import './styles.css';
+
+interface Props {
+  lang: Lang;
+  staticOnly?: boolean;
+}
+const { lang, staticOnly = false } = Astro.props;
+const { common, nido: text } = content[lang];
+const w = text.web;
+const links = [{ label: text.visit, href: NIDO_URL[lang] }];
+const sceneData: NidoData = {
+  havana: w.havana,
+  areas: [w.vedado.name, w.miramar.name],
+  twoAreas: w.twoAreas,
+  map: mapData,
+};
+/** the last caption goes beside the phone; the others, under the device */
+const CAPTIONS_BELOW = 5;
+---
+
+{staticOnly ? (
+  <>
+    <p>{text.development}</p>
+    <p>{text.stack}</p>
+    <TechNotes list={text.tech} />
+    <StoreLinks links={links} paragraphs />
+  </>
+) : (
+  <SceneDialog
+    lang={lang}
+    id="nido"
+    name="Nido"
+    tagline={text.tagline}
+    hint={text.hint}
+    data-nido={JSON.stringify(sceneData)}
+  >
+    <Fragment slot="photo">
+      <Picture
+        src={photo}
+        formats={['avif', 'webp']}
+        widths={[960, 1440, 2000, 2800]}
+        sizes="max(100vw, 134vh)"
+        alt=""
+        loading="lazy"
+      />
+    </Fragment>
+    <Fragment slot="light">
+      <Image src={glow} alt="" loading="lazy" quality="max" />
+    </Fragment>
+
+    <p class="sr-only">{text.screens}</p>
+
+    <div class="scene-device nd-laptop" aria-hidden="true">
+      <Laptop>
+        <WebSite w={w} />
+      </Laptop>
+    </div>
+
+    <div class="scene-device nd-phone" aria-hidden="true">
+      <Phone>
+        <PhoneApp w={w} />
+      </Phone>
+    </div>
+
+    {text.captions.map((caption, i) => (
+      <Caption text={caption} note={text.notes?.[i]} class={i < CAPTIONS_BELOW ? 'is-below' : ''} />
+    ))}
+
+    <Fragment slot="final">
+      <p>{text.development}</p>
+      <p>{text.stack}</p>
+      <TechNotes list={text.tech} />
+      <p class="scene-links">
+        <StoreLinks links={links} newTabNote={common.newTab} />
+        <button type="button" data-back>
+          {common.backToStrip}
+        </button>
+      </p>
+    </Fragment>
+  </SceneDialog>
+)}

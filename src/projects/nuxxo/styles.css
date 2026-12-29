@@ -1,0 +1,373 @@
+/*
+ * Inside Nuxxo. Captures are placed in points: the app at 402 x 874 and the website at 1440 x 900; the whole
+ * device is scaled with zoom.
+ */
+[data-scene='nuxxo'].is-narrow .scene-light img {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  object-fit: contain;
+} /* in portrait, the two tail lights on either side of the phone */
+/* there is more to tell here: the length of the track comes from the storyboard (scene.ts) */
+[data-scene='nuxxo'] .scene-track {
+  height: calc((var(--total) + 1) * 100%);
+}
+[data-scene='nuxxo'] .scene-stage {
+  height: calc(100% / (var(--total) + 1));
+}
+/* the app is almost black: a brighter edge, and a shadow that lifts it off the laptop */
+[data-scene='nuxxo'] .phone {
+  box-shadow:
+    inset 0 0 0 1px #d0c2b6a6,
+    inset 0 2px 2px #ffffff4d,
+    inset 0 -2px 2px #0008,
+    0 0 0 1px #0b0a0a,
+    -2px 0 5px -1px #ff6a4477,
+    2px 0 5px -1px #ff6a4488,
+    -18px 26px 60px 4px #000d,
+    0 0 90px -10px #b0331a4d;
+}
+[data-scene='nuxxo'] .phone-screen {
+  background: #161616;
+}
+[data-scene='nuxxo'] .phone-status {
+  display: none;
+} /* the captures already have the time and signal */
+[data-scene='nuxxo'] .phone-screen img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 402px;
+  height: auto;
+}
+
+/* the screens, stacked in story order; a covered one is hidden altogether (screen-stack.ts) */
+.nx-screen {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  background: #161616;
+  opacity: 0;
+}
+.nx-screen.is-black,
+.nx-notch.is-black {
+  background: #000;
+}
+.nx-screen.is-opening {
+  background: transparent;
+}
+.nx-notch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 60px;
+  background: #161616;
+}
+[data-scene='nuxxo'] .phone-screen img.nx-long {
+  top: 118px;
+  will-change: transform;
+}
+.nx-screen > [data-title] {
+  opacity: 0;
+}
+.nx-shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+.nx-veil {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+}
+/* time and battery stay put above the screens; the cut between two people covers everything */
+[data-scene='nuxxo'] .phone-screen img.nx-status {
+  z-index: 3;
+}
+.nx-cut {
+  z-index: 4;
+}
+/* the finger: the control is veiled and the touch mark appears. Measured when capturing. */
+.nx-tap {
+  background: #8884;
+  box-shadow: inset 0 0 0 1.5px #fff5;
+}
+.nx-tap::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 2px solid #ffffffb3;
+  border-radius: 50%;
+  background: #9a9a9a66;
+  box-shadow: 0 1px 6px #0006;
+}
+.nx-signature {
+  position: absolute;
+  left: 24px;
+  top: 568px;
+  fill: none;
+  stroke: #f5f5f5;
+  stroke-width: 10.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.phone-screen svg.nx-signature {
+  width: 354px;
+  height: 180px;
+}
+.nx-signature rect {
+  fill: #303030;
+  stroke: none;
+}
+
+/* Stripe's payment sheet, recreated: system font and its own measures */
+.nx-stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 392px;
+  padding: 0 20px;
+  border-radius: 14px 14px 0 0;
+  background: #1c1c1e;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+.st-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 52px;
+}
+.phone-screen .st-header svg.st-close {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #98989f;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.st-test {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #ffc043;
+  color: #2b1d00;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.st-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.st-label {
+  margin: 22px 0 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c7c7cc;
+}
+.st-box {
+  border: 1px solid #48484a;
+  border-radius: 6px;
+  background: #2c2c2e;
+}
+.st-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 12px;
+  font-size: 16px;
+}
+.st-field [data-placeholder] {
+  color: #8e8e93;
+}
+.st-field [data-typed] {
+  order: -1;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}
+.st-caret {
+  order: -1;
+  width: 2px;
+  height: 20px;
+  background: #0d74ce;
+  opacity: 0;
+}
+.st-field:not(:first-child),
+.st-row {
+  border-top: 1px solid #48484a;
+}
+.st-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.st-row .st-field {
+  border-top: 0;
+}
+.st-row .st-field + .st-field {
+  border-left: 1px solid #48484a;
+}
+.st-visa {
+  position: absolute;
+  right: 12px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #fff;
+  color: #1a1f71;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 800;
+}
+.phone-screen svg.st-cvc {
+  position: absolute;
+  right: 10px;
+  width: 30px;
+  height: 20px;
+  fill: none;
+  stroke: #8e8e93;
+  stroke-width: 1.4;
+}
+.phone-screen svg.st-cvc .st-digits {
+  fill: #8e8e93;
+  stroke: none;
+}
+.phone-screen svg.st-chevron {
+  position: absolute;
+  right: 14px;
+  width: 12px;
+  height: 7px;
+  fill: none;
+  stroke: #8e8e93;
+  stroke-width: 1.8;
+}
+.st-button {
+  position: relative;
+  height: 48px;
+  margin-top: 26px;
+  border-radius: 6px;
+  background: #0d74ce;
+  font-size: 16px;
+  font-weight: 600;
+}
+.st-button > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.st-button > span + span {
+  opacity: 0;
+}
+.phone-screen .st-button svg {
+  position: absolute;
+  right: 14px;
+  width: 12px;
+  height: 15px;
+  fill: currentColor;
+}
+.phone-screen .st-button svg .st-lock {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.phone-screen .st-button svg.st-spinner {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 30 14;
+  stroke-linecap: round;
+}
+.phone-screen .st-button svg.st-check {
+  position: static;
+  width: 24px;
+  height: 18px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the website: one long image per page and the header still on top */
+.nx-laptop {
+  top: 46%;
+  isolation: isolate;
+}
+[data-scene='nuxxo'] .laptop-screen {
+  background: #161616;
+}
+.nx-web {
+  position: relative;
+  width: 1440px;
+  height: 900px;
+  overflow: hidden;
+}
+.nx-page {
+  position: absolute;
+  inset: 0;
+}
+.nx-page[data-page='car'] {
+  opacity: 0;
+  background: #161616;
+}
+.nx-web img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 1440px;
+  height: auto;
+}
+.nx-page > .nx-scroll {
+  will-change: transform;
+}
+[data-scene='nuxxo'] {
+  --below-bottom: clamp(2rem, 8.5vh, 6rem);
+}
+
+.nx-body {
+  position: absolute;
+  left: 0;
+  top: 297.33px;
+  width: 402px;
+  height: 725.67px;
+  will-change: transform;
+}
+/* each bar grows from its base: the cover over it shrinks upwards */
+.nx-month-bar {
+  position: absolute;
+  top: 406.33px;
+  width: 26px;
+  height: 184px;
+  background: #000;
+  transform-origin: top;
+}
+[data-scene='nuxxo'] .phone-screen img.nx-header-short {
+  opacity: 0;
+}
+[data-scene='nuxxo'].is-narrow .scene-caption {
+  bottom: 4svh;
+}
+/* the note falls next to the lit tail lights: a soft shadow behind keeps it legible */
+[data-scene='nuxxo']:not(.is-narrow) .scene-caption:not(.is-below) .scene-note {
+  width: fit-content;
+  border-radius: 16px;
+  background: #0000008c;
+  box-shadow: 0 0 24px 16px #0000008c;
+}

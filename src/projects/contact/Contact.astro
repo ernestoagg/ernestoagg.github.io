@@ -1,0 +1,87 @@
+---
+/** Inside the last frame: the stairs are climbed, one stage at a time, with the contact at the top. */
+import { Picture } from 'astro:assets';
+import photo from '../../assets/contact/photo-large.jpg';
+import SceneDialog from '../../components/SceneDialog.astro';
+import { content } from '../../content';
+import { GITHUB_URL } from '../../content/links';
+import type { Lang } from '../../content/types';
+import CopyButton from './CopyButton.astro';
+import EmailLink from './EmailLink.astro';
+import ExternalLink from './ExternalLink.astro';
+import Stage from './Stage.astro';
+import './styles.css';
+
+interface Props {
+  lang: Lang;
+  staticOnly?: boolean;
+}
+const { lang, staticOnly = false } = Astro.props;
+const { common, cv, contacto: t } = content[lang];
+const cvLink = { href: cv, label: common.downloadCv };
+const github = { href: GITHUB_URL, label: 'GitHub', note: common.newTab };
+---
+
+{staticOnly ? (
+  <>
+    {t.stages.map((stage) => (
+      <Stage stage={stage} class="ct-entry" />
+    ))}
+    <div class="ct-entry">
+      <h3>{t.availability}</h3>
+      <p>{t.lookingFor}</p>
+      <p>
+        <EmailLink />
+      </p>
+      <p>
+        <CopyButton texts={t} class="ct-copy" />
+      </p>
+      <p class="sr-only" role="status" data-status />
+      <p>
+        <ExternalLink {...cvLink} />
+      </p>
+      <p>
+        <ExternalLink {...github} />
+      </p>
+    </div>
+  </>
+) : (
+  <SceneDialog lang={lang} id="contacto" name={t.name} hint={t.hint} finalClass="ct-final">
+    <Fragment slot="photo">
+      <Picture
+        src={photo}
+        formats={['avif', 'webp']}
+        widths={[1600, 2200, 3116]}
+        sizes="max(180vw, 240vh)"
+        alt=""
+        loading="lazy"
+        quality="high"
+      />
+    </Fragment>
+    <Fragment slot="sharp">
+      <i class="ct-glow" />
+      <i class="ct-shade" />
+    </Fragment>
+
+    {t.stages.map((stage) => (
+      <Stage stage={stage} class="scene-caption ct-stage" />
+    ))}
+
+    <Fragment slot="final">
+      <h3>{t.availability}</h3>
+      <p>{t.lookingFor}</p>
+      <EmailLink endFocus />
+      <div class="scene-links">
+        <CopyButton texts={t} />
+      </div>
+      <p class="sr-only" role="status" data-status />
+      <div class="scene-links ct-links">
+        <ExternalLink {...cvLink} note={common.newTab} />
+        <ExternalLink {...github} />
+        <button type="button" data-back>
+          {common.backToStrip}
+        </button>
+      </div>
+    </Fragment>
+  </SceneDialog>
+)}

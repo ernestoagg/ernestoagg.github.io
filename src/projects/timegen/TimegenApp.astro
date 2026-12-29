@@ -1,0 +1,138 @@
+---
+/** The TimeGen app, drawn in code: the dashboard, the activity list and the clock-in sheet with its map. */
+import { Image } from 'astro:assets';
+import map from '../../assets/timegen/map.svg';
+import type { PortfolioContent } from '../../content/types';
+import { ICON, icon } from './icons';
+
+interface Props {
+  app: PortfolioContent['timegen']['app'];
+}
+const { app } = Astro.props;
+
+const records = app.timesAgo.map((when, i) => ({
+  what: i % 2 ? app.clockedOut : app.clockedIn,
+  where: i < 3 ? app.project : app.otherProject,
+  when,
+}));
+/* on top, the clock-out just recorded; the oldest no longer fits */
+const history = [{ what: app.clockedOut, where: app.project, when: app.justNow }, ...records.slice(0, 5)];
+const tabs = [ICON.panel, ICON.sheet, ICON.bell, ICON.gear];
+---
+
+<div class="tg-app" data-app="timegen">
+  <div class="tg-view" data-view="board">
+    <div class="tg-header">
+      <Fragment set:html={icon(ICON.menu)} />
+      <i class="tg-avatar"></i>
+    </div>
+    <div class="tg-body">
+      <div class="tg-card tg-clock">
+        <b data-clock>08:00</b>
+        <small data-seconds>00</small>
+      </div>
+      <div class="tg-card" data-idle>
+        <p class="tg-segmented">
+          <span>{app.active}</span>
+          <span>{app.archived}</span>
+        </p>
+        <p class="tg-project" data-tap="project">
+          <i></i>
+          {app.project}
+        </p>
+      </div>
+      <div class="tg-card" data-clocked-in hidden>
+        <p class="tg-project">
+          <i></i>
+          {app.project}
+        </p>
+        <p class="tg-notes">
+          <Fragment set:html={icon(ICON.note)} />
+          {app.addNotes}
+        </p>
+        <p class="tg-status">
+          <b>08:00</b>
+          <span>{app.working}</span>
+        </p>
+        <p class="tg-row">
+          <Fragment set:html={icon(ICON.briefcase)} />
+          <span>
+            <b data-hours>0.0</b> {app.workHours}
+          </span>
+        </p>
+        <p class="tg-row">
+          <Fragment set:html={icon(ICON.cup)} />
+          <span>
+            <b data-break>0.0</b> {app.breakHours}
+          </span>
+        </p>
+        <p class="tg-row">
+          <Fragment set:html={icon(ICON.pin)} />
+          <span>{app.address}</span>
+        </p>
+        <p class="tg-buttons">
+          <span class="tg-break">{app.takeBreak}</span>
+          <span class="tg-end" data-tap="end">
+            {app.finishSheet}
+          </span>
+        </p>
+      </div>
+      <div class="tg-card tg-tasks">
+        <b>{app.tasks}</b>
+        <p>{app.noTasks}</p>
+      </div>
+    </div>
+    <div class="tg-tabbar">
+      <span class="tg-active">
+        <Fragment set:html={icon(ICON.panel)} />
+        {app.dashboardTab}
+      </span>
+      {tabs.slice(1).map((d, i) => (
+        <span data-tap={i === 1 ? 'bell' : undefined} set:html={icon(d)} />
+      ))}
+    </div>
+  </div>
+
+  <div class="tg-view" data-view="activity">
+    <div class="tg-header">
+      <p class="tg-title">{app.activityTab}</p>
+    </div>
+    <div class="tg-body">
+      <div class="tg-card tg-list">
+        {history.map((h) => (
+          <p>
+            <b>
+              {h.what} {h.where}
+            </b>
+            <small>{h.when}</small>
+          </p>
+        ))}
+      </div>
+    </div>
+    <div class="tg-tabbar">
+      <span set:html={icon(ICON.panel)} />
+      <span set:html={icon(ICON.sheet)} />
+      <span class="tg-active">
+        <Fragment set:html={icon(ICON.bell)} />
+        {app.activityTab}
+      </span>
+      <span set:html={icon(ICON.gear)} />
+    </div>
+  </div>
+
+  <div class="tg-scrim"></div>
+  <div class="tg-sheet">
+    <i class="tg-grabber"></i>
+    <div class="tg-map">
+      <Image src={map} alt="" loading="lazy" />
+      <i class="tg-me"></i>
+      <span class="tg-recentre" set:html={icon(ICON.recentre)} />
+      <small>© OpenStreetMap</small>
+    </div>
+    <p class="tg-start" data-tap="start">
+      <i></i>
+      <Fragment set:html={icon(ICON.stopwatch)} />
+      <span>{app.startWork}</span>
+    </p>
+  </div>
+</div>

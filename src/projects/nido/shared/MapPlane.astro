@@ -1,0 +1,49 @@
+---
+/** The map of the results: Cuba, then Havana with its districts and price pins. The scene moves the camera. */
+import cuba from '../../../assets/nido/cuba.svg';
+import havana from '../../../assets/nido/havana.svg';
+import type { PortfolioContent } from '../../../content/types';
+import { cubaLabels, havanaLabels, pins, placeStyle } from '../map-data';
+import { CUBA_VIEW, HAVANA_VIEW, PLANE } from '../projection';
+import MapAreas from './MapAreas.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+---
+
+<div class="nd-plane">
+  <div class="nd-layer" data-layer="cuba">
+    <img src={cuba.src} width={PLANE.width} height={PLANE.height} loading="lazy" alt="" />
+    {cubaLabels(w).map(([kind, name, lon, lat]) => (
+      <span class={`nd-place ${kind}`} style={placeStyle(CUBA_VIEW, lon, lat)}>
+        {name}
+      </span>
+    ))}
+  </div>
+  <div class="nd-layer" data-layer="havana">
+    <img src={havana.src} width={PLANE.width} height={PLANE.height} loading="lazy" alt="" />
+  </div>
+  <MapAreas w={w} />
+  {havanaLabels(w).map(([kind, name, lon, lat]) => (
+    <span class={`nd-place near ${kind}`} data-place={name} style={placeStyle(HAVANA_VIEW, lon, lat)}>
+      {name}
+    </span>
+  ))}
+  {pins.map((pin, i) => (
+    <span
+      class="nd-pin"
+      data-pin
+      data-district={pin.district}
+      data-near-only={pin.nearOnly ? '' : undefined}
+      data-matches={pin.matches ? '' : undefined}
+      data-offset={pin.offset.join()}
+      style={placeStyle(HAVANA_VIEW, pin.lon, pin.lat)}
+    >
+      {pin.price}
+      {i === 0 && <i class="nd-picked">{pin.price}</i>}
+      {i === 0 && <i class="tap tap-dot nd-finger" data-tap="pin" />}
+    </span>
+  ))}
+</div>

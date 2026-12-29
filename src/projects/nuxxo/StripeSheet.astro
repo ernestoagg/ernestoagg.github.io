@@ -1,0 +1,86 @@
+---
+/**
+ * Stripe's payment sheet, which cannot be captured: it is recreated in code. payment.ts types the card into it
+ * and moves the button through its states.
+ */
+import { content } from '../../content';
+import type { Lang } from '../../content/types';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = content[lang].nuxxo.stripe;
+---
+
+<i class="nx-veil"></i>
+<div class="nx-stripe nx-sheet">
+  <div class="st-header">
+    <svg class="st-close" viewBox="0 0 16 16">
+      <path d="M2 2l12 12M14 2L2 14"></path>
+    </svg>
+    <span class="st-test">{t.testMode}</span>
+  </div>
+  <div class="st-title">{t.title}</div>
+  <div class="st-label">{t.cardInfo}</div>
+  <div class="st-box">
+    <div class="st-field" data-field="number">
+      <span data-placeholder>{t.cardNumber}</span>
+      <span data-typed></span>
+      <i class="st-caret"></i>
+      <b class="st-visa">VISA</b>
+    </div>
+    <div class="st-row">
+      <div class="st-field" data-field="expiry">
+        <span data-placeholder>{t.expiry}</span>
+        <span data-typed></span>
+        <i class="st-caret"></i>
+      </div>
+      <div class="st-field" data-field="cvc">
+        <span data-placeholder>CVC</span>
+        <span data-typed></span>
+        <i class="st-caret"></i>
+        <svg class="st-cvc" viewBox="0 0 30 20">
+          <rect x="0.6" y="0.6" width="24" height="17" rx="2.5"></rect>
+          <path d="M1 5h23"></path>
+          <rect class="st-digits" x="14" y="9" width="15" height="10" rx="5"></rect>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="st-label">{t.country}</div>
+  <div class="st-box">
+    <div class="st-field">
+      <span>{t.unitedStates}</span>
+      <svg class="st-chevron" viewBox="0 0 14 8">
+        <path d="M1 1l6 6 6-6"></path>
+      </svg>
+    </div>
+    <div class="st-field" data-field="zip">
+      <span data-placeholder>{t.postalCode}</span>
+      <span data-typed></span>
+      <i class="st-caret"></i>
+    </div>
+  </div>
+  <div class="st-button">
+    <span data-state="pay">
+      {t.pay}
+      <svg viewBox="0 0 12 15">
+        <path class="st-lock" d="M2.5 6V4.2a3.5 3.5 0 017 0V6"></path>
+        <rect x="0.5" y="6" width="11" height="8.5" rx="1.8"></rect>
+      </svg>
+    </span>
+    <span data-state="processing">
+      {t.processing}
+      <svg class="st-spinner" viewBox="0 0 18 18">
+        <circle cx="9" cy="9" r="7"></circle>
+      </svg>
+    </span>
+    <span data-state="done">
+      <svg class="st-check" viewBox="0 0 24 18">
+        <path d="M2 9l7 7L22 2"></path>
+      </svg>
+    </span>
+    <i class="nx-tap tap" style="inset: 0; border-radius: 6px"></i>
+  </div>
+</div>

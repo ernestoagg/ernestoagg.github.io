@@ -1,0 +1,72 @@
+---
+/**
+ * The dialog of a scene: photo, header, title, hint and final text. The default slot holds the devices and
+ * captions. Slots: `photo` (the large <Picture>), `sharp` (layers over it), `light` (the dimmed background
+ * that replaces it), `final`. Extra data-* attributes go to the <dialog>. Behaviour: scripts/scene/.
+ */
+import '../styles/scene.css';
+import { content } from '../content';
+import type { Lang } from '../content/types';
+import type { SceneId } from '../projects/registry';
+
+interface Props {
+  lang: Lang;
+  id: SceneId;
+  name: string;
+  tagline?: string;
+  hint: string;
+  finalClass?: string;
+  [data: `data-${string}`]: string | number;
+}
+const { lang, id, name, tagline, hint, finalClass, ...data } = Astro.props;
+const { common, cv } = content[lang];
+---
+
+<dialog class="scene" data-scene={id} aria-labelledby={`${id}-title`} {...data}>
+  <div class="scene-track">
+    <div class="scene-stage">
+      <div class="scene-background" aria-hidden="true">
+        <div class="scene-sharp">
+          <div class="scene-photo">
+            <slot name="photo" />
+          </div>
+          <slot name="sharp" />
+        </div>
+        {Astro.slots.has('light') && (
+          <div class="scene-light">
+            <slot name="light" />
+          </div>
+        )}
+      </div>
+
+      <header class="scene-header">
+        <button type="button" data-back>
+          {common.back}
+        </button>
+        <nav aria-label={common.mainNav}>
+          <a href={cv} target="_blank" rel="noopener">
+            {common.downloadCv}
+            <span class="sr-only"> {common.newTab}</span>
+          </a>
+          <a href="#contacto" data-contact>
+            {common.contact}
+          </a>
+        </nav>
+      </header>
+
+      <div class="scene-title">
+        <h2 id={`${id}-title`} tabindex="-1" autofocus>
+          {name}
+        </h2>
+        {tagline && <p>{tagline}</p>}
+      </div>
+      <p class="scene-hint">{hint}</p>
+
+      <slot />
+
+      <div class:list={['scene-final', finalClass]}>
+        <slot name="final" />
+      </div>
+    </div>
+  </div>
+</dialog>

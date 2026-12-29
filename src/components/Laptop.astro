@@ -1,0 +1,22 @@
+---
+/** The laptop frame (1644 x 1028); whoever uses it provides the 1440 x 900 screen. Styles in styles/laptop.css. */
+import '../styles/laptop.css';
+---
+
+<div class="laptop">
+  <div class="laptop-lid">
+    <div class="laptop-bezel">
+      <i class="laptop-camera"></i>
+      <div class="laptop-screen">
+        <slot />
+        <i class="laptop-dim"></i>
+      </div>
+    </div>
+  </div>
+  <div class="laptop-hinge">
+    <i></i>
+  </div>
+  <div class="laptop-base">
+    <i></i>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+---
+/** Inside the ACM frame: the tool on a laptop (in portrait, on the phone). With `staticOnly`, just the text. */
+import { Image, Picture } from 'astro:assets';
+import glow from '../../assets/acm/photo-glow.jpg';
+import photo from '../../assets/acm/photo-large.jpg';
+import Caption from '../../components/Caption.astro';
+import SceneDialog from '../../components/SceneDialog.astro';
+import TechNotes from '../../components/TechNotes.astro';
+import { content } from '../../content';
+import type { Lang } from '../../content/types';
+import AcmLaptop from './AcmLaptop.astro';
+import AcmPhone from './AcmPhone.astro';
+import AcmPopouts from './AcmPopouts.astro';
+import '../../styles/phone.css';
+import '../../components/screen-stack/screen-stack.css';
+import './styles.css';
+
+interface Props {
+  lang: Lang;
+  staticOnly?: boolean;
+}
+const { lang, staticOnly = false } = Astro.props;
+const { common, acm: t } = content[lang];
+---
+
+{staticOnly ? (
+  <>
+    <p>{t.purpose}</p>
+    <p>{t.stack}</p>
+    <TechNotes list={t.tech} />
+    <p>{t.sampleData}</p>
+  </>
+) : (
+  <SceneDialog lang={lang} id="acm" name={t.name} tagline={t.tagline} hint={t.hint} data-stack="">
+    <Fragment slot="photo">
+      <Picture
+        src={photo}
+        formats={['avif', 'webp']}
+        widths={[960, 1440, 2234]}
+        sizes="max(100vw, 134vh)"
+        alt=""
+        loading="lazy"
+        quality="high"
+      />
+    </Fragment>
+    <Fragment slot="light">
+      <Image src={glow} alt="" loading="lazy" quality="max" />
+    </Fragment>
+
+    <p class="sr-only">{t.screens}</p>
+
+    <AcmLaptop />
+    <AcmPhone />
+    <AcmPopouts />
+
+    {t.captions.map((caption, i) => (
+      <Caption text={caption} note={t.notes?.[i]} class="is-below" />
+    ))}
+
+    <Fragment slot="final">
+      <p>{t.purpose}</p>
+      <p>{t.stack}</p>
+      <TechNotes list={t.tech} />
+      <p class="scene-sample">{t.sampleData}</p>
+      <p class="scene-links">
+        <button type="button" data-back>
+          {common.backToStrip}
+        </button>
+      </p>
+    </Fragment>
+  </SceneDialog>
+)}

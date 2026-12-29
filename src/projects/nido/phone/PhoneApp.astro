@@ -1,0 +1,18 @@
+---
+/** The website on a phone (402 x 874): four views stacked in the same screen. */
+import type { PortfolioContent } from '../../../content/types';
+import HomeView from './HomeView.astro';
+import ListingView from './ListingView.astro';
+import MapScreen from './MapScreen.astro';
+import ResultsView from './ResultsView.astro';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+---
+
+<HomeView w={w} />
+<ResultsView w={w} />
+<MapScreen w={w} />
+<ListingView w={w} />

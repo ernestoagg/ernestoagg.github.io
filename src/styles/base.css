@@ -1,0 +1,66 @@
+/* Reset, type, focus and the header over the strip. */
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #000;
+  color: var(--cream);
+}
+body {
+  margin: 0;
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  line-height: 1.45;
+}
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  padding: max(0.9rem, env(safe-area-inset-top)) clamp(1rem, 2.6vw, 2.2rem);
+  font-size: 0.875rem;
+}
+.site-header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.site-header a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.4rem 0;
+}
+.site-header a:hover,
+.site-header a:focus-visible {
+  color: var(--cream);
+}
+.site-header a {
+  transition: color 0.3s;
+}

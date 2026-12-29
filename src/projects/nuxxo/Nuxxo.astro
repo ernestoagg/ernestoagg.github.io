@@ -1,0 +1,82 @@
+---
+/** Inside the Nuxxo frame: the app on a phone, then the website on a laptop. With `staticOnly`, just the text. */
+import { Image, Picture } from 'astro:assets';
+import glow from '../../assets/nuxxo/photo-glow.jpg';
+import photo from '../../assets/nuxxo/photo-large.jpg';
+import Caption from '../../components/Caption.astro';
+import SceneDialog from '../../components/SceneDialog.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
+import TechNotes from '../../components/TechNotes.astro';
+import { content } from '../../content';
+import { NUXXO_STORES } from '../../content/links';
+import type { Lang } from '../../content/types';
+import NuxxoApp from './NuxxoApp.astro';
+import NuxxoWeb from './NuxxoWeb.astro';
+import { CAPTIONS } from './storyboard';
+import '../../styles/phone.css';
+import '../../styles/tap.css';
+import './styles.css';
+
+interface Props {
+  lang: Lang;
+  staticOnly?: boolean;
+}
+const { lang, staticOnly = false } = Astro.props;
+const { common, nuxxo: t } = content[lang];
+const stores = [
+  { label: t.appStore, href: NUXXO_STORES.appStore },
+  { label: t.googlePlay, href: NUXXO_STORES.googlePlay },
+];
+---
+
+{staticOnly ? (
+  <>
+    <p>{t.development}</p>
+    <p>{t.published}</p>
+    <TechNotes list={t.tech} />
+    <p>{t.sampleData}</p>
+    <StoreLinks links={stores} paragraphs />
+  </>
+) : (
+  <SceneDialog lang={lang} id="nuxxo" name="Nuxxo" tagline={t.tagline} hint={t.hint}>
+    <Fragment slot="photo">
+      <Picture
+        src={photo}
+        formats={['avif', 'webp']}
+        widths={[960, 1440, 2000, 2800]}
+        sizes="max(100vw, 134vh)"
+        alt=""
+        loading="lazy"
+      />
+    </Fragment>
+    <Fragment slot="light">
+      <Image src={glow} alt="" loading="lazy" quality="max" />
+    </Fragment>
+
+    <p class="sr-only">{t.screens}</p>
+
+    <div class="scene-device nx-laptop" aria-hidden="true">
+      <NuxxoWeb lang={lang} />
+    </div>
+    <div class="scene-device nx-phone" aria-hidden="true">
+      <NuxxoApp lang={lang} />
+    </div>
+
+    {t.captions.map((caption, i) => (
+      <Caption text={caption} note={t.notes?.[i]} class={CAPTIONS[i]?.below ? 'is-below' : ''} />
+    ))}
+
+    <Fragment slot="final">
+      <p>{t.development}</p>
+      <p>{t.published}</p>
+      <TechNotes list={t.tech} />
+      <p class="scene-fineprint">{t.sampleData}</p>
+      <p class="scene-links">
+        <StoreLinks links={stores} newTabNote={common.newTab} />
+        <button type="button" data-back>
+          {common.backToStrip}
+        </button>
+      </p>
+    </Fragment>
+  </SceneDialog>
+)}

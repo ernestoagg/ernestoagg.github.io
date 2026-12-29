@@ -1,0 +1,15 @@
+---
+/** "See all / buy / rent", on top of the home search box. */
+import type { PortfolioContent } from '../../../content/types';
+
+interface Props {
+  w: PortfolioContent['nido']['web'];
+}
+const { w } = Astro.props;
+---
+
+<div class="nd-tabs">
+  <span class="is-active">{w.seeAll}</span>
+  <span>{w.buy}</span>
+  <span>{w.rent}</span>
+</div>

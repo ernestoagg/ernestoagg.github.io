@@ -1,0 +1,72 @@
+---
+/** The web app on the laptop: the pages of one valuation and then its review by several people. */
+import Laptop from '../../components/Laptop.astro';
+import StackScreen from '../../components/screen-stack/StackScreen.astro';
+import {
+  cropTo,
+  deferredImage,
+  inWindow,
+  lazyImage,
+  placeAt,
+} from '../../components/screen-stack/screenshots';
+import { LAPTOP_SCREEN } from '../../scripts/scene/devices';
+import { screenshot } from './screenshots';
+import { ADD_TAP_AT, WEB_ROWS, WEB_SCREENS } from './storyboard';
+
+const image = (name: string) => lazyImage(screenshot(`web-${name}`));
+const flow = (name: string) => deferredImage(screenshot(`web-f-${name}`));
+---
+
+<div class="scene-device stack-laptop acm-laptop" aria-hidden="true">
+  <Laptop>
+    <div class="stack-web">
+      <div class="acm-page" data-page="import">
+        <img {...image('import-1')} />
+        <img data-read {...image('import-2')} />
+        <img data-read {...image('import-3')} />
+        <i class="tap stack-tap acm-add" data-tap-at={ADD_TAP_AT} />
+        <i class="tap stack-tap" data-tap-at="2.02" style={placeAt(25, 251.3, 222, 40)} />
+      </div>
+      <div class="acm-page" data-page="properties">
+        <img {...image('properties-empty')} />
+        {WEB_ROWS.map((row) => (
+          <img data-row style={cropTo(row, LAPTOP_SCREEN)} {...image('properties')} />
+        ))}
+        <i class="tap stack-tap" data-tap-at="2.94" style={placeAt(25, 293.3, 222, 40)} />
+      </div>
+      <div class="acm-page" data-page="comparables">
+        <div class="acm-roll">
+          <img {...image('comparables')} />
+          <i class="acm-gap" />
+        </div>
+        <img class="acm-sidebar" {...image('sidebar')} />
+        <img class="acm-bar" {...image('bar')} />
+        <i class="tap stack-tap" data-tap-at="5.24" style={placeAt(25, 335.3, 222, 40)} />
+      </div>
+      <div class="acm-page" data-page="conclusion">
+        <img class="acm-figure" {...image('conclusion')} />
+        <img class="acm-sidebar" {...image('sidebar-conclusion')} />
+        <i class="tap stack-tap" data-tap-at="6.14" style={placeAt(1157.1, 848.5, 138.9, 40)} />
+      </div>
+      {WEB_SCREENS.map((screen, i) => {
+        const { box } = screen;
+        const before = WEB_SCREENS[i - 1] ?? screen;
+        return (
+          <StackScreen
+            screen={screen}
+            slides={
+              box &&
+              [before, screen].map(({ shot }) => ({
+                style: inWindow(box, LAPTOP_SCREEN),
+                ...flow(shot),
+              }))
+            }
+          >
+            <img {...flow(screen.shot)} />
+          </StackScreen>
+        );
+      })}
+      <i class="screen-cut" />
+    </div>
+  </Laptop>
+</div>
