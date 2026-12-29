@@ -31,6 +31,8 @@
   height: 34px;
   opacity: 0;
   filter: drop-shadow(0 2px 2px #0005);
+  /* its own layer: inside the zoomed laptop, WebKit leaves copies of it behind as it moves */
+  will-change: transform;
 }
 
 /* header */
