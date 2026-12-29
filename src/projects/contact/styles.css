@@ -3,9 +3,6 @@
 [data-scene='contacto'] .scene-track {
   height: 760%;
 }
-[data-scene='contacto'] .scene-stage {
-  height: calc(100% / 7.6);
-}
 /* the doors are the vanishing point: the centre of the photo */
 [data-scene='contacto'] .scene-sharp {
   transform-origin: 50% 50%;

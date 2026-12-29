@@ -1,6 +1,6 @@
 /*
- * What every scene dialog shares (components/SceneDialog.astro): a fixed layer with its own scroll.
- * Each scene sets the height of .scene-track and .scene-stage.
+ * What every scene dialog shares (components/SceneDialog.astro): a fixed layer with a still stage over an
+ * empty scroller. Each scene sets the height of .scene-track, which is how far it scrolls.
  */
 .scene {
   position: fixed;
@@ -15,14 +15,22 @@
   background: transparent;
   color: var(--cream);
   overflow: hidden;
-  /* no elastic bounce in Safari: it would drag the stage and show the strip behind */
-  overscroll-behavior: none;
-  scrollbar-width: none;
 }
 .scene::backdrop {
   background: transparent;
 }
-.scene.is-ready {
+.scene-scroller,
+.scene-stage {
+  position: absolute;
+  inset: 0;
+}
+.scene-scroller {
+  overflow: hidden;
+  /* no elastic bounce in Safari */
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+.scene.is-ready .scene-scroller {
   overflow-y: auto;
 }
 .scene.is-covering,
@@ -32,11 +40,15 @@
 .scene-track {
   height: 550%;
 }
+/* the wheel and fingers go through the stage to the scroller, except on what can be clicked */
 .scene-stage {
-  position: sticky;
-  top: 0;
-  height: calc(100% / 5.5);
+  isolation: isolate;
   overflow: clip;
+  pointer-events: none;
+}
+.scene-header :is(a, button),
+.scene-final.is-shown :is(a, button) {
+  pointer-events: auto;
 }
 .scene-background,
 .scene-sharp,

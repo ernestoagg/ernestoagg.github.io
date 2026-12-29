@@ -23,50 +23,52 @@ const { common, cv } = content[lang];
 ---
 
 <dialog class="scene" data-scene={id} aria-labelledby={`${id}-title`} {...data}>
-  <div class="scene-track">
-    <div class="scene-stage">
-      <div class="scene-background" aria-hidden="true">
-        <div class="scene-sharp">
-          <div class="scene-photo">
-            <slot name="photo" />
-          </div>
-          <slot name="sharp" />
+  {/* only this scrolls; the stage lies over it and stays still (scripts/scene/scroll-input.ts) */}
+  <div class="scene-scroller" tabindex="-1">
+    <div class="scene-track"></div>
+  </div>
+  <div class="scene-stage">
+    <div class="scene-background" aria-hidden="true">
+      <div class="scene-sharp">
+        <div class="scene-photo">
+          <slot name="photo" />
         </div>
-        {Astro.slots.has('light') && (
-          <div class="scene-light">
-            <slot name="light" />
-          </div>
-        )}
+        <slot name="sharp" />
       </div>
+      {Astro.slots.has('light') && (
+        <div class="scene-light">
+          <slot name="light" />
+        </div>
+      )}
+    </div>
 
-      <header class="scene-header">
-        <button type="button" data-back>
-          {common.back}
-        </button>
-        <nav aria-label={common.mainNav}>
-          <a href={cv} target="_blank" rel="noopener">
-            {common.downloadCv}
-            <span class="sr-only"> {common.newTab}</span>
-          </a>
-          <a href="#contacto" data-contact>
-            {common.contact}
-          </a>
-        </nav>
-      </header>
+    <header class="scene-header">
+      <button type="button" data-back>
+        {common.back}
+      </button>
+      <nav aria-label={common.mainNav}>
+        <a href={cv} target="_blank" rel="noopener">
+          {common.downloadCv}
+          <span class="sr-only"> {common.newTab}</span>
+        </a>
+        <a href="#contacto" data-contact>
+          {common.contact}
+        </a>
+      </nav>
+    </header>
 
-      <div class="scene-title">
-        <h2 id={`${id}-title`} tabindex="-1" autofocus>
-          {name}
-        </h2>
-        {tagline && <p>{tagline}</p>}
-      </div>
-      <p class="scene-hint">{hint}</p>
+    <div class="scene-title">
+      <h2 id={`${id}-title`} tabindex="-1" autofocus>
+        {name}
+      </h2>
+      {tagline && <p>{tagline}</p>}
+    </div>
+    <p class="scene-hint">{hint}</p>
 
-      <slot />
+    <slot />
 
-      <div class:list={['scene-final', finalClass]}>
-        <slot name="final" />
-      </div>
+    <div class:list={['scene-final', finalClass]}>
+      <slot name="final" />
     </div>
   </div>
 </dialog>

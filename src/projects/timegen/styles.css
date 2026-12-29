@@ -2,9 +2,6 @@
 [data-scene='timegen'] .scene-track {
   height: 720%;
 }
-[data-scene='timegen'] .scene-stage {
-  height: calc(100% / 7.2);
-}
 [data-scene='timegen'] .scene-light .tg-day {
   position: absolute;
   inset: 0;

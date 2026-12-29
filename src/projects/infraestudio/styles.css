@@ -2,9 +2,6 @@
 [data-scene='infraestudio'] .scene-track {
   height: 990%;
 }
-[data-scene='infraestudio'] .scene-stage {
-  height: calc(100% / 9.9);
-}
 
 /* the interface is light: the laptop's edge has hardly any halo, so as not to glare on black */
 [data-scene='infraestudio'] .laptop-lid {

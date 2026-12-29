@@ -37,9 +37,6 @@
 [data-scene='nido'] .scene-track {
   height: 875%;
 }
-[data-scene='nido'] .scene-stage {
-  height: calc(100% / 8.75);
-}
 
 /* the notes are specific and need some width, also under the laptop */
 [data-scene='nido'] .scene-note,

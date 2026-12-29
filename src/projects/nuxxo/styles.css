@@ -12,9 +12,6 @@
 [data-scene='nuxxo'] .scene-track {
   height: calc((var(--total) + 1) * 100%);
 }
-[data-scene='nuxxo'] .scene-stage {
-  height: calc(100% / (var(--total) + 1));
-}
 /* the app is almost black: a brighter edge, and a shadow that lifts it off the laptop */
 [data-scene='nuxxo'] .phone {
   box-shadow:

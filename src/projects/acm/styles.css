@@ -3,9 +3,6 @@
 [data-scene='acm'] .scene-track {
   height: 1520%;
 }
-[data-scene='acm'] .scene-stage {
-  height: calc(100% / 15.2);
-}
 /* the house, raised and a bit closer: its lit windows show at both sides of the laptop */
 [data-scene='acm'] .scene-light img {
   transform-origin: 47% 70%;

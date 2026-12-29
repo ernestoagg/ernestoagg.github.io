@@ -2,6 +2,7 @@
 import { query, queryAll, setLayer } from '../lib/dom';
 import { smoothstep } from '../lib/math';
 import { Spring } from '../motion/spring';
+import { bindScrollInput } from './scroll-input';
 import type { Scene } from './types';
 
 /** stiffness of the spring that follows the scroll */
@@ -57,7 +58,7 @@ function paintChrome(chrome: Chrome, parts: SceneParts, s: number, veil: number,
   const end = smoothstep(s, ...parts.final);
   setLayer(final, end * veil, still ? '' : `translateY(${(1 - end) * CAPTION_SHIFT}px)`);
   final.style.visibility = ''; // its links stay within reach of the keyboard
-  final.style.pointerEvents = end > 0.6 ? '' : 'none';
+  final.classList.toggle('is-shown', end > 0.6); // and clickable only once they are seen
 }
 
 function paintHeading(chrome: Chrome, s: number, veil: number): void {
@@ -70,6 +71,7 @@ function paintHeading(chrome: Chrome, s: number, veil: number): void {
 export function createScrollScene(dialog: HTMLDialogElement, parts: SceneParts): ScrollScene {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const chrome = findChrome(dialog);
+  const scroller = query('.scene-scroller', dialog);
   const spring = new Spring();
   spring.w = SCROLL_W;
   let veil = 0;
@@ -91,7 +93,7 @@ export function createScrollScene(dialog: HTMLDialogElement, parts: SceneParts):
     // on resize the scene is kept, not the scroll pixels
     if (viewportHeight !== dialog.clientHeight) {
       viewportHeight = dialog.clientHeight;
-      dialog.scrollTop = spring.target * viewportHeight;
+      scroller.scrollTop = spring.target * viewportHeight;
     }
     const narrow = width < 700 && viewportHeight > width;
     dialog.classList.toggle('is-narrow', narrow);
@@ -111,7 +113,7 @@ export function createScrollScene(dialog: HTMLDialogElement, parts: SceneParts):
   }
 
   function onScroll(): void {
-    spring.target = dialog.scrollTop / Math.max(1, viewportHeight);
+    spring.target = scroller.scrollTop / Math.max(1, viewportHeight);
     if (frame) return;
     previous = performance.now();
     frame = requestAnimationFrame(loop);
@@ -122,9 +124,10 @@ export function createScrollScene(dialog: HTMLDialogElement, parts: SceneParts):
     frame = 0;
   }
 
-  dialog.addEventListener('scroll', onScroll, { passive: true });
+  scroller.addEventListener('scroll', onScroll, { passive: true });
+  bindScrollInput(dialog, query('.scene-stage', dialog), scroller);
   // reaching the final links with the keyboard goes all the way down
-  chrome.final.addEventListener('focusin', () => dialog.scrollTo({ top: dialog.scrollHeight }));
+  chrome.final.addEventListener('focusin', () => scroller.scrollTo({ top: scroller.scrollHeight }));
   new ResizeObserver(measure).observe(dialog);
 
   return {
@@ -133,14 +136,14 @@ export function createScrollScene(dialog: HTMLDialogElement, parts: SceneParts):
     },
     reset() {
       cancel();
-      dialog.scrollTop = 0;
+      scroller.scrollTop = 0;
       spring.x = spring.target = spring.v = 0;
       measure();
     },
     toEnd() {
       cancel();
-      dialog.scrollTop = dialog.scrollHeight;
-      spring.x = spring.target = dialog.scrollTop / Math.max(1, viewportHeight);
+      scroller.scrollTop = scroller.scrollHeight;
+      spring.x = spring.target = scroller.scrollTop / Math.max(1, viewportHeight);
       spring.v = 0;
       paint();
     },
