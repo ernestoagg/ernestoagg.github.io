@@ -13,7 +13,12 @@ import { CUT, SCREENS } from './storyboard';
 const cuts = SCREENS.filter((screen) => screen.transition === 'cut').map((screen) => screen.at);
 
 /** Holds the app back until the captures due are decoded. */
-function createTimeline(dialog: HTMLDialogElement, loader: ImageLoader, layers: Layer[]) {
+function createTimeline(
+  dialog: HTMLDialogElement,
+  loader: ImageLoader,
+  layers: Layer[],
+  extra: HTMLImageElement[],
+) {
   const status = query<HTMLImageElement>('.nx-status', dialog);
   return createScreenTimeline(
     loader,
@@ -28,10 +33,12 @@ function createTimeline(dialog: HTMLDialogElement, loader: ImageLoader, layers: 
       ...layers.map(({ at, duration }) => [at, at + duration] as const),
       ...cuts.map((c) => [c - CUT.end, c + CUT.end] as const),
     ],
+    extra,
   );
 }
 
-export function createApp(dialog: HTMLDialogElement, loader: ImageLoader) {
+/** `after`: captures that the scene shows once the app is done */
+export function createApp(dialog: HTMLDialogElement, loader: ImageLoader, after: HTMLImageElement[]) {
   const stack = createScreenStack(dialog);
   const cut = query('.nx-cut', dialog);
   const finger = createFinger(dialog);
@@ -44,7 +51,7 @@ export function createApp(dialog: HTMLDialogElement, loader: ImageLoader) {
 
   return {
     /** The story time that can be shown for `u`; null while there is nothing to show. */
-    shownAt: createTimeline(dialog, loader, stack.layers),
+    shownAt: createTimeline(dialog, loader, stack.layers, after),
     paint(u: number, still: boolean): void {
       stack.paint(u, still);
       cut.style.opacity = cutOpacity(u, cuts, CUT).toFixed(3);

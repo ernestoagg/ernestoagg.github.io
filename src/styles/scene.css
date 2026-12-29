@@ -15,7 +15,8 @@
   background: transparent;
   color: var(--cream);
   overflow: hidden;
-  overscroll-behavior: contain;
+  /* no elastic bounce in Safari: it would drag the stage and show the strip behind */
+  overscroll-behavior: none;
   scrollbar-width: none;
 }
 .scene::backdrop {
@@ -24,6 +25,7 @@
 .scene.is-ready {
   overflow-y: auto;
 }
+.scene.is-covering,
 .scene.is-covering .scene-stage {
   background: #000;
 }

@@ -12,9 +12,9 @@ export function createNuxxoScene(dialog: HTMLDialogElement): Scene {
   dialog.style.setProperty('--total', SCENE_LENGTH.toFixed(3));
   const loader = createImageLoader(() => scene.repaint());
   const stage = createStaging(dialog);
-  const app = createApp(dialog, loader);
-  const web = createWeb(dialog);
   const webImages = queryAll<HTMLImageElement>('.nx-web img', query('.nx-laptop', dialog));
+  const app = createApp(dialog, loader, webImages);
+  const web = createWeb(dialog);
   /* changes with the orientation; createScrollScene reads it on every paint */
   const final: [number, number] = [WEB_START + FINAL.wide[0], WEB_START + FINAL.wide[1]];
 

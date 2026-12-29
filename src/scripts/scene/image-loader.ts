@@ -1,7 +1,8 @@
 /**
  * No screenshot is shown before it is decoded: if the one due is not yet, the screen stays as it was and is
  * repainted when it arrives. So a sudden scroll or a slow network leave no empty or half-drawn screens.
- * Images with `data-src` are only requested when asked for.
+ * Images with `data-src` are only requested when asked for, or downloaded in the background (without
+ * decoding them) once nothing else is on its way.
  */
 
 export interface ImageLoader {
@@ -10,6 +11,9 @@ export interface ImageLoader {
   /** Are they all decoded? The missing ones are requested meanwhile. */
   ready(imgs: HTMLImageElement[]): boolean;
   isDecoded(img: HTMLImageElement): boolean;
+  /** Downloads what will be needed later: one at a time, in this order, while the dialog stays open. */
+  download(imgs: HTMLImageElement[]): void;
+  repaint(): void;
   /** how many decodes have failed so far */
   readonly failures: number;
 }
@@ -21,9 +25,32 @@ export function createImageLoader(repaint: () => void): ImageLoader {
   const decoded = new WeakSet<HTMLImageElement>();
   const pending = new WeakSet<HTMLImageElement>();
   let failures = 0;
+  /** decodes on their way: the background download waits for them */
+  let awaited = 0;
+  let later: HTMLImageElement[] = [];
+  let downloading = false;
+
+  function downloadNext(): void {
+    if (downloading || awaited) return;
+    const img = later.find((i) => i.dataset['src'] && !i.getAttribute('src'));
+    if (!img?.closest('dialog')?.open) return;
+    downloading = true;
+    img.onload = img.onerror = () => {
+      downloading = false;
+      downloadNext();
+    };
+    img.fetchPriority = 'low';
+    img.src = img.dataset['src']!;
+  }
+
+  function settle(img: HTMLImageElement): void {
+    pending.delete(img);
+    awaited--;
+    downloadNext();
+  }
 
   function onDecoded(img: HTMLImageElement): void {
-    pending.delete(img);
+    settle(img);
     if (decoded.has(img)) return;
     decoded.add(img);
     // if the browser drops it from memory, have it decoded again before painting
@@ -40,11 +67,12 @@ export function createImageLoader(repaint: () => void): ImageLoader {
     else if (img.complete && !img.naturalWidth) img.src = img.getAttribute('src')!;
     img.loading = 'eager';
     pending.add(img);
+    awaited++;
     img.decode().then(
       () => onDecoded(img),
       () => {
         if (img.complete && img.naturalWidth) return onDecoded(img);
-        pending.delete(img);
+        settle(img);
         failures++;
         setTimeout(repaint, RETRY_MS);
       },
@@ -63,6 +91,11 @@ export function createImageLoader(repaint: () => void): ImageLoader {
       return all;
     },
     isDecoded: (img) => decoded.has(img),
+    download(imgs) {
+      later = imgs;
+      downloadNext();
+    },
+    repaint,
     get failures() {
       return failures;
     },
