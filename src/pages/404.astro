@@ -1,0 +1,38 @@
+---
+/** La página de error de GitHub Pages: sirve para los dos idiomas. */
+import '@fontsource-variable/archivo/wdth.css';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Página no encontrada / Page not found</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <h1>Página no encontrada</h1>
+      <p><a href="/">Ir al portfolio</a></p>
+      <div lang="en">
+        <h2>Page not found</h2>
+        <p><a href="/en/" hreflang="en">Go to the portfolio</a></p>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(body) { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-content: center; background: #000; color: #efe6cf; font-family: 'Archivo Variable', system-ui, sans-serif; line-height: 1.45; text-align: center; }
+  main { padding: 2rem 1.25rem; }
+  h1, h2 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.25rem); font-weight: 600; }
+  p { margin: 0.75rem 0 0; }
+  div { margin-top: 3rem; }
+  a { color: #d5cebd; text-underline-offset: 0.25em; }
+  a:hover, a:focus-visible { color: #efe6cf; }
+  a:focus-visible { outline: 2px solid #efe6cf; outline-offset: 4px; }
+</style>

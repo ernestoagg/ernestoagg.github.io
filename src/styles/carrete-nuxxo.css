@@ -1,0 +1,75 @@
+/* Dentro de Nuxxo. Las capturas se colocan en puntos: la app a 402 x 874 y la web a 1440 x 900; el aparato entero se escala con zoom. */
+[data-dentro='nuxxo'].estrecho .dentro-luz img { position: absolute; left: -50%; width: 200%; object-fit: contain; } /* en vertical, los dos pilotos a los lados del teléfono */
+/* aquí hay más que contar: el largo del recorrido sale del guion (nuxxo.ts) */
+[data-dentro='nuxxo'] .dentro-recorrido { height: calc((var(--total) + 1) * 100%); }
+[data-dentro='nuxxo'] .dentro-escenario { height: calc(100% / (var(--total) + 1)); }
+/* la app es casi negra: el canto algo más encendido, y una sombra que lo despega del portátil */
+[data-dentro='nuxxo'] .movil { box-shadow: inset 0 0 0 1px #d0c2b6a6, inset 0 2px 2px #ffffff4d, inset 0 -2px 2px #0008, 0 0 0 1px #0b0a0a, -2px 0 5px -1px #ff6a4477, 2px 0 5px -1px #ff6a4488, -18px 26px 60px 4px #000d, 0 0 90px -10px #b0331a4d; }
+[data-dentro='nuxxo'] .pantalla { background: #161616; }
+[data-dentro='nuxxo'] .ap-estado { display: none; } /* la hora y la señal ya vienen en las capturas */
+[data-dentro='nuxxo'] .pantalla img { position: absolute; left: 0; top: 0; display: block; width: 402px; height: auto; }
+
+/* las pantallas, apiladas en el orden del guion; la cubierta se oculta del todo (nuxxo.ts) */
+.nx-p { position: absolute; z-index: 1; inset: 0; overflow: hidden; background: #161616; opacity: 0; }
+.nx-p.negro, .nx-cejilla.negro { background: #000; }
+.nx-p.abriendo { background: transparent; }
+.nx-cejilla { position: absolute; left: 0; right: 0; top: 0; height: 60px; background: #161616; }
+[data-dentro='nuxxo'] .pantalla img.nx-larga { top: 118px; will-change: transform; }
+.nx-p > [data-titulo] { opacity: 0; }
+.nx-sombra { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.nx-velo { position: absolute; inset: 0; background: #000; opacity: 0; }
+/* la hora y la batería, quietas encima de las pantallas; el corte entre dos personas lo tapa todo */
+[data-dentro='nuxxo'] .pantalla img.nx-estado { z-index: 3; }
+.nx-corte { position: absolute; z-index: 4; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+/* el dedo: el control se vela y aparece la marca del toque. Medidas anotadas al capturar. */
+.nx-toque { position: absolute; background: #8884; box-shadow: inset 0 0 0 1.5px #fff5; opacity: 0; }
+.nx-toque::after { content: ''; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 2px solid #ffffffb3; border-radius: 50%; background: #9a9a9a66; box-shadow: 0 1px 6px #0006; }
+.nx-firma { position: absolute; left: 24px; top: 568px; fill: none; stroke: #f5f5f5; stroke-width: 10.5; stroke-linecap: round; stroke-linejoin: round; }
+.pantalla svg.nx-firma { width: 354px; height: 180px; }
+.nx-firma rect { fill: #303030; stroke: none; }
+
+/* la hoja de pago de Stripe, recreada: tipografía del sistema y sus medidas */
+.nx-stripe { position: absolute; left: 0; right: 0; bottom: 0; top: 392px; padding: 0 20px; border-radius: 14px 14px 0 0; background: #1c1c1e; color: #fff; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.st-cab { display: flex; justify-content: space-between; align-items: center; height: 52px; }
+.pantalla .st-cab svg.st-x { width: 14px; height: 14px; fill: none; stroke: #98989f; stroke-width: 2; stroke-linecap: round; }
+.st-prueba { padding: 3px 8px; border-radius: 4px; background: #ffc043; color: #2b1d00; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+.st-titulo { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.st-rotulo { margin: 22px 0 7px; font-size: 13px; font-weight: 500; color: #c7c7cc; }
+.st-caja { border: 1px solid #48484a; border-radius: 6px; background: #2c2c2e; }
+.st-campo { position: relative; display: flex; align-items: center; height: 46px; padding: 0 12px; font-size: 16px; }
+.st-campo [data-hueco] { color: #8e8e93; }
+.st-campo [data-texto] { order: -1; white-space: pre; font-variant-numeric: tabular-nums; }
+.st-cursor { order: -1; width: 2px; height: 20px; background: #0d74ce; opacity: 0; }
+.st-campo:not(:first-child), .st-fila { border-top: 1px solid #48484a; }
+.st-fila { display: grid; grid-template-columns: 1fr 1fr; }
+.st-fila .st-campo { border-top: 0; }
+.st-fila .st-campo + .st-campo { border-left: 1px solid #48484a; }
+.st-visa { position: absolute; right: 12px; padding: 2px 5px; border-radius: 3px; background: #fff; color: #1a1f71; font-size: 11px; font-style: italic; font-weight: 800; }
+.pantalla svg.st-cvc { position: absolute; right: 10px; width: 30px; height: 20px; fill: none; stroke: #8e8e93; stroke-width: 1.4; }
+.pantalla svg.st-cvc .st-cifras { fill: #8e8e93; stroke: none; }
+.pantalla svg.st-abre { position: absolute; right: 14px; width: 12px; height: 7px; fill: none; stroke: #8e8e93; stroke-width: 1.8; }
+.st-boton { position: relative; height: 48px; margin-top: 26px; border-radius: 6px; background: #0d74ce; font-size: 16px; font-weight: 600; }
+.st-boton > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.st-boton > span + span { opacity: 0; }
+.pantalla .st-boton svg { position: absolute; right: 14px; width: 12px; height: 15px; fill: currentColor; }
+.pantalla .st-boton svg .st-candado { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.pantalla .st-boton svg.st-gira { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 30 14; stroke-linecap: round; }
+.pantalla .st-boton svg.st-marca { position: static; width: 24px; height: 18px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* la web: una imagen larga por página y la cabecera quieta encima */
+.nx-portatil { top: 46%; isolation: isolate; }
+[data-dentro='nuxxo'] .port-pantalla { background: #161616; }
+.nx-web { position: relative; width: 1440px; height: 900px; overflow: hidden; }
+.nx-pag { position: absolute; inset: 0; }
+.nx-pag[data-w='ficha'] { opacity: 0; background: #161616; }
+.nx-web img { position: absolute; left: 0; top: 0; display: block; width: 1440px; height: auto; }
+.nx-pag > .nx-rollo { will-change: transform; }
+[data-dentro='nuxxo']:not(.estrecho) .nx-abajo { left: 1.5rem; right: 1.5rem; top: auto; bottom: clamp(2rem, 8.5vh, 6rem); translate: none; max-width: none; text-align: center; font-size: clamp(1.5rem, 1rem + 0.8vw, 1.875rem); }
+
+.nx-cuerpo { position: absolute; left: 0; top: 297.33px; width: 402px; height: 725.67px; will-change: transform; }
+/* cada barra crece desde su base: la tapa que la cubre se encoge hacia arriba */
+.nx-barra-mes { position: absolute; top: 406.33px; width: 26px; height: 184px; background: #000; transform-origin: top; }
+[data-dentro='nuxxo'] .pantalla img.nx-corta { opacity: 0; }
+[data-dentro='nuxxo'].estrecho .dentro-frase { bottom: 4svh; }
+/* la nota cae junto a los pilotos encendidos: una sombra difusa detrás la mantiene legible */
+[data-dentro='nuxxo']:not(.estrecho) .dentro-frase:not(.nx-abajo) .dentro-nota { width: fit-content; border-radius: 16px; background: #0000008c; box-shadow: 0 0 24px 16px #0000008c; }

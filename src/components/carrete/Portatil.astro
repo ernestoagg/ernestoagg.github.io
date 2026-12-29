@@ -1,0 +1,22 @@
+---
+/** El marco del portátil (1644 x 1028); la pantalla, de 1440 x 900, la pone quien lo usa. Estilos en carrete-portatil.css. */
+import '../../styles/carrete-portatil.css';
+---
+
+<div class="port">
+  <div class="port-tapa">
+    <div class="port-bisel">
+      <i class="port-camara"></i>
+      <div class="port-pantalla">
+        <slot />
+        <i class="port-atenuar"></i>
+      </div>
+    </div>
+  </div>
+  <div class="port-bisagra">
+    <i></i>
+  </div>
+  <div class="port-base">
+    <i></i>
+  </div>
+</div>

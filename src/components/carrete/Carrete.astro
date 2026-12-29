@@ -1,0 +1,163 @@
+---
+/** La tira entera y sus escenas, en un idioma. Las páginas / y /en/ solo lo llaman. */
+import '@fontsource-variable/archivo/wdth.css';
+import '../../styles/carrete.css';
+import Nuxxo from './Nuxxo.astro';
+import Nido from './Nido.astro';
+import Acm from './Acm.astro';
+import Infraestudio from './Infraestudio.astro';
+import Contacto from './Contacto.astro';
+import Timegen from './Timegen.astro';
+import { getImage, Image, Picture } from 'astro:assets';
+import { carrete } from '../../content/carrete';
+import type { Lang } from '../../content/types';
+import titulo from '../../assets/carrete/titulo.jpg';
+import portada from '../../assets/carrete/titulo-grande.jpg';
+import nuxxo from '../../assets/carrete/nuxxo.jpg';
+import acm from '../../assets/carrete/acm.jpg';
+import nido from '../../assets/carrete/nido.jpg';
+import contacto from '../../assets/carrete/contacto.jpg';
+import infraestudio from '../../assets/carrete/infraestudio.jpg';
+import timegen from '../../assets/carrete/timegen.jpg';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = carrete[lang];
+const { comun, tira } = c;
+
+const fotogramas = [
+  { id: 'titulo', nombre: c.nombre, linea: tira.linea, foto: titulo },
+  { id: 'nuxxo', nombre: 'Nuxxo', linea: c.nuxxo.linea, foto: nuxxo },
+  { id: 'acm', nombre: c.acm.nombre, linea: c.acm.linea, foto: acm },
+  { id: 'nido', nombre: 'Nido', linea: c.nido.linea, foto: nido },
+  { id: 'infraestudio', nombre: c.infraestudio.nombre, linea: c.infraestudio.linea, foto: infraestudio },
+  { id: 'timegen', nombre: c.timegen.nombre, linea: c.timegen.linea, foto: timegen },
+  { id: 'contacto', nombre: c.contacto.nombre, linea: '', foto: contacto },
+];
+/* La textura que usa la película. Cambiar un .jpg no pide tocar nada. */
+const texturas = await Promise.all(
+  fotogramas.map(async (f) => (await getImage({ src: f.foto, width: 1280, format: 'webp', quality: 90 })).src),
+);
+/* los que se abren; con su #id en la dirección no hay portada */
+const ids = fotogramas.slice(1).map((f) => f.id);
+const cv = c.cv;
+const direccion = (ruta: string) => new URL(ruta, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{c.titulo}</title>
+    <meta name="description" content={c.descripcion} />
+    <link rel="canonical" href={direccion(c.ruta)} />
+    <link rel="alternate" hreflang="es" href={direccion(carrete.es.ruta)} />
+    <link rel="alternate" hreflang="en" href={direccion(carrete.en.ruta)} />
+    <link rel="alternate" hreflang="x-default" href={direccion(carrete.es.ruta)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={c.titulo} />
+    <meta property="og:description" content={c.descripcion} />
+    <meta property="og:url" content={direccion(c.ruta)} />
+    <meta property="og:image" content={direccion(`/og-${lang}.jpg`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={c.ogAlt} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline define:vars={{ ids }}>
+      document.documentElement.classList.add('js');
+      // la portada se decide antes de pintar nada: primera visita de la pestaña y recargas
+      let sale = !ids.includes(location.hash.slice(1));
+      try {
+        const recarga = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        if (sessionStorage.getItem('carrete:fotograma') !== null || (!recarga && sessionStorage.getItem('carrete:intro'))) sale = false;
+      } catch {
+        // sin almacenamiento sale siempre
+      }
+      if (sale) document.documentElement.classList.add('con-intro');
+    </script>
+  </head>
+  <body>
+    <header class="cab">
+      <nav aria-label={comun.principal}>
+        <a href={cv} target="_blank" rel="noopener">{comun.descargarCv}<span class="vh"> {comun.otraPestana}</span></a>
+        <a href="#contacto" data-contacto>{comun.contacto}</a>
+        <a href={carrete[c.otro.lang].ruta} lang={c.otro.lang} hreflang={c.otro.lang} data-idioma>{c.otro.texto}</a>
+      </nav>
+    </header>
+    <main>
+      <h1 class="vh">{c.nombre}, {c.oficio}</h1>
+
+      <section id="visor" aria-roledescription={tira.carrusel} aria-label={tira.etiqueta}>
+        <canvas aria-hidden="true"></canvas>
+        <ul>
+          {
+            fotogramas.map((f, i) => (
+              <li>
+                <button type="button" data-fotograma={i} data-nombre={f.nombre} data-linea={f.linea} data-textura={texturas[i]} data-abre={f.id === 'titulo' ? undefined : f.id} data-texto-ver={f.id === 'contacto' ? tira.verExperiencia : undefined}>
+                  <span class="vh">{f.id === 'titulo' ? `${f.nombre}. ${f.linea} ${tira.portada}` : f.linea ? `${f.nombre}. ${f.linea}` : f.nombre}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="pie">
+          <div class="rotulo" aria-hidden="true">
+            <p class="nombre">{fotogramas[0]!.nombre}</p>
+            <p class="linea">{fotogramas[0]!.linea}</p>
+          </div>
+          <a class="ver" href="#nuxxo" data-ver data-texto={tira.verProyecto} hidden>{tira.verProyecto}</a>
+        </div>
+        <p class="vh" role="status" aria-live="polite" data-anuncio></p>
+        <div class="intro">
+          <div class="intro-foto">
+            <Picture src={portada} formats={['avif', 'webp']} widths={[1200, 1600, 2408]} sizes="max(100vw, 134vh)" alt="" loading="eager" fetchpriority="high" quality="high" />
+          </div>
+          <i class="intro-velo"></i>
+          <div class="intro-titulo" aria-hidden="true">
+            <p class="intro-nombre">{c.nombre}</p>
+            <p>{tira.linea}</p>
+          </div>
+          <button type="button" class="intro-pista">{tira.pista}</button>
+        </div>
+      </section>
+
+      <section class="quieta" aria-label={tira.proyectos}>
+        <p class="titular">{c.nombre}</p>
+        <p>{fotogramas[0]!.linea}</p>
+        <ul>
+          {
+            fotogramas.slice(1).map((f) => (
+              <li id={f.id}>
+                <Image src={f.foto} alt="" width={640} widths={[320, 640, 960]} sizes="(max-width: 600px) 78vw, 320px" />
+                <h2>{f.nombre}</h2>
+                {f.linea && <p>{f.linea}</p>}
+                {f.id === 'nuxxo' && <Nuxxo lang={lang} quieto />}
+                {f.id === 'acm' && <Acm lang={lang} quieto />}
+                {f.id === 'nido' && <Nido lang={lang} quieto />}
+                {f.id === 'infraestudio' && <Infraestudio lang={lang} quieto />}
+                {f.id === 'timegen' && <Timegen lang={lang} quieto />}
+                {f.id === 'contacto' && <Contacto lang={lang} quieto cv={cv} />}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+    <Nuxxo lang={lang} cv={cv} />
+    <Acm lang={lang} cv={cv} />
+    <Nido lang={lang} cv={cv} />
+    <Infraestudio lang={lang} cv={cv} />
+    <Timegen lang={lang} cv={cv} />
+    <Contacto lang={lang} cv={cv} />
+    <script>
+      import '../../scripts/carrete/main';
+    </script>
+  </body>
+</html>

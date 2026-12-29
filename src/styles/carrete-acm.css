@@ -1,0 +1,96 @@
+/* Dentro de ACM. Las capturas se colocan en puntos: la web a 1440 x 900 y el teléfono a 402 x 874; el aparato entero se escala con zoom. */
+/* de los enlaces a la aprobación hay mucho que ver: catorce pantallas de scroll */
+[data-dentro='acm'] .dentro-recorrido { height: 1520%; }
+[data-dentro='acm'] .dentro-escenario { height: calc(100% / 15.2); }
+/* la casa, subida y algo más cerca: las ventanas asoman encendidas a los lados del portátil */
+[data-dentro='acm'] .dentro-luz img { transform-origin: 47% 70%; transform: translateY(-14%) scale(1.3); }
+[data-dentro='acm'].estrecho .dentro-luz img { position: absolute; left: -25%; width: 150%; object-fit: contain; transform: translateY(-6%); }
+
+/* la interfaz es negra: el canto y un halo tenue de pantalla la despegan del fondo */
+.ac-portatil { top: 46%; isolation: isolate; }
+[data-dentro='acm'] .port-tapa { box-shadow: inset 0 0 0 1.5px #ffffff66, 0 0 0 1px #000, 0 0 130px -6px #9db8ee52; }
+[data-dentro='acm'] .port-pantalla { background: #000; }
+.ac-web { position: relative; width: 1440px; height: 900px; overflow: hidden; }
+.ac-pag { position: absolute; inset: 0; overflow: hidden; background: #000; opacity: 0; }
+.ac-web img { position: absolute; left: 0; top: 0; display: block; width: 1440px; height: 900px; }
+.ac-web [data-leido] { opacity: 0; }
+.ac-web .ac-rollo { position: absolute; left: 0; top: 0; width: 1440px; will-change: transform; }
+.ac-web .ac-rollo img { height: 1284px; }
+.ac-web img.ac-lateral { width: 270px; height: 900px; }
+.ac-web img.ac-barra { left: 270px; width: 1170px; height: 52px; opacity: 0; }
+.ac-web img.ac-acerca { transform-origin: 720px 200px; }
+/* mientras el semáforo está fuera, todo lo demás se apaga; las frases quedan encima */
+.ac-apaga { position: absolute; inset: 0; z-index: 1; background: #000; opacity: 0; pointer-events: none; }
+[data-dentro='acm'] .dentro-frase { z-index: 2; }
+/* el sitio que deja el semáforo al salir */
+.ac-web .ac-hueco { position: absolute; left: 315px; top: 972px; width: 1083px; height: 256px; border-radius: 16px; background: #000; opacity: 0; }
+/* el dedo. Medidas tomadas sobre las capturas. */
+.ac-toque { position: absolute; background: #0000005c; border-radius: 8px; opacity: 0; }
+.ac-web .ac-toque.agregar { left: 1193px; top: 393px; width: 85px; height: 40px; }
+
+/* el semáforo fuera de la pantalla; sin will-change, para que se dibuje nítido al tamaño que tenga en cada momento */
+.dentro-portante.ac-semaforo { z-index: 1; aspect-ratio: 2400 / 512; will-change: auto; }
+.ac-semaforo img { display: block; width: 100%; height: 100%; border-radius: 1.3% / 6%; box-shadow: 0 40px 90px #000, 0 0 60px -10px #000; }
+.ac-velo { position: absolute; top: 31.6%; height: 60.2%; border-radius: 0.9% / 6.5%; background: #000; opacity: 0; }
+.ac-velo.venta { left: 1.75%; width: 12.25%; }
+.ac-velo.prueba { left: 14.66%; width: 59.17%; }
+.ac-velo.riesgo { left: 74.5%; width: 23.75%; }
+/* en vertical, las tres zonas de una en una */
+.ac-zonas { position: absolute; left: 6%; width: 88%; top: 19%; z-index: 1; display: grid; justify-items: center; grid-template-rows: auto auto; row-gap: 14px; pointer-events: none; }
+.ac-zonas img { display: block; height: auto; opacity: 0; filter: drop-shadow(0 20px 30px #000); }
+.ac-zonas .titulo { width: 100%; grid-area: 1 / 1; }
+.ac-zonas [data-zona] { grid-area: 2 / 1; align-self: start; }
+.ac-zonas .venta { width: 62%; }
+.ac-zonas .venta, .ac-zonas .riesgo { border-radius: 14px; }
+.ac-zonas .prueba, .ac-zonas .riesgo { width: 100%; }
+
+/* el teléfono: barra de estado propia y la web debajo, como en el navegador */
+[data-dentro='acm'] .pantalla { background: #1b1b1d; color: #f5f5f5; font-family: system-ui, sans-serif; }
+[data-dentro='acm'] .ap-casa { display: none; } /* abajo va la barra de la web */
+.ac-cont { position: absolute; left: 0; top: 50px; width: 402px; height: 824px; overflow: hidden; background: #000; }
+.ac-vista { position: absolute; inset: 0; overflow: hidden; background: #000; opacity: 0; }
+[data-dentro='acm'] .ac-cont img { position: absolute; left: 0; top: 0; display: block; width: 402px; height: 874px; }
+.ac-cont [data-leido] { opacity: 0; }
+.ac-cont .ac-rollo { position: absolute; left: 0; top: 0; width: 402px; will-change: transform; }
+[data-dentro='acm'] .ac-cont .ac-rollo img { height: 2115px; }
+[data-dentro='acm'] .ac-cont .ac-rollo ~ img { height: 118px; }
+/* la barra de abajo de la web, que la barra de estado habría dejado fuera */
+[data-dentro='acm'] .ac-cont img.ac-pie { top: -50px; clip-path: inset(791px 0 0 0); }
+.ac-cont img.ac-acerca { transform-origin: 201px 0; }
+.ac-cont .ac-hueco { position: absolute; left: 16px; top: 1727px; width: 370px; height: 339px; border-radius: 16px; background: #000; opacity: 0; }
+.ac-cont .ac-toque.agregar { left: 156px; top: 653px; width: 84px; height: 44px; }
+
+/* --- textos --- */
+[data-dentro='acm']:not(.estrecho) .ac-abajo { left: 1.5rem; right: 1.5rem; top: auto; bottom: clamp(2rem, 7.5vh, 5.5rem); translate: none; max-width: none; text-align: center; font-size: clamp(1.5rem, 1rem + 0.8vw, 1.875rem); }
+.dentro-final p.ac-menor { font-size: 0.875rem; color: #b9b3a5; }
+[data-dentro='acm'] .dentro-final p { text-shadow: 0 1px 14px #000, 0 0 3px #000; }
+[data-dentro='acm'] .dentro-frase { text-shadow: 0 1px 14px #000, 0 0 3px #000; }
+
+/* --- el recorrido por personas: pantallas apiladas, cada una con sus toques --- */
+.ac-p { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.ac-web .ac-p img { width: 1440px; height: 900px; }
+[data-dentro='acm'] .ac-cont .ac-p img { height: 874px; }
+/* lo que se desliza: la zona que se mueve, con la pantalla de antes y la de ahora */
+.ac-v { position: absolute; overflow: hidden; }
+.ac-v img { will-change: transform; }
+/* teléfono: una captura vista 50 puntos más abajo, con la cabecera en su sitio */
+[data-dentro='acm'] .ac-cont .sube > img.base { top: -50px; }
+[data-dentro='acm'] .ac-cont .sube > img.cabeza { clip-path: inset(0 0 756px 0); }
+/* el cambio de persona: la pantalla se va a negro un instante */
+.ac-corte { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+/* lo que sale de la pantalla para leerse; como el semáforo, sin will-change */
+.dentro-portante.ac-vuela { z-index: 1; will-change: auto; }
+.ac-vuela img { display: block; width: 100%; height: auto; box-shadow: 0 40px 90px #000, 0 0 60px -10px #000; }
+.ac-vuela img.ac-linea { position: absolute; left: 0; top: 0; box-shadow: none; }
+.ac-vuela.observacion img { border-radius: 2% / 6%; outline: 1px solid #ffffff1f; }
+.ac-vuela.movil-obs img { border-radius: 5% / 4%; }
+.ac-vuela.observacion img.ac-linea { border-radius: 0; outline: 0; }
+.ac-vuela.aviso img { border-radius: 0.8% / 9%; outline: 1px solid #ffffff1f; }
+[data-dentro='acm'].estrecho .dentro-frase { bottom: 4svh; }
+[data-dentro='acm']:not(.estrecho) .ac-abajo .dentro-nota { margin-left: auto; margin-right: auto; }
+[data-dentro='acm']:not(.estrecho) .ac-abajo { bottom: clamp(1.25rem, 4vh, 3rem); }
+/* las notas son frases técnicas completas: hasta tres líneas */
+[data-dentro='acm'] .dentro-nota { max-width: 46ch; }
+[data-dentro='acm']:not(.estrecho) .ac-abajo .dentro-nota { max-width: 62ch; }
+/* en teléfonos bajos, la zona de prueba se achica para dejar sitio a la frase y su nota */
+@media (max-height: 760px) { .ac-zonas .prueba { width: min(100%, 36svh); } }

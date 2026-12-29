@@ -1,0 +1,372 @@
+---
+/** Lo que hay dentro del fotograma de ACM: la herramienta en un portátil (en vertical, en el teléfono). Con `quieto`, solo el texto. */
+import type { ImageMetadata } from 'astro';
+import { Image, Picture } from 'astro:assets';
+import '../../styles/carrete-dentro.css';
+import '../../styles/carrete-telefono.css';
+import '../../styles/carrete-acm.css';
+import Telefono from './Telefono.astro';
+import Portatil from './Portatil.astro';
+import Frase from './Frase.astro';
+import Tecnica from './Tecnica.astro';
+import grande from '../../assets/carrete/acm-grande.jpg';
+import luz from '../../assets/carrete/acm-luz.jpg';
+/* capturas reales con datos de ejemplo; las prepara scripts/preparar-carrete.mjs y se sirven tal cual */
+import webImportar1 from '../../assets/carrete/acm-web-importar-1.webp';
+import webImportar2 from '../../assets/carrete/acm-web-importar-2.webp';
+import webImportar3 from '../../assets/carrete/acm-web-importar-3.webp';
+import webVacio from '../../assets/carrete/acm-web-propiedades-vacio.webp';
+import webPropiedades from '../../assets/carrete/acm-web-propiedades.webp';
+import webComparables from '../../assets/carrete/acm-web-comparables.webp';
+import webLateral from '../../assets/carrete/acm-web-lateral.webp';
+import webBarra from '../../assets/carrete/acm-web-barra.webp';
+import webLateralFin from '../../assets/carrete/acm-web-lateral-conclusion.webp';
+import webConclusion from '../../assets/carrete/acm-web-conclusion.webp';
+import semaforo from '../../assets/carrete/acm-web-semaforo.webp';
+import movilImportar1 from '../../assets/carrete/acm-movil-importar-1.webp';
+import movilImportar2 from '../../assets/carrete/acm-movil-importar-2.webp';
+import movilImportar3 from '../../assets/carrete/acm-movil-importar-3.webp';
+import movilVacio from '../../assets/carrete/acm-movil-propiedades-vacio.webp';
+import movilPropiedades from '../../assets/carrete/acm-movil-propiedades.webp';
+import movilComparables from '../../assets/carrete/acm-movil-comparables.webp';
+import movilCabecera from '../../assets/carrete/acm-movil-cabecera.webp';
+import movilConclusion from '../../assets/carrete/acm-movil-conclusion.webp';
+import zonaTitulo from '../../assets/carrete/acm-movil-zona-titulo.webp';
+import zonaVenta from '../../assets/carrete/acm-movil-zona-venta.webp';
+import zonaPrueba from '../../assets/carrete/acm-movil-zona-prueba.webp';
+import zonaRiesgo from '../../assets/carrete/acm-movil-zona-riesgo.webp';
+import tarjetaAviso from '../../assets/carrete/acm-web-tarjeta-aviso.webp';
+import { carrete } from '../../content/carrete';
+import type { Lang } from '../../content/types';
+
+interface Props {
+  lang: Lang;
+  quieto?: boolean;
+  cv?: string;
+}
+const { lang, quieto = false, cv = '' } = Astro.props;
+const { comun, acm: t } = carrete[lang];
+
+const captura = (img: ImageMetadata) => ({ src: img.src, width: img.width, height: img.height, loading: 'lazy' as const, decoding: 'async' as const, alt: '' });
+
+/* las filas de la tabla, en puntos de la pantalla: [arriba, alto, derecha, izquierda, alto de la captura] */
+const recorte = (arriba: number, alto: number, derecha: number, izquierda: number, total: number) =>
+  `clip-path: inset(${arriba}px ${derecha}px ${Math.max(0, total - arriba - alto)}px ${izquierda}px)`;
+const filasWeb = Array.from({ length: 8 }, (_, i) => recorte(307 + 76 * i, 76, 43, 315, 900));
+const filasMovil = [
+  [334, 148],
+  [482, 131],
+  [613, 131],
+  [744, 130],
+].map(([a, h]) => recorte(a!, h!, 16, 16, 874));
+
+/*
+ * El recorrido después de la conclusión: cada pantalla entra con un toque en el control que de verdad la provoca.
+ * Los tiempos van en unidades de la escena (acm.ts las pasa a scroll) y los rectángulos, en puntos de la captura.
+ */
+const flujo = import.meta.glob<ImageMetadata>('../../assets/carrete/acm-{web,movil}-{f,obs}-*.webp', { eager: true, import: 'default' });
+const img = (v: 'web' | 'movil', n: string) => flujo[`../../assets/carrete/acm-${v}-${n}.webp`]!;
+type Toque = [number, number, number, number, number];
+type Pantalla = {
+  n: string;
+  en: number;
+  /** funde sobre la anterior, cambia bajo el negro de un cambio de persona, o desliza (en `y` o en `x`) */
+  modo?: 'corte' | 'x' | 'y';
+  dur?: number;
+  /** al deslizar: cuántos puntos, y la zona que se mueve: [x, y, ancho, alto] */
+  d?: number;
+  caja?: [number, number, number, number];
+  /** teléfono: donde empieza lo que queda fijo abajo (barra o aviso) */
+  pie?: number;
+  /** teléfono: la captura, 50 puntos más abajo de lo que se ve entera */
+  sube?: boolean;
+  /** [cuándo, x, y, ancho, alto] */
+  toques?: Toque[];
+};
+
+const NAV = 222;
+const ventanaWeb: [number, number, number, number] = [270, 61, 1170, 775];
+const pantallasWeb: Pantalla[] = [
+  { n: 'a-dialogo', en: 6.28, toques: [[6.6, 781, 474.6, 137, 40]] },
+  { n: 'a-lista', en: 6.74 },
+  { n: 'b-cola', en: 7.12, modo: 'corte', toques: [[7.42, 1255.2, 287.8, 124.6, 40]] },
+  { n: 'b-propiedad', en: 7.56, toques: [[7.82, 25, 335.3, NAV, 40]] },
+  { n: 'b-conclusion', en: 7.96 },
+  { n: 'b-panel', en: 8.14, modo: 'y', d: 455, dur: 0.18, caja: ventanaWeb, toques: [[8.42, 1104.6, 220.4, 166.4, 40]] },
+  { n: 'b-vacia', en: 8.56 },
+  { n: 'b-escrita', en: 9.36 },
+  { n: 'b-decision', en: 9.6, modo: 'y', d: 86, caja: ventanaWeb },
+  { n: 'b-motivo', en: 9.76, toques: [[10, 1029.9, 848.5, 172.6, 40]] },
+  { n: 'b-dialogo', en: 10.14, toques: [[10.42, 778.7, 480.5, 159.3, 40]] },
+  { n: 'b-enviada', en: 10.56 },
+  { n: 'c-lista', en: 10.9, modo: 'corte', toques: [[11.2, 25, 249.3, NAV, 40]] },
+  { n: 'c-avisos', en: 11.34, toques: [[12.06, 1253.6, 160.9, 122.2, 40]] },
+  { n: 'c-propiedad', en: 12.2, toques: [[12.44, 25, 251.3, NAV, 40]] },
+  { n: 'c-propiedades', en: 12.58 },
+  { n: 'c-uriarte', en: 12.72, modo: 'y', d: 72, caja: [270, 0, 1170, 900], toques: [[12.9, 1287.8, 791.1, 40, 24]] },
+  { n: 'c-excluida', en: 13.04, toques: [[13.28, 25, 335.3, NAV, 40]] },
+  { n: 'c-conclusion', en: 13.42, toques: [[13.7, 1157.1, 848.5, 138.9, 40]] },
+  { n: 'c-dialogo', en: 13.84, toques: [[14.04, 781, 474.6, 137, 40]] },
+  { n: 'c-enviada', en: 14.18 },
+  { n: 'd-cola', en: 14.55, modo: 'corte', toques: [[14.82, 1255.2, 287.8, 124.6, 40]] },
+  { n: 'd-propiedad', en: 14.96, toques: [[15.16, 25, 335.3, NAV, 40]] },
+  { n: 'd-conclusion', en: 15.3, toques: [[15.56, 1210.5, 848.5, 85.5, 40]] },
+  { n: 'd-dialogo', en: 15.7, toques: [[15.94, 765, 480.5, 173, 40]] },
+  { n: 'd-aprobada', en: 16.08 },
+];
+
+const pestanas: [number, number, number, number] = [0, 62, 402, 48];
+const bajoCabecera = (hasta: number): [number, number, number, number] => [0, 118, 402, hasta - 118];
+const pantallasMovil: Pantalla[] = [
+  { n: 'a-dialogo', en: 6.28, pie: 805, toques: [[6.6, 223, 469.9, 137, 44]] },
+  { n: 'a-lista', en: 6.74, pie: 776 },
+  { n: 'b-cola', en: 7.12, modo: 'corte', toques: [[7.42, 33, 520.5, 336, 44]] },
+  { n: 'b-propiedad', en: 7.56, pie: 786 },
+  { n: 'b-propiedad-tabs1', en: 7.7, modo: 'x', d: 247, dur: 0.09, caja: pestanas, pie: 786 },
+  { n: 'b-propiedad-tabs', en: 7.79, modo: 'x', d: 247, dur: 0.09, caja: pestanas, pie: 786, toques: [[8, 277.8, 62, 114.3, 44]] },
+  { n: 'b-conclusion', en: 8.14, pie: 761 },
+  { n: 'b-conclusion-medio', en: 8.24, modo: 'y', d: 511, dur: 0.08, caja: bajoCabecera(711), pie: 761 },
+  { n: 'b-panel', en: 8.32, modo: 'y', d: 511, dur: 0.08, caja: bajoCabecera(711), pie: 761, toques: [[8.46, 33, 218, 166.4, 44]] },
+  { n: 'b-vacia-arriba', en: 8.6, pie: 761 },
+  { n: 'b-vacia-medio', en: 8.7, modo: 'y', d: 234, dur: 0.07, caja: bajoCabecera(711), pie: 761 },
+  { n: 'b-vacia', en: 8.78, modo: 'y', d: 233, dur: 0.07, caja: bajoCabecera(711), pie: 761 },
+  { n: 'b-escrita', en: 9.36, pie: 761 },
+  { n: 'b-motivo', en: 9.76, pie: 761, toques: [[10, 116.4, 771.8, 172.6, 44]] },
+  { n: 'b-dialogo', en: 10.14, pie: 761, toques: [[10.42, 190.7, 503.3, 159.3, 44]] },
+  { n: 'b-enviada', en: 10.56, pie: 776 },
+  { n: 'c-lista', en: 10.9, modo: 'corte', toques: [[11.2, 128.3, 62, 112.8, 44]] },
+  { n: 'c-avisos', en: 11.34, toques: [[12.06, 61, 392.9, 304, 44]] },
+  { n: 'c-propiedad', en: 12.2 },
+  { n: 'c-propiedad-tabs1', en: 12.3, modo: 'x', d: 167, dur: 0.07, caja: pestanas },
+  { n: 'c-propiedad-tabs', en: 12.37, modo: 'x', d: 167, dur: 0.07, caja: pestanas, toques: [[12.5, 126.1, 62, 150, 44]] },
+  { n: 'c-propiedades', en: 12.64 },
+  { n: 'c-propiedades-medio', en: 12.74, modo: 'y', d: 352, dur: 0.07, caja: bajoCabecera(824) },
+  { n: 'c-uriarte', en: 12.81, modo: 'y', d: 352, dur: 0.07, caja: bajoCabecera(824), toques: [[12.95, 281, 777.3, 40, 24]] },
+  { n: 'c-excluida', en: 13.09, pie: 786 },
+  { n: 'c-excluida2', en: 13.2, modo: 'y', d: 100, dur: 0.07, caja: bajoCabecera(736), sube: true },
+  { n: 'c-excluida2-tabs1', en: 13.27, modo: 'x', d: 81, dur: 0.06, caja: pestanas, sube: true },
+  { n: 'c-excluida2-tabs', en: 13.33, modo: 'x', d: 80, dur: 0.06, caja: pestanas, sube: true, toques: [[13.42, 277.6, 62, 114.3, 44]] },
+  { n: 'c-conclusion', en: 13.56, pie: 761, toques: [[13.76, 16, 772, 370, 44]] },
+  { n: 'c-dialogo', en: 13.9, pie: 761, toques: [[14.06, 223, 469.9, 137, 44]] },
+  { n: 'c-enviada', en: 14.18, pie: 776 },
+  { n: 'd-cola', en: 14.55, modo: 'corte', toques: [[14.82, 33, 520.5, 336, 44]] },
+  { n: 'd-propiedad', en: 14.96, pie: 786 },
+  { n: 'd-propiedad-tabs1', en: 15.07, modo: 'x', d: 247, dur: 0.07, caja: pestanas, pie: 786 },
+  { n: 'd-propiedad-tabs', en: 15.15, modo: 'x', d: 247, dur: 0.07, caja: pestanas, pie: 786, toques: [[15.24, 277.8, 62, 114.3, 44]] },
+  { n: 'd-conclusion', en: 15.38, pie: 761, toques: [[15.56, 297, 772, 89, 44]] },
+  { n: 'd-dialogo', en: 15.7, pie: 761, toques: [[15.94, 177, 491.5, 173, 44]] },
+  { n: 'd-aprobada', en: 16.08, pie: 776 },
+];
+
+/* las líneas del texto de la observación dentro de su tarjeta, para que se escriban de una en una: [arriba, alto, izquierda, ancho] del texto */
+const lineas = (n: number, arriba: number, alto: number, izquierda: number, ancho: number, total: [number, number]) =>
+  Array.from({ length: n }, (_, i) => {
+    const y = arriba + i * alto;
+    const [w, h] = total;
+    return [y / h, 1 - (izquierda + ancho) / w, 1 - (y + alto) / h, izquierda / w].map((v) => (v * 100).toFixed(2)).join(' ');
+  });
+const lineasWeb = lineas(2, 115.3 + 8, 22.5, 146, 446, [830, 226]);
+const lineasMovil = lineas(3, 240.3 + 8, 23.4, 17, 302, [336, 409.3]);
+/* las capturas del recorrido se piden al abrir, y solo las del aparato que se ve (acm.ts) */
+/* en lo que se desliza, cada captura va recortada a la zona que se mueve: así no arrastra consigo la cabecera ni la barra */
+const enVentana = ([x, y, w, h]: [number, number, number, number], ancho: number, alto: number, baja = 0) =>
+  `left:${-x}px;top:${-y - baja}px;clip-path:inset(${y + baja}px ${ancho - x - w}px ${alto - y - baja - h}px ${x}px)`;
+const diferida = (i: ImageMetadata) => ({ 'data-src': i.src, width: i.width, height: i.height, alt: '' });
+const pos = (x: number, y: number, w: number, h: number) => `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+---
+
+{
+  quieto ? (
+    <>
+      <p>{t.proposito}</p>
+      <p>{t.pila}</p>
+      <Tecnica lista={t.tecnica} />
+      <p>{t.ejemplo}</p>
+    </>
+  ) : (
+    <dialog class="dentro" data-dentro="acm" aria-labelledby="acm-titulo">
+      <div class="dentro-recorrido">
+        <div class="dentro-escenario">
+          <div class="dentro-fondo" aria-hidden="true">
+            <div class="dentro-nitida">
+              <div class="dentro-foto">
+                <Picture src={grande} formats={['avif', 'webp']} widths={[960, 1440, 2234]} sizes="max(100vw, 134vh)" alt="" loading="lazy" quality="high" />
+              </div>
+            </div>
+            <div class="dentro-luz">
+              <Image src={luz} alt="" loading="lazy" quality="max" />
+            </div>
+          </div>
+
+          <header class="dentro-cab">
+            <button type="button" data-volver>
+              {comun.volver}
+            </button>
+            <nav aria-label={comun.principal}>
+              <a href={cv} target="_blank" rel="noopener">
+                {comun.descargarCv}<span class="vh"> {comun.otraPestana}</span>
+              </a>
+              <a href="#contacto" data-contacto>
+                {comun.contacto}
+              </a>
+            </nav>
+          </header>
+
+          <div class="dentro-titulo">
+            <h2 id="acm-titulo" tabindex="-1" autofocus>
+              {t.nombre}
+            </h2>
+            <p>{t.linea}</p>
+          </div>
+          <p class="dentro-pista">{t.pista}</p>
+
+          <p class="vh">{t.pantallas}</p>
+
+          <div class="dentro-portante ac-portatil" aria-hidden="true">
+            <Portatil>
+              <div class="ac-web">
+                <div class="ac-pag" data-w="importar">
+                  <img {...captura(webImportar1)} />
+                  <img data-leido {...captura(webImportar2)} />
+                  <img data-leido {...captura(webImportar3)} />
+                  <i class="ac-toque agregar" data-toque="agregar" />
+                  <i class="ac-toque" data-a="2.02" style={pos(25, 251.3, NAV, 40)} />
+                </div>
+                <div class="ac-pag" data-w="propiedades">
+                  <img {...captura(webVacio)} />
+                  {filasWeb.map((estilo) => (
+                    <img data-fila style={estilo} {...captura(webPropiedades)} />
+                  ))}
+                  <i class="ac-toque" data-a="2.94" style={pos(25, 293.3, NAV, 40)} />
+                </div>
+                <div class="ac-pag" data-w="comparables">
+                  <div class="ac-rollo">
+                    <img {...captura(webComparables)} />
+                    <i class="ac-hueco" />
+                  </div>
+                  <img class="ac-lateral" {...captura(webLateral)} />
+                  <img class="ac-barra" {...captura(webBarra)} />
+                  <i class="ac-toque" data-a="5.24" style={pos(25, 335.3, NAV, 40)} />
+                </div>
+                <div class="ac-pag" data-w="conclusion">
+                  <img class="ac-acerca" {...captura(webConclusion)} />
+                  <img class="ac-lateral" {...captura(webLateralFin)} />
+                  <i class="ac-toque" data-a="6.14" style={pos(1157.1, 848.5, 138.9, 40)} />
+                </div>
+                {pantallasWeb.map((p) => (
+                  <div class="ac-p" data-en={p.en} data-modo={p.modo} data-dur={p.dur} data-d={p.d}>
+                    <img class="base" {...diferida(img('web', `f-${p.n}`))} />
+                    {p.caja && (
+                      <div class="ac-v" style={pos(...p.caja)}>
+                        {[pantallasWeb[pantallasWeb.indexOf(p) - 1]!, p].map((q) => (
+                          <img style={enVentana(p.caja!, 1440, 900)} {...diferida(img('web', `f-${q.n}`))} />
+                        ))}
+                      </div>
+                    )}
+                    {p.toques?.map(([a, ...r]) => <i class="ac-toque" data-a={a} style={pos(...r)} />)}
+                  </div>
+                ))}
+                <i class="ac-corte" data-corte />
+              </div>
+            </Portatil>
+          </div>
+
+          <div class="dentro-portante ac-telefono" aria-hidden="true">
+            <Telefono>
+              <div class="ac-cont">
+                <div class="ac-vista" data-m="importar">
+                  <img {...captura(movilImportar1)} />
+                  <img data-leido {...captura(movilImportar2)} />
+                  <img data-leido {...captura(movilImportar3)} />
+                  <i class="ac-toque agregar" data-toque="agregar" />
+                  <img class="ac-pie" {...captura(movilImportar1)} />
+                  <img class="ac-pie" data-leido {...captura(movilImportar2)} />
+                  <img class="ac-pie" data-leido {...captura(movilImportar3)} />
+                  <i class="ac-toque" data-a="2.02" style={pos(298.6, 62, 103, 44)} />
+                </div>
+                <div class="ac-vista" data-m="propiedades">
+                  <img {...captura(movilVacio)} />
+                  {filasMovil.map((estilo) => (
+                    <img data-fila style={estilo} {...captura(movilPropiedades)} />
+                  ))}
+                  <i class="ac-toque" data-a="2.94" style={pos(279.6, 62, 122, 44)} />
+                </div>
+                <div class="ac-vista" data-m="comparables">
+                  <div class="ac-rollo">
+                    <img {...captura(movilComparables)} />
+                    <i class="ac-hueco" />
+                  </div>
+                  <img {...captura(movilCabecera)} />
+                  <i class="ac-toque" data-a="5.24" style={pos(282, 62, 114.3, 44)} />
+                </div>
+                <div class="ac-vista" data-m="conclusion">
+                  <img class="ac-acerca" {...captura(movilConclusion)} />
+                  <img class="ac-pie" style="clip-path: inset(805px 0 0 0)" {...captura(movilConclusion)} />
+                  <i class="ac-toque" data-a="6.14" style={pos(16, 772, 370, 44)} />
+                </div>
+                {pantallasMovil.map((p, i) => {
+                  const antes = pantallasMovil[i - 1];
+                  return (
+                    <div class:list={['ac-p', p.sube && 'sube']} data-en={p.en} data-modo={p.modo} data-dur={p.dur} data-d={p.d}>
+                      <img class="base" {...diferida(img('movil', `f-${p.n}`))} />
+                      {p.sube && <img class="cabeza" {...diferida(img('movil', `f-${p.n}`))} />}
+                      {p.caja && (
+                        <div class="ac-v" style={pos(...p.caja)}>
+                          {[antes!, p].map((q) => (
+                            <img style={enVentana(p.caja!, 402, 874, q.sube && p.modo === 'y' ? 50 : 0)} {...diferida(img('movil', `f-${q.n}`))} />
+                          ))}
+                        </div>
+                      )}
+                      {p.pie && <img class="ac-pie" style={`clip-path: inset(${p.pie}px 0 0 0)`} {...diferida(img('movil', `f-${p.n}`))} />}
+                      {p.toques?.map(([a, ...r]) => <i class="ac-toque" data-a={a} style={pos(...r)} />)}
+                    </div>
+                  );
+                })}
+                <i class="ac-corte" data-corte />
+              </div>
+            </Telefono>
+          </div>
+
+          <div class="ac-apaga" aria-hidden="true"></div>
+          <div class="dentro-portante ac-semaforo" aria-hidden="true">
+            <img {...captura(semaforo)} />
+            {['venta', 'prueba', 'riesgo'].map((z) => (
+              <i class={`ac-velo ${z}`} data-velo />
+            ))}
+          </div>
+          <div class="ac-zonas" aria-hidden="true">
+            <img class="titulo" {...captura(zonaTitulo)} />
+            <img class="venta" data-zona {...captura(zonaVenta)} />
+            <img class="prueba" data-zona {...captura(zonaPrueba)} />
+            <img class="riesgo" data-zona {...captura(zonaRiesgo)} />
+          </div>
+
+          <div class="dentro-portante ac-vuela observacion web" aria-hidden="true" data-vuela="web-observacion">
+            <img {...diferida(img('web', 'obs-vacia'))} />
+            {lineasWeb.map((recorte) => <img class="ac-linea" data-linea={recorte} {...diferida(img('web', 'obs-escrita'))} />)}
+          </div>
+          <div class="dentro-portante ac-vuela aviso" aria-hidden="true" data-vuela="web-aviso">
+            <img {...captura(tarjetaAviso)} />
+          </div>
+          <div class="dentro-portante ac-vuela observacion movil-obs" aria-hidden="true" data-vuela="movil-observacion">
+            <img {...diferida(img('movil', 'obs-vacia'))} />
+            {lineasMovil.map((recorte) => <img class="ac-linea" data-linea={recorte} {...diferida(img('movil', 'obs-escrita'))} />)}
+          </div>
+          {t.frases.map((frase, i) => <Frase texto={frase} nota={t.notas?.[i]} class="ac-abajo" />)}
+
+          <div class="dentro-final">
+            <p>{t.proposito}</p>
+            <p>{t.pila}</p>
+            <Tecnica lista={t.tecnica} />
+            <p class="ac-menor">{t.ejemplo}</p>
+            <p class="dentro-enlaces">
+              <button type="button" data-volver>
+                {comun.volverTira}
+              </button>
+            </p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  )
+}

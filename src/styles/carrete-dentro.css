@@ -1,0 +1,56 @@
+/* El armazón de lo que se abre desde un fotograma: capa fija con su propio scroll. */
+.dentro { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--crema); overflow: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+.dentro::backdrop { background: transparent; }
+.dentro.dentro-listo { overflow-y: auto; }
+.dentro.dentro-tapa .dentro-escenario { background: #000; }
+.dentro-recorrido { height: 550%; }
+.dentro-escenario { position: sticky; top: 0; height: calc(100% / 5.5); overflow: clip; }
+.dentro-fondo, .dentro-nitida, .dentro-luz { position: absolute; inset: 0; }
+.dentro-foto { position: absolute; left: 50%; top: 50%; opacity: 0; transform: translate(-50%, -50%); }
+.dentro-foto img { display: block; width: 100%; height: 100%; }
+.dentro-luz { opacity: 0; overflow: clip; background: #000; }
+.dentro-luz img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.dentro-cab { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: max(0.9rem, env(safe-area-inset-top)) clamp(1rem, 2.6vw, 2.2rem); font-size: 0.875rem; text-shadow: 0 0 12px #000, 0 0 3px #000; opacity: 0; padding-bottom: 1.75rem; background: linear-gradient(#000d, #000b 42%, #0006 72%, #0000); }
+.dentro-cab nav { display: flex; gap: 1.5rem; }
+.dentro-cab a, .dentro-cab button { font: inherit; color: #d5cebd; text-decoration: none; background: none; border: 0; padding: 0.4rem 0; cursor: pointer; }
+.dentro-cab a:hover, .dentro-cab button:hover, .dentro-cab :focus-visible { color: #fff; }
+
+/* Título, pista, frases y final, comunes a todo lo que se abre. */
+.dentro-titulo, .dentro-portante, .dentro-frase, .dentro-final { position: absolute; opacity: 0; }
+.dentro-titulo { z-index: 1; left: clamp(1.25rem, 4vw, 3.5rem); bottom: clamp(1.75rem, 7vh, 4rem); right: 1.25rem; text-shadow: 0 1px 18px #000c, 0 0 3px #0008; }
+/* un velo local bajo el título: la foto es clara en algunos puntos */
+.dentro-titulo::before { content: ''; position: absolute; z-index: -1; left: -8rem; bottom: -6rem; width: 38rem; height: 19rem; background: radial-gradient(closest-side, #000b, #0009 55%, #0000); pointer-events: none; }
+.dentro-titulo h2 { font-size: clamp(2.5rem, 1.6rem + 2.6vw, 3.5rem); font-weight: 500; font-stretch: 108%; line-height: 1.05; }
+.dentro-titulo h2:focus { outline: none; }
+.dentro-titulo p { margin-top: 0.5rem; font-size: 1rem; color: #d5cebd; }
+.dentro-pista { position: absolute; right: clamp(1.25rem, 4vw, 3.5rem); bottom: clamp(1.75rem, 7vh, 4rem); font-size: 0.875rem; color: #d5cebd; text-shadow: 0 0 12px #000, 0 0 3px #000; opacity: 0; }
+.estrecho .dentro-titulo { bottom: calc(clamp(1.75rem, 7vh, 4rem) + 2.5rem); }
+.estrecho .dentro-pista { bottom: max(1.5rem, env(safe-area-inset-bottom)); right: 1.25rem; }
+.dentro-portante { left: 50%; top: 50%; will-change: transform, opacity; }
+.dentro-frase, .dentro-final { left: calc(50% + 4vw); top: 50%; translate: 0 -50%; max-width: min(24rem, 44vw); }
+.dentro-frase { font-size: clamp(1.5rem, 0.9rem + 1.05vw, 2rem); line-height: 1.25; text-wrap: balance; }
+.dentro-final { left: 47%; max-width: min(31rem, 48vw); }
+.dentro-final p { font-size: clamp(1.125rem, 0.8rem + 0.6vw, 1.375rem); line-height: 1.45; text-wrap: pretty; }
+.dentro-final p + p { margin-top: 1rem; font-size: 1rem; color: #b9b3a5; }
+.dentro-final .dentro-enlaces { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.75rem; color: var(--crema); }
+.dentro-enlaces a, .dentro-enlaces button { font: inherit; color: var(--crema); background: none; border: 0; padding: 0.4rem 0; cursor: pointer; text-decoration: underline 1px; text-underline-offset: 0.35em; text-decoration-color: #efe6cf66; }
+.dentro-enlaces a:hover, .dentro-enlaces button:hover { text-decoration-color: var(--crema); }
+.estrecho .dentro-frase, .estrecho .dentro-final { left: 1.5rem; right: 1.5rem; top: auto; bottom: max(2rem, env(safe-area-inset-bottom)); translate: none; max-width: none; text-align: center; }
+.estrecho .dentro-frase { font-size: 1.5rem; bottom: 8svh; }
+.estrecho .dentro-final p { font-size: 1.0625rem; }
+.estrecho .dentro-final p + p { font-size: 0.9375rem; margin-top: 0.75rem; }
+.estrecho .dentro-final .dentro-enlaces { justify-content: center; margin-top: 1rem; font-size: 1rem; }
+
+
+/* La nota técnica de una frase y la lista de «cómo está hecho». */
+.dentro-nota { display: block; max-width: 38ch; margin-top: 0.7rem; font-size: 0.875rem; font-weight: 400; line-height: 1.45; color: #b9b3a5; text-wrap: balance; text-shadow: 0 1px 14px #000, 0 0 3px #000; }
+.dentro-tecnica { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.1rem; margin-top: 1.5rem; font-size: 0.875rem; line-height: 1.45; text-align: left; text-shadow: 0 1px 14px #000, 0 0 3px #000; }
+.dentro-tecnica dt { color: var(--crema); }
+.dentro-tecnica dd { margin: 0; color: #b9b3a5; text-wrap: pretty; }
+.estrecho .dentro-nota { margin-left: auto; margin-right: auto; }
+.estrecho .dentro-tecnica { gap: 0.3rem 0.9rem; margin-top: 1rem; font-size: 0.8125rem; line-height: 1.4; }
+/* con la lista, el texto final sube hasta la zona clara del fondo: un velo suave lo mantiene legible */
+.estrecho .dentro-final:has(.dentro-tecnica) { isolation: isolate; }
+.estrecho .dentro-final:has(.dentro-tecnica)::before { content: ''; position: absolute; z-index: -1; inset: -5rem -1.5rem -3rem; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7) 5rem, rgba(0, 0, 0, 0.7) calc(100% - 3rem), transparent); pointer-events: none; }
+.dentro-final p.dentro-menor { font-size: 0.8125rem; color: #b9b3a5; }

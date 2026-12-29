@@ -1,0 +1,89 @@
+:root {
+  --crema: #efe6cf;
+  --apagado: #9d978a;
+}
+* { box-sizing: border-box; }
+html { background: #000; color: var(--crema); }
+body { margin: 0; font-family: 'Archivo Variable', system-ui, sans-serif; line-height: 1.45; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--crema); outline-offset: 4px; }
+
+.cab { position: fixed; inset: 0 0 auto; z-index: 2; display: flex; justify-content: flex-end; padding: max(0.9rem, env(safe-area-inset-top)) clamp(1rem, 2.6vw, 2.2rem); font-size: 0.875rem; }
+.cab nav { display: flex; gap: 1.5rem; }
+.cab a { color: var(--apagado); text-decoration: none; padding: 0.4rem 0; }
+.cab a:hover, .cab a:focus-visible { color: var(--crema); }
+
+/* la pelicula */
+#visor { display: none; }
+.js, .js body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.js #visor { display: block; position: fixed; inset: 0; overflow: clip; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; }
+.js #visor.arrastrando, .js #visor.arrastrando button { cursor: grabbing; }
+.js .quieta { display: none; }
+#visor canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#visor button { position: absolute; top: 0; left: 0; width: var(--foto-w); height: var(--foto-h); padding: 0; border: 0; border-radius: 3px; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#visor button[aria-current] { cursor: inherit; }
+#visor button:focus-visible { outline-offset: 2px; }
+
+.pie { position: absolute; left: 0; right: 0; top: var(--texto); padding: 0 1.5rem; text-align: center; pointer-events: none; }
+.ver { display: inline-block; margin-top: 0.7rem; padding: 0.35rem 0.2rem; font-size: 0.875rem; color: var(--crema); text-decoration: underline 1px; text-underline-offset: 0.3em; text-decoration-color: #efe6cf59; pointer-events: auto; }
+.ver:hover, .ver:focus-visible { text-decoration-color: var(--crema); }
+#visor button[aria-current][data-abre] { cursor: pointer; }
+.rotulo .nombre { font-size: clamp(1.375rem, 1.2rem + 0.4vw, 1.625rem); font-weight: 500; font-stretch: 108%; line-height: 1.2; text-wrap: balance; }
+.rotulo .nombre + .linea { margin-top: 0.45rem; }
+.rotulo .linea { font-size: 0.9375rem; color: var(--apagado); text-wrap: balance; }
+
+/* la portada: la foto del fotograma 0 a pantalla completa, sobre el lienzo (scripts/carrete/intro.ts) */
+.intro { display: none; position: absolute; inset: 0; overflow: clip; container-type: size; pointer-events: none; }
+.js.con-intro .intro { display: block; }
+.js.con-intro #visor:not(.arrastrando) { cursor: pointer; }
+/* negro hasta que la lámpara se ha calentado: debajo, el lienzo ya tiene la foto */
+.intro:not(.ya) { background: #000; }
+/* antes de que llegue el script, ya en su sitio: la proporción del fotograma cubriendo la pantalla */
+.intro-foto { position: absolute; left: 50%; top: 50%; width: max(100cqw, 133.78cqh); height: max(74.75cqw, 100cqh); translate: 0; transform: translate(-50%, -50%); }
+.intro-foto img { display: block; width: 100%; height: 100%; opacity: 0; }
+.intro.encendida img, .intro.ya img { opacity: 1; }
+.intro.encendida:not(.ya) img { animation: encender 1.4s cubic-bezier(0.3, 0, 0.4, 1) backwards; }
+@keyframes encender {
+  from { opacity: 0; filter: brightness(0.3) sepia(0.8) saturate(1.6); }
+  55% { opacity: 1; filter: brightness(0.82) sepia(0.35) saturate(1.3); }
+  to { opacity: 1; filter: none; }
+}
+.intro-velo { position: absolute; inset: 0; background: linear-gradient(#000b, #0006 9%, #0000 20%), linear-gradient(#0000 62%, #0007 80%, #000a); }
+.intro-titulo { position: absolute; left: clamp(1.25rem, 4vw, 3.5rem); right: 1.25rem; bottom: clamp(1.75rem, 7vh, 4rem); text-shadow: 0 1px 18px #000c, 0 0 3px #0008; }
+.intro-nombre { font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem); font-weight: 500; font-stretch: 108%; line-height: 1.05; }
+.intro-nombre + p { margin-top: 0.5rem; font-size: 1rem; color: #d5cebd; text-wrap: balance; }
+#visor .intro-pista { top: auto; left: auto; right: clamp(1.25rem, 4vw, 3.5rem); bottom: clamp(1.75rem, 7vh, 4rem); width: auto; height: auto; font: inherit; font-size: 0.875rem; line-height: 1.45; color: #d5cebd; text-shadow: 0 0 12px #000, 0 0 3px #000; pointer-events: auto; }
+#visor .intro-pista:hover { color: var(--crema); }
+#visor .intro-pista:focus-visible { outline-offset: 6px; }
+/* el texto entra medio segundo después de la foto */
+.intro:not(.ya) :is(.intro-titulo, .intro-pista) { opacity: 0; }
+.intro.encendida:not(.ya) :is(.intro-titulo, .intro-pista) { opacity: 1; animation: entrar 0.7s ease-out 1.2s backwards; }
+@keyframes entrar { from { opacity: 0; translate: 0 10px; } }
+@media (max-width: 699px) and (orientation: portrait) {
+  .intro-titulo { bottom: calc(clamp(1.75rem, 7vh, 4rem) + 2.5rem); }
+  #visor .intro-pista { right: 1.25rem; bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+}
+@media (max-height: 500px) {
+  .intro-velo { background: linear-gradient(#000b, #0006 9%, #0000 20%), linear-gradient(#0000 68%, #0007 85%, #000a); }
+}
+/* sobre el cielo el gris no contrasta */
+.cab a { transition: color 0.3s; }
+.js.con-intro:not(.intro-lejos) .cab a { color: var(--crema); text-shadow: 0 0 10px #000c, 0 0 3px #000a; }
+
+/* con la orilla de la película detrás no se lee (intro.ts); con el foco del teclado dentro, sigue ahí */
+.js.con-intro .cab nav:not(:has(:focus-visible)) { opacity: var(--cab, 1); }
+
+/* sin JS o sin WebGL: las fotos en fila */
+.quieta { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 4.5rem 0 2rem; text-align: center; }
+.quieta .titular { font-size: 1.625rem; font-weight: 500; }
+.quieta > p { color: var(--apagado); font-size: 0.9375rem; padding: 0 1rem; }
+.quieta ul { display: flex; gap: 1.25rem; overflow-x: auto; padding: 2rem 1.25rem 1rem; margin-top: 0.5rem; justify-content: safe center; scroll-snap-type: x mandatory; }
+.quieta li { position: relative; flex: 0 0 min(78vw, 320px); scroll-snap-align: center; }
+.quieta img { display: block; width: 100%; height: auto; aspect-ratio: 70.41 / 52.63; object-fit: cover; }
+.quieta h2 { margin-top: 0.8rem; font-size: 1.125rem; font-weight: 500; }
+.quieta li a { display: inline-block; padding: 0.3rem 0; }
+.quieta li p { margin-top: 0.3rem; font-size: 0.9375rem; color: var(--apagado); text-wrap: balance; }

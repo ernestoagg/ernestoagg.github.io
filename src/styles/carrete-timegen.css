@@ -1,0 +1,99 @@
+/* Dentro de TimeGen e Inure. Las pantallas se dibujan a 390 puntos de ancho y se ajustan a las 402 del teléfono. */
+[data-dentro='timegen'] .dentro-recorrido { height: 720%; }
+[data-dentro='timegen'] .dentro-escenario { height: calc(100% / 7.2); }
+[data-dentro='timegen'] .dentro-luz .tg-dia { position: absolute; inset: 0; opacity: 0; }
+[data-dentro='timegen'].estrecho .dentro-frase { bottom: 4svh; }
+.tg-telefono { z-index: 1; }
+[data-dentro='timegen'] .dentro-nota { max-width: 44ch; color: #c6c0b2; }
+[data-dentro='timegen'] .dentro-tecnica dd { color: #c6c0b2; }
+
+[data-dentro='timegen'] .pantalla { font-family: -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif; color: #15141a; background: #15121c; text-align: left; }
+.tg-fondo { position: absolute; inset: 0; background: linear-gradient(160deg, #2a2233, #100d16); }
+.tg-app { position: absolute; left: 0; top: 0; width: 390px; height: 848px; overflow: hidden; transform-origin: 50% 50%; color: #15141a; background: #f3f4fa; scale: 1.03077; translate: 6px 13px; }
+.tg-app svg { flex: none; }
+.tg-vista { position: absolute; inset: 0; background: #f3f4fa; }
+.tg-cab { position: absolute; left: 16px; right: 16px; top: 56px; height: 40px; display: flex; align-items: center; justify-content: space-between; }
+.tg-cab svg { width: 28px !important; height: 28px !important; color: #20122a; }
+.tg-avatar { width: 36px; height: 36px; border-radius: 50%; background: #c3c5cd; }
+.pantalla .tg-titulo { width: 100%; text-align: center; font-size: 17px; font-weight: 600; letter-spacing: 0.04em; }
+.tg-cuerpo { position: absolute; left: 12px; right: 12px; top: 104px; display: flex; flex-direction: column; gap: 12px; }
+.tg-tarjeta { position: relative; padding: 16px; border: 1px solid #e3e6ee; border-radius: 4px; background: #fff; }
+.tg-tarjeta[hidden] { display: none; }
+.tg-reloj { display: flex; justify-content: center; align-items: flex-start; padding: 14px 16px; }
+.pantalla .tg-reloj b { font-size: 92px; font-weight: 100; line-height: 100px; }
+.pantalla .tg-reloj small { width: 30px; margin: 14px 0 0 4px; font-size: 22px; font-weight: 300; color: #6b6a75; }
+.tg-segmento { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; margin-bottom: 12px !important; border-radius: 4px; background: #efefef; text-align: center; font-size: 14px; color: #5d5c66; }
+.tg-segmento span { padding: 7px 0; border-radius: 3px; }
+.tg-segmento span:first-child { background: #fff; color: #15141a; font-weight: 600; }
+.tg-proyecto { display: flex; align-items: center; gap: 12px; height: 40px; font-size: 17px; font-weight: 500; }
+.tg-proyecto i { width: 34px; height: 34px; border-radius: 4px; background: #f0912d; }
+.tg-notas { display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; margin-top: 12px !important; border-radius: 4px; background: #efefef; font-size: 15px; }
+.tg-notas svg { width: 20px !important; height: 20px !important; }
+.tg-estado { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 6px !important; padding-top: 14px; border-top: 1px solid #e3e6ee; }
+.pantalla .tg-estado b { font-size: 26px; font-weight: 300; }
+.tg-estado span { padding: 5px 10px; border-radius: 4px; background: #63ab5c; color: #fff; font-size: 13px; font-weight: 600; }
+.tg-fila { display: flex; align-items: center; gap: 12px; height: 34px; font-size: 15px; color: #4b4a55; }
+.tg-fila svg { width: 20px !important; height: 20px !important; }
+.pantalla .tg-fila b { color: #15141a; font-weight: 600; }
+.tg-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px !important; color: #fff; font-size: 15px; font-weight: 600; text-align: center; }
+.tg-botones span { padding: 12px 4px; border-radius: 4px; }
+.tg-pausa { background: #e0536e; }
+.tg-fin { background: #644f9f; }
+.pantalla .tg-tareas b { font-size: 17px; }
+.tg-tareas p { padding: 18px 0 6px; text-align: center; font-size: 14px; color: #6b6a75; }
+.tg-lista { padding: 2px 16px; }
+.tg-lista p { display: flex; flex-direction: column; gap: 4px; padding: 15px 0; }
+.tg-lista p + p { border-top: 1px solid #e3e6ee; }
+.pantalla .tg-lista b { font-size: 15px; font-weight: 500; line-height: 1.35; }
+.pantalla .tg-lista small { font-size: 13px; color: #6b6a75; }
+.tg-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 86px; display: flex; align-items: flex-start; justify-content: space-around; padding: 12px 8px 0; background: #20122a; color: #cfc8d6; }
+.tg-barra > span { display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; min-width: 48px; }
+.tg-barra > .tg-activa { padding: 0 16px; border-radius: 20px; background: #e9a45c; color: #20122a; font-size: 12px; font-weight: 700; }
+
+/* la hoja de fichaje */
+.tg-velo { position: absolute; inset: 0; background: #000; opacity: 0; }
+.tg-hoja { position: absolute; left: 0; right: 0; bottom: 0; height: 484px; border-radius: 10px 10px 0 0; background: #fff; overflow: hidden; visibility: hidden; }
+.tg-tirador { position: absolute; z-index: 2; left: 175px; top: 9px; width: 40px; height: 5px; border-radius: 3px; background: #3a3842; }
+.tg-mapa { position: absolute; left: 0; top: 0; width: 390px; height: 350px; }
+.tg-mapa img { display: block; width: 390px; height: 350px; }
+.tg-yo { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 3px solid #fff; border-radius: 50%; background: #2f7cf6; box-shadow: 0 0 0 16px #2f7cf62b, 0 1px 4px #0005; }
+.tg-centrar { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px #0003; color: #20122a; }
+.pantalla .tg-mapa small { position: absolute; left: 8px; bottom: 6px; font-size: 10px; color: #55545e; }
+.tg-comenzar { position: absolute; left: 20px; right: 20px; top: 376px; height: 56px; display: flex; align-items: center; justify-content: center; gap: 10px; overflow: hidden; border-radius: 28px; background: #c4c3cb; color: #fff; font-size: 17px; font-weight: 600; isolation: isolate; }
+.tg-comenzar i { position: absolute; z-index: -1; inset: 0; background: #644f9f; opacity: 0; }
+
+/* Inure */
+.tg-inure, .tg-inure .tg-vista { background: #f0eff5; }
+.tg-inure .tg-vista { padding: 62px 16px 0; }
+.pantalla .in-titulo { margin-bottom: 16px; font-size: 32px; font-weight: 700; }
+.in-tarjeta { border-radius: 16px; background: #fff; }
+.in-ventas { height: 236px; padding: 16px; }
+.pantalla .in-ventas b { display: block; margin-bottom: 14px; font-size: 17px; }
+.pantalla .in-ventas p { display: flex; align-items: center; gap: 10px; height: 62px; font-size: 12px; color: #77767f; }
+.in-ventas p::after { content: ''; flex: 1; border-top: 1px dashed #c9c8d2; }
+.pantalla .in-ventas p { white-space: nowrap; }
+.in-seccion { display: flex; align-items: center; justify-content: space-between; margin: 20px 4px 10px !important; }
+.pantalla .in-seccion b { display: flex; align-items: center; gap: 4px; font-size: 19px; }
+.in-seccion b svg { width: 18px !important; height: 18px !important; }
+.in-seccion span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #17171c; color: #fff; }
+.in-seccion span svg { width: 20px !important; height: 20px !important; }
+.in-facturas { padding: 2px 14px; }
+.in-facturas p { display: flex; align-items: center; gap: 12px; height: 70px; }
+.in-facturas p + p, .in-menu p + p { border-top: 1px solid #ecebf1; }
+.in-facturas i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #e6e5ec; font-weight: 700; color: #55545e; }
+.in-facturas span { display: flex; flex-direction: column; gap: 3px; }
+.in-facturas span:last-child { margin-left: auto; align-items: flex-end; }
+.pantalla .in-facturas b { font-size: 15px; font-weight: 600; }
+.pantalla .in-facturas small { font-size: 12.5px; color: #6b6a75; }
+.pantalla .in-facturas small.in-vencida { color: #dd4b3e; font-weight: 600; }
+.in-menu { padding: 2px 14px; }
+.in-menu p { display: flex; align-items: center; gap: 14px; height: 62px; }
+.in-menu i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; }
+.pantalla .in-menu b { font-size: 16px; font-weight: 500; }
+.in-menu span { margin-left: auto; color: #8d8c96; }
+.in-menu span svg { width: 19px !important; height: 19px !important; }
+.in-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 86px; display: grid; grid-template-columns: repeat(4, 1fr); align-content: start; padding-top: 10px; border-top: 1px solid #e2e1e8; background: #fff; }
+.in-barra span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #8d8c96; }
+.in-barra span.activa { color: #17171c; font-weight: 600; }
+
+.tg-toque { position: absolute; z-index: 3; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: #6d6a7880; box-shadow: 0 0 0 2px #fff9; opacity: 0; pointer-events: none; }

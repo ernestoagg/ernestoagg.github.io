@@ -1,0 +1,11 @@
+---
+/** Una frase de una escena y, si la trae, su nota técnica debajo: entran y salen juntas. */
+interface Props {
+  texto: string;
+  nota?: string | undefined;
+  class?: string;
+}
+const { texto, nota, class: clase } = Astro.props;
+---
+
+<p class:list={['dentro-frase', clase]}>{texto}{nota && <span class="dentro-nota">{nota}</span>}</p>

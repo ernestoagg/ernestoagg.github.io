@@ -1,0 +1,230 @@
+---
+/** Lo que hay dentro del fotograma de Infraestudio: la web y su panel en un portátil (en vertical, en el teléfono). Con `quieto`, solo el texto. */
+import type { ImageMetadata } from 'astro';
+import { Image, Picture } from 'astro:assets';
+import '../../styles/carrete-dentro.css';
+import '../../styles/carrete-telefono.css';
+import '../../styles/carrete-infraestudio.css';
+import Telefono from './Telefono.astro';
+import Portatil from './Portatil.astro';
+import Frase from './Frase.astro';
+import Tecnica from './Tecnica.astro';
+import grande from '../../assets/carrete/infra-grande.jpg';
+import luz from '../../assets/carrete/infra-luz.jpg';
+import { carrete } from '../../content/carrete';
+import type { Lang } from '../../content/types';
+
+interface Props {
+  lang: Lang;
+  quieto?: boolean;
+  cv?: string;
+}
+const { lang, quieto = false, cv = '' } = Astro.props;
+const { comun, infraestudio: t } = carrete[lang];
+
+/* capturas reales; las prepara scripts/preparar-carrete.mjs y se sirven tal cual */
+const capturas = import.meta.glob<ImageMetadata>('../../assets/carrete/infra-{web,movil}-*.webp', { eager: true, import: 'default' });
+const img = (n: string) => capturas[`../../assets/carrete/infra-${n}.webp`]!;
+/* la primera pantalla de cada aparato va con carga perezosa; las demás las pide infraestudio.ts poco antes */
+const captura = (n: string, primera = false) => {
+  const i = img(n);
+  return { ...(primera ? { src: i.src, loading: 'lazy' as const } : { 'data-src': i.src }), width: i.width, height: i.height, decoding: 'async' as const, alt: '' };
+};
+
+type Rect = [number, number, number, number];
+/* [cuándo, x, y, ancho, alto], en unidades de la escena y puntos de la captura */
+type Toque = [number, ...Rect];
+type Pantalla = {
+  n: string;
+  en: number;
+  /** funde sobre la anterior, cambia bajo el negro o desliza en vertical */
+  modo?: 'corte' | 'y';
+  dur?: number;
+  /** al deslizar entre dos capturas: cuántos puntos, y la zona que se mueve */
+  d?: number;
+  caja?: Rect;
+  /** la página entera, que sube `px` puntos entre `de` y `a` */
+  rollo?: { de: number; a: number; px: number };
+  /** lo que queda fijo mientras la página sube, sin fondo */
+  fijo?: string;
+  /** las filas que cambian de puesto: la zona de cada una, de arriba abajo */
+  orden?: { de: number; a: number; filas: Rect[]; lado?: number };
+  /** teléfono: donde empieza lo que queda fijo abajo */
+  pie?: number;
+  /** teléfono: el aviso, que solo se baja lo justo para verse entero */
+  aviso?: boolean;
+  toques?: Toque[];
+};
+
+/* la fila de «Dos volúmenes» (la quinta) sube a la primera y las demás bajan un puesto */
+const filasWeb: Rect[] = [0, 1, 2, 3, 4].map((i) => [292, 294.3 + 82 * i, 300, 80]);
+/* en el teléfono, todo el ancho menos el número: así la que sube tapa entera a las que cruza */
+const filasMovil: Rect[] = [77, 204, 331, 458, 585].map((y) => [40, y + 1, 346, 125]);
+
+const pantallasWeb: Pantalla[] = [
+  { n: 'web-01', en: 0 },
+  { n: 'web-02', en: 2.15, modo: 'corte', toques: [[2.45, 1360, 639.8, 56, 44]] },
+  { n: 'web-03a', en: 2.65, orden: { de: 2.85, a: 3.25, filas: filasWeb, lado: 320 } },
+  { n: 'web-03', en: 3.32, toques: [[3.55, 1298.6, 725.3, 117.4, 44]] },
+  { n: 'web-04', en: 3.7 },
+  { n: 'web-05', en: 4.2, modo: 'corte', toques: [[5.25, 292, 170, 198.5, 198.5]] },
+  { n: 'web-06', en: 5.42, dur: 0.08 },
+  { n: 'web-09', en: 5.85, modo: 'corte', toques: [[6.3, 697, 641.6, 387, 37]] },
+  { n: 'web-10', en: 6.45 },
+  { n: 'web-10b', en: 6.98, dur: 0.08, toques: [[7.18, 892.6, 164, 108.8, 44]] },
+  { n: 'web-11', en: 7.34, dur: 0.06, toques: [[7.56, 726.8, 14.8, 56.8, 31.4]] },
+  { n: 'web-11b', en: 7.7, toques: [[7.92, 1312.3, 14.8, 109.7, 31.4]] },
+  { n: 'web-10b', en: 8.08, dur: 0.03, toques: [[8.26, 1156.7, 164, 141.6, 44]] },
+  { n: 'web-13', en: 8.42 },
+  { n: 'web-14-larga', en: 9.1, modo: 'corte', rollo: { de: 9.5, a: 9.82, px: 301 }, fijo: 'web-14-fijo' },
+];
+
+const pantallasMovil: Pantalla[] = [
+  { n: 'movil-01', en: 0 },
+  { n: 'movil-02b', en: 2.15, modo: 'corte', toques: [[2.45, 207.6, 657, 56, 44]] },
+  { n: 'movil-03a', en: 2.65, orden: { de: 2.74, a: 3.08, filas: filasMovil } },
+  /* la página se corre sola unos puntos al reordenar */
+  { n: 'movil-03', en: 3.1, modo: 'y', d: 6, dur: 0.05, caja: [0, 61, 402, 813] },
+  /* la lista arriba se queda un rato; luego baja lo justo para que «Guardar orden» se vea entero */
+  { n: 'movil-03b', en: 3.48, modo: 'y', d: 50, dur: 0.08, caja: [0, 61, 402, 813], toques: [[3.62, 16, 734, 117.4, 44]] },
+  { n: 'movil-04', en: 3.8, aviso: true },
+  { n: 'movil-05', en: 4.2, modo: 'corte', toques: [[5.25, 20, 161, 175, 217.8]] },
+  { n: 'movil-06-larga', en: 5.42, dur: 0.08, rollo: { de: 5.52, a: 5.74, px: 410 } },
+  { n: 'movil-09', en: 5.85, modo: 'corte', pie: 806, toques: [[6.3, 46, 539.4, 310, 37]] },
+  { n: 'movil-10', en: 6.45, pie: 806 },
+  { n: 'movil-10b', en: 6.98, dur: 0.08, pie: 806, toques: [[7.18, 16, 260, 108.8, 44]] },
+  { n: 'movil-11', en: 7.34, dur: 0.06, toques: [[7.92, 274.3, 30.4, 109.7, 31.4]] },
+  /* el botón está en la barra fija, que se ve 50 puntos más arriba */
+  { n: 'movil-10b', en: 8.08, dur: 0.03, pie: 806, toques: [[8.26, 205, 768, 181, 44]] },
+  { n: 'movil-13', en: 8.42, aviso: true },
+  { n: 'movil-14-larga', en: 9.1, modo: 'corte', rollo: { de: 9.5, a: 9.82, px: 137 } },
+];
+
+const pos = (x: number, y: number, w: number, h: number) => `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+/* en lo que se desliza, cada captura va recortada a la zona que se mueve */
+const enVentana = ([x, y, w, h]: Rect, ancho: number, alto: number) => `left:${-x}px;top:${-y}px;clip-path:inset(${y}px ${ancho - x - w}px ${alto - y - h}px ${x}px)`;
+const recorte = ([x, y, w, h]: Rect, ancho: number, alto: number) => `clip-path:inset(${y}px ${ancho - x - w}px ${alto - y - h}px ${x}px)`;
+
+const aparatos = [
+  { clase: 'in-web', pantallas: pantallasWeb, ancho: 1440, alto: 900 },
+  { clase: 'in-cont', pantallas: pantallasMovil, ancho: 402, alto: 874 },
+];
+---
+
+{
+  quieto ? (
+    <>
+      <p>{t.proposito}</p>
+      <p>{t.pila}</p>
+      <Tecnica lista={t.tecnica} />
+      <p>{t.ejemplo}</p>
+    </>
+  ) : (
+    <dialog class="dentro" data-dentro="infraestudio" aria-labelledby="infraestudio-titulo">
+      <div class="dentro-recorrido">
+        <div class="dentro-escenario">
+          <div class="dentro-fondo" aria-hidden="true">
+            <div class="dentro-nitida">
+              <div class="dentro-foto">
+                <Picture src={grande} formats={['avif', 'webp']} widths={[960, 1440, 2234]} sizes="max(100vw, 134vh)" alt="" loading="lazy" quality="high" />
+              </div>
+            </div>
+            <div class="dentro-luz">
+              <Image src={luz} alt="" loading="lazy" quality="max" />
+            </div>
+          </div>
+
+          <header class="dentro-cab">
+            <button type="button" data-volver>
+              {comun.volver}
+            </button>
+            <nav aria-label={comun.principal}>
+              <a href={cv} target="_blank" rel="noopener">
+                {comun.descargarCv}<span class="vh"> {comun.otraPestana}</span>
+              </a>
+              <a href="#contacto" data-contacto>
+                {comun.contacto}
+              </a>
+            </nav>
+          </header>
+
+          <div class="dentro-titulo">
+            <h2 id="infraestudio-titulo" tabindex="-1" autofocus>
+              {t.nombre}
+            </h2>
+            <p>{t.linea}</p>
+          </div>
+          <p class="dentro-pista">{t.pista}</p>
+
+          <p class="vh">{t.pantallas}</p>
+
+          {aparatos.map(({ clase, pantallas, ancho, alto }) => {
+            const vista = (
+              <div class={clase}>
+                <div class="in-vista">
+                  {pantallas.map((p, i) => {
+                    const antes = pantallas[i - 1];
+                    return (
+                      <div class:list={['in-p', p.aviso && 'aviso']} data-en={p.en} data-modo={p.modo} data-dur={p.dur} data-d={p.d}>
+                        {p.rollo ? (
+                          <img class="larga" data-rollo={`${p.rollo.de} ${p.rollo.a} ${p.rollo.px}`} {...captura(p.n)} />
+                        ) : (
+                          <img {...captura(p.n, i === 0)} />
+                        )}
+                        {p.fijo && <img {...captura(p.fijo)} />}
+                        {p.caja && (
+                          <div class="in-v" style={pos(...p.caja)}>
+                            {[antes!, p].map((q) => (
+                              <img style={enVentana(p.caja!, ancho, alto)} {...captura(q.n)} />
+                            ))}
+                          </div>
+                        )}
+                        {p.orden && (
+                          <div data-orden={`${p.orden.de} ${p.orden.a} ${p.orden.lado ?? 0}`}>
+                            {p.orden.filas.map((f) => (
+                              <i class="in-hueco" style={pos(...f)} />
+                            ))}
+                            {p.orden.filas.map((f) => (
+                              <img data-fila={f[1]} style={recorte(f, ancho, alto)} {...captura(p.n)} />
+                            ))}
+                          </div>
+                        )}
+                        {p.pie && <img class="in-pie" style={`clip-path: inset(${p.pie}px 0 0 0)`} {...captura(p.n)} />}
+                        {p.aviso && <img class="in-aviso" {...captura(p.n)} />}
+                        {p.toques?.map(([a, ...r]) => <i class="in-toque" data-a={a} style={pos(...r)} />)}
+                      </div>
+                    );
+                  })}
+                </div>
+                <i class="in-corte" data-corte />
+              </div>
+            );
+            return clase === 'in-web' ? (
+              <div class="dentro-portante in-portatil" aria-hidden="true">
+                <Portatil>{vista}</Portatil>
+              </div>
+            ) : (
+              <div class="dentro-portante in-telefono" aria-hidden="true">
+                <Telefono>{vista}</Telefono>
+              </div>
+            );
+          })}
+
+          {t.frases.map((frase, i) => <Frase texto={frase} nota={t.notas?.[i]} class="in-abajo" />)}
+
+          <div class="dentro-final">
+            <p>{t.proposito}</p>
+            <p>{t.pila}</p>
+            <Tecnica lista={t.tecnica} />
+            <p class="in-menor">{t.ejemplo}</p>
+            <p class="dentro-enlaces">
+              <button type="button" data-volver>
+                {comun.volverTira}
+              </button>
+            </p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  )
+}
